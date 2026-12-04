@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T20:00:00.000Z",
+  "period": {
+    "label": "2026",
+    "allTime": true,
+    "earliestDate": "2026-03-14",
+    "latestDate": "2026-12-04"
+  },
+  "profile": {
+    "handle": "@t3-builder",
+    "dbSizeGb": 6.42
+  },
+  "headline": {
+    "totalTokens": 18420500000,
+    "inputTokens": 18310200000,
+    "freshInputTokens": 482000000,
+    "cachedInputTokens": 17560000000,
+    "cacheCreationTokens": 268200000,
+    "outputTokens": 110300000,
+    "reasoningTokens": 34800000,
+    "cacheHitRatePct": 95.9,
+    "estimatedApiUsd": 9374,
+    "estimatedCacheSavedUsd": 47412,
+    "totalRuns": 8420,
+    "completedRuns": 8091,
+    "completionRatePct": 96.1,
+    "providerTurns": 8395,
+    "totalThreads": 2140,
+    "activeProjects": 19
+  },
+  "fleet": {
+    "subagentsTotal": 3184,
+    "subagentsNative": 1920,
+    "subagentsDelegated": 1264,
+    "worktreeThreads": 842,
+    "checkpointsCount": 9640,
+    "plansCount": 412,
+    "settledThreads": 1988,
+    "linkedPrThreads": 124,
+    "crossProviderHandoffs": 68,
+    "threadForks": 29,
+    "contextTransfersTotal": 2140,
+    "scheduledTasksActive": 6,
+    "scheduledTaskRuns": 94,
+    "agentCreatedThreads": 1620,
+    "userCreatedThreads": 520,
+    "leverageRatio": 5.8,
+    "tokensPerPrompt": 9210250
+  },
+  "arena": {
+    "providers": [
+      { "name": "Claude", "runs": 4884, "sharePct": 58.0 },
+      { "name": "Codex", "runs": 1852, "sharePct": 22.0 },
+      { "name": "Gemini", "runs": 1263, "sharePct": 15.0 },
+      { "name": "Grok", "runs": 421, "sharePct": 5.0 }
+    ],
+    "topModels": [
+      { "model": "claude-opus-5-5", "provider": "Claude", "runs": 3120, "sharePct": 37.1 },
+      { "model": "gpt-6.2-sol", "provider": "Codex", "runs": 1852, "sharePct": 22.0 },
+      { "model": "claude-sonnet-5-5", "provider": "Claude", "runs": 1764, "sharePct": 21.0 },
+      { "model": "gemini-4-neon", "provider": "Gemini", "runs": 1263, "sharePct": 15.0 },
+      { "model": "grok-4.7", "provider": "Grok", "runs": 421, "sharePct": 5.0 }
+    ],
+    "topModel": "claude-opus-5-5",
+    "topProvider": "Claude"
+  },
+  "rhythm": {
+    "hourBuckets": [410, 480, 390, 240, 130, 80, 95, 140, 260, 420, 510, 580, 490, 530, 610, 645, 590, 480, 390, 340, 310, 360, 440, 490],
+    "dowBuckets": [1420, 1180, 1290, 1120, 1210, 1080, 1120],
+    "peakHour": 15,
+    "nightSharePct": 30.8,
+    "activeDays": 148,
+    "longestStreakDays": 31,
+    "busiestDay": "2026-11-12",
+    "busiestDayRuns": 482,
+    "totalAgentHours": 1124.5,
+    "avgRunSeconds": 481,
+    "longestRunMinutes": 214,
+    "heatmap": [
+      { "date": "2026-09-12", "count": 42 }, { "date": "2026-09-13", "count": 88 }, { "date": "2026-09-14", "count": 120 }, { "date": "2026-09-15", "count": 95 }, { "date": "2026-09-16", "count": 64 }, { "date": "2026-09-17", "count": 140 }, { "date": "2026-09-18", "count": 18 },
+      { "date": "2026-09-19", "count": 0 }, { "date": "2026-09-20", "count": 76 }, { "date": "2026-09-21", "count": 132 }, { "date": "2026-09-22", "count": 165 }, { "date": "2026-09-23", "count": 110 }, { "date": "2026-09-24", "count": 84 }, { "date": "2026-09-25", "count": 52 },
+      { "date": "2026-09-26", "count": 190 }, { "date": "2026-09-27", "count": 210 }, { "date": "2026-09-28", "count": 145 }, { "date": "2026-09-29", "count": 90 }, { "date": "2026-09-30", "count": 72 }, { "date": "2026-10-01", "count": 115 }, { "date": "2026-10-02", "count": 44 },
+      { "date": "2026-10-03", "count": 60 }, { "date": "2026-10-04", "count": 175 }, { "date": "2026-10-05", "count": 230 }, { "date": "2026-10-06", "count": 198 }, { "date": "2026-10-07", "count": 140 }, { "date": "2026-10-08", "count": 82 }, { "date": "2026-10-09", "count": 0 },
+      { "date": "2026-10-10", "count": 95 }, { "date": "2026-10-11", "count": 154 }, { "date": "2026-10-12", "count": 240 }, { "date": "2026-10-13", "count": 310 }, { "date": "2026-10-14", "count": 225 }, { "date": "2026-10-15", "count": 180 }, { "date": "2026-10-16", "count": 120 },
+      { "date": "2026-10-17", "count": 70 }, { "date": "2026-10-18", "count": 112 }, { "date": "2026-10-19", "count": 280 }, { "date": "2026-10-20", "count": 340 }, { "date": "2026-10-21", "count": 190 }, { "date": "2026-10-22", "count": 155 }, { "date": "2026-10-23", "count": 94 },
+      { "date": "2026-10-24", "count": 40 }, { "date": "2026-10-25", "count": 160 }, { "date": "2026-10-26", "count": 295 }, { "date": "2026-10-27", "count": 260 }, { "date": "2026-10-28", "count": 210 }, { "date": "2026-10-29", "count": 175 }, { "date": "2026-10-30", "count": 135 },
+      { "date": "2026-10-31", "count": 85 }, { "date": "2026-11-01", "count": 195 }, { "date": "2026-11-02", "count": 240 }, { "date": "2026-11-03", "count": 310 }, { "date": "2026-11-04", "count": 265 }, { "date": "2026-11-05", "count": 180 }, { "date": "2026-11-06", "count": 145 },
+      { "date": "2026-11-07", "count": 90 }, { "date": "2026-11-08", "count": 150 }, { "date": "2026-11-09", "count": 290 }, { "date": "2026-11-10", "count": 360 }, { "date": "2026-11-11", "count": 410 }, { "date": "2026-11-12", "count": 482 }, { "date": "2026-11-13", "count": 320 },
+      { "date": "2026-11-14", "count": 245 }, { "date": "2026-11-15", "count": 190 }, { "date": "2026-11-16", "count": 260 }, { "date": "2026-11-17", "count": 210 }, { "date": "2026-11-18", "count": 175 }, { "date": "2026-11-19", "count": 130 }, { "date": "2026-11-20", "count": 88 },
+      { "date": "2026-11-21", "count": 64 }, { "date": "2026-11-22", "count": 142 }, { "date": "2026-11-23", "count": 230 }, { "date": "2026-11-24", "count": 195 }, { "date": "2026-11-25", "count": 110 }, { "date": "2026-11-26", "count": 75 }, { "date": "2026-11-27", "count": 168 },
+      { "date": "2026-11-28", "count": 204 }, { "date": "2026-11-29", "count": 182 }, { "date": "2026-11-30", "count": 290 }, { "date": "2026-12-01", "count": 345 }, { "date": "2026-12-02", "count": 275 }, { "date": "2026-12-03", "count": 310 }, { "date": "2026-12-04", "count": 228 }
+    ]
+  },
+  "dna": {
+    "yoloPct": 94.2,
+    "fullAccessThreads": 2016,
+    "approvalThreads": 124,
+    "planModeThreads": 186,
+    "humanMessages": 2000,
+    "agentPromptMessages": 7420,
+    "userMessages": 2000,
+    "assistantMessages": 38420,
+    "avgPromptChars": 482,
+    "politePct": 11.4,
+    "urgentPct": 8.6,
+    "continuePct": 14.2,
+    "maxThreadItems": 4820
+  },
+  "topProjects": [
+    { "name": "core-platform", "redactedName": "Project A", "runs": 3420, "threads": 780, "sharePct": 40.6 },
+    { "name": "design-system", "redactedName": "Project B", "runs": 1840, "threads": 420, "sharePct": 21.9 },
+    { "name": "realtime-sync", "redactedName": "Project C", "runs": 1290, "threads": 310, "sharePct": 15.3 },
+    { "name": "mobile-kit", "redactedName": "Project D", "runs": 840, "threads": 215, "sharePct": 10.0 }
+  ],
+  "archetype": {
+    "id": "fleet-admiral",
+    "title": "The Fleet Admiral",
+    "serifAccent": "Admiral",
+    "prefix": "The Fleet",
+    "rarity": "TOP 1% ORCHESTRATOR",
+    "tagline": "More parallel subagents than most engineering orgs.",
+    "traits": [
+      "3,184 subagents dispatched across your fleet",
+      "4 model providers orchestrated under one roof",
+      "94.2% full-access autonomy — zero hand-holding"
+    ]
+  }
+}

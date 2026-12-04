@@ -1,0 +1,38 @@
+{
+  "name": "t3-code-wrapped",
+  "version": "0.1.0",
+  "description": "Spotify Wrapped-style local analytics deck & viral 1200x675 X share card for T3 Code — zero dependencies, 100% local & privacy-first.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "t3-code-wrapped": "./scripts/cli.mjs"
+  },
+  "scripts": {
+    "start": "node scripts/cli.mjs",
+    "demo": "node scripts/cli.mjs --demo",
+    "extract": "node scripts/extract.mjs",
+    "render": "node scripts/render.mjs"
+  },
+  "keywords": [
+    "t3-code",
+    "t3code",
+    "wrapped",
+    "spotify-wrapped",
+    "agent-skill",
+    "skills",
+    "claude-code",
+    "codex",
+    "gemini",
+    "developer-tools"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "SKILL.md",
+    "scripts/",
+    "templates/",
+    "references/",
+    "examples/"
+  ]
+}

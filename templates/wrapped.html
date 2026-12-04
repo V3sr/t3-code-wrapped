@@ -1,0 +1,2015 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>T3 Code Wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+    color: var(--foreground, #f4f4f6);
+    font-family: 'Plus Jakarta Sans', var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Standalone browser fallback when opened outside T3 Code */
+  body.t3w-standalone {
+    background: #09090d !important;
+    padding: 28px 18px 40px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .t3w-root {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    background: transparent !important;
+    border: none;
+    padding: 0;
+  }
+
+  /* =========================================================
+     THEME TOKENS (4 Curated Production Themes)
+     ========================================================= */
+  .t3w-surface {
+    --bg: #07070b;
+    --bg-panel: rgba(255, 255, 255, 0.042);
+    --bg-panel-strong: rgba(255, 255, 255, 0.072);
+    --border-hair: rgba(255, 255, 255, 0.11);
+    --border-soft: rgba(255, 255, 255, 0.07);
+    --ink: #fafafc;
+    --ink-2: rgba(244, 244, 250, 0.72);
+    --ink-3: rgba(244, 244, 250, 0.46);
+    --accent: #f43f8e;
+    --accent-2: #8b5cf6;
+    --accent-3: #38bdf8;
+    --accent-soft: rgba(244, 63, 142, 0.16);
+    --accent-border: rgba(244, 63, 142, 0.36);
+    --rim: linear-gradient(90deg, transparent 5%, rgba(244, 63, 142, 0.7) 36%, rgba(255, 255, 255, 0.45) 52%, rgba(139, 92, 246, 0.55) 72%, transparent 95%);
+    --hero-grad: linear-gradient(180deg, #ffffff 18%, #f8c6df 98%);
+    --mesh:
+      radial-gradient(64% 72% at 92% 6%, rgba(244, 63, 142, 0.36) 0%, rgba(244, 63, 142, 0.08) 46%, transparent 74%),
+      radial-gradient(62% 76% at 6% 96%, rgba(124, 58, 237, 0.34) 0%, rgba(124, 58, 237, 0.07) 48%, transparent 74%),
+      radial-gradient(45% 48% at 62% 58%, rgba(56, 189, 248, 0.13) 0%, transparent 70%);
+    --grain-op: 0.055;
+    --grid-color: rgba(255, 255, 255, 0.032);
+    --pill-bg: rgba(255, 255, 255, 0.07);
+    --shadow-stage: 0 20px 50px -22px rgba(0, 0, 0, 0.65);
+    --p-claude: #f43f8e;
+    --p-gemini: #38bdf8;
+    --p-codex: #34d399;
+    --p-grok: #fbbf24;
+    --p-other: #a78bfa;
+  }
+
+  .t3w-surface[data-theme="solar-eclipse"] {
+    --bg: #090706;
+    --bg-panel: rgba(255, 246, 238, 0.044);
+    --bg-panel-strong: rgba(255, 246, 238, 0.078);
+    --border-hair: rgba(255, 230, 210, 0.12);
+    --border-soft: rgba(255, 230, 210, 0.07);
+    --ink: #fffaf5;
+    --ink-2: rgba(255, 240, 228, 0.74);
+    --ink-3: rgba(255, 234, 218, 0.46);
+    --accent: #ff5d22;
+    --accent-2: #f43f5e;
+    --accent-3: #fbbf24;
+    --accent-soft: rgba(255, 93, 34, 0.18);
+    --accent-border: rgba(255, 130, 74, 0.42);
+    --rim: linear-gradient(90deg, transparent 5%, rgba(255, 93, 34, 0.8) 32%, rgba(251, 191, 36, 0.65) 55%, rgba(244, 63, 94, 0.5) 75%, transparent 95%);
+    --hero-grad: linear-gradient(180deg, #fffdf9 16%, #ffd2a6 98%);
+    --mesh:
+      radial-gradient(66% 74% at 88% 8%, rgba(255, 93, 34, 0.40) 0%, rgba(255, 93, 34, 0.09) 46%, transparent 75%),
+      radial-gradient(60% 72% at 10% 96%, rgba(244, 63, 94, 0.30) 0%, rgba(244, 63, 94, 0.06) 46%, transparent 74%),
+      radial-gradient(46% 50% at 54% 48%, rgba(251, 191, 36, 0.14) 0%, transparent 70%);
+    --grain-op: 0.06;
+    --grid-color: rgba(255, 226, 200, 0.03);
+    --p-claude: #ff5d22;
+    --p-gemini: #fbbf24;
+    --p-codex: #fb7185;
+    --p-grok: #38bdf8;
+    --p-other: #c084fc;
+  }
+
+  .t3w-surface[data-theme="editorial-zine"] {
+    --bg: #f4efe6;
+    --bg-panel: rgba(16, 16, 20, 0.04);
+    --bg-panel-strong: rgba(16, 16, 20, 0.075);
+    --border-hair: rgba(16, 16, 20, 0.16);
+    --border-soft: rgba(16, 16, 20, 0.10);
+    --ink: #111115;
+    --ink-2: rgba(17, 17, 21, 0.72);
+    --ink-3: rgba(17, 17, 21, 0.52);
+    --accent: #e11d48;
+    --accent-2: #1d4ed8;
+    --accent-3: #15803d;
+    --accent-soft: rgba(225, 29, 72, 0.11);
+    --accent-border: rgba(225, 29, 72, 0.34);
+    --rim: linear-gradient(90deg, transparent 4%, rgba(225, 29, 72, 0.55) 40%, rgba(17, 17, 21, 0.25) 70%, transparent 96%);
+    --hero-grad: linear-gradient(180deg, #0d0d11 20%, #373742 100%);
+    --mesh:
+      radial-gradient(58% 64% at 94% 6%, rgba(225, 29, 72, 0.14) 0%, transparent 68%),
+      radial-gradient(56% 62% at 6% 96%, rgba(29, 78, 216, 0.11) 0%, transparent 66%);
+    --grain-op: 0.04;
+    --grid-color: rgba(17, 17, 21, 0.045);
+    --pill-bg: rgba(17, 17, 21, 0.065);
+    --shadow-stage: 0 18px 42px -22px rgba(0, 0, 0, 0.32);
+    --p-claude: #e11d48;
+    --p-gemini: #1d4ed8;
+    --p-codex: #15803d;
+    --p-grok: #d97706;
+    --p-other: #6d28d9;
+  }
+
+  .t3w-surface[data-theme="chromatic-glass"] {
+    --bg: #050814;
+    --bg-panel: rgba(226, 240, 255, 0.044);
+    --bg-panel-strong: rgba(226, 240, 255, 0.08);
+    --border-hair: rgba(186, 224, 255, 0.13);
+    --border-soft: rgba(186, 224, 255, 0.07);
+    --ink: #f4f9ff;
+    --ink-2: rgba(226, 240, 255, 0.74);
+    --ink-3: rgba(210, 232, 255, 0.48);
+    --accent: #06b6d4;
+    --accent-2: #818cf8;
+    --accent-3: #34d399;
+    --accent-soft: rgba(6, 182, 212, 0.17);
+    --accent-border: rgba(34, 211, 238, 0.40);
+    --rim: linear-gradient(90deg, transparent 5%, rgba(6, 182, 212, 0.78) 32%, rgba(129, 140, 248, 0.65) 56%, rgba(52, 211, 153, 0.55) 78%, transparent 95%);
+    --hero-grad: linear-gradient(180deg, #ffffff 18%, #a5f3fc 98%);
+    --mesh:
+      radial-gradient(64% 72% at 90% 8%, rgba(6, 182, 212, 0.34) 0%, rgba(6, 182, 212, 0.08) 46%, transparent 74%),
+      radial-gradient(64% 76% at 8% 96%, rgba(99, 102, 241, 0.34) 0%, rgba(99, 102, 241, 0.07) 48%, transparent 74%),
+      radial-gradient(44% 50% at 56% 52%, rgba(52, 211, 153, 0.15) 0%, transparent 70%);
+    --grain-op: 0.05;
+    --grid-color: rgba(190, 228, 255, 0.032);
+    --p-claude: #818cf8;
+    --p-gemini: #22d3ee;
+    --p-codex: #34d399;
+    --p-grok: #f472b6;
+    --p-other: #fbbf24;
+  }
+
+  /* =========================================================
+     TOP STUDIO BAR (Adapts seamlessly to T3 Code host theme)
+     ========================================================= */
+  .studio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .seg-group {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--secondary, rgba(255, 255, 255, 0.06));
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    gap: 2px;
+  }
+
+  .seg-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted-foreground, #a1a1aa);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.16s ease, color 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .seg-btn:hover {
+    color: var(--foreground, #fff);
+  }
+
+  .seg-btn.active {
+    background: var(--card, rgba(255, 255, 255, 0.12));
+    color: var(--foreground, #fff);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+
+  .theme-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .theme-pill {
+    appearance: none;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    background: var(--secondary, rgba(255, 255, 255, 0.05));
+    color: var(--muted-foreground, #a1a1aa);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.16s ease;
+  }
+
+  .theme-pill:hover {
+    color: var(--foreground, #fff);
+    border-color: var(--ring, rgba(255, 255, 255, 0.28));
+  }
+
+  .theme-pill.active {
+    color: var(--foreground, #fff);
+    border-color: var(--ring, rgba(244, 63, 142, 0.65));
+    background: var(--card, rgba(255, 255, 255, 0.11));
+  }
+
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+
+  /* =========================================================
+     SHARED STAGE CANVAS (Mesh + Micro-Grain + Rim Specular)
+     ========================================================= */
+  .stage-frame {
+    position: relative;
+    border-radius: 18px;
+    background-color: var(--bg);
+    background-image: var(--mesh);
+    border: 1px solid var(--border-hair);
+    box-shadow: var(--shadow-stage);
+    overflow: hidden;
+    color: var(--ink);
+  }
+
+  .stage-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, black 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, black 35%, transparent 100%);
+    z-index: 0;
+  }
+
+  .stage-frame::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rim);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .grain-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--grain-op);
+    mix-blend-mode: overlay;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .stage-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  }
+
+  .serif-italic {
+    font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* =========================================================
+     VIEW 1: VIRAL 16:9 X / TWITTER SHARE CARD
+     ========================================================= */
+  .xcard {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 22px 15px;
+    gap: 12px;
+  }
+
+  .xcard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: -0.04em;
+    box-shadow: 0 0 18px var(--accent-soft);
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .year-chip {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    border: 1px solid var(--border-hair);
+    color: var(--ink-2);
+  }
+
+  .top-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .arch-pill {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+  }
+
+  .t3w-surface:not([data-theme="editorial-zine"]) .arch-pill {
+    color: #fff;
+  }
+
+  .local-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .local-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+  }
+
+  .xcard-body {
+    display: grid;
+    grid-template-columns: 1.02fr 1.18fr;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  .xcard-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+  }
+
+  .hero-block {
+    padding-top: 2px;
+  }
+
+  .eyebrow {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+
+  .hero-num {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.048em;
+    background: var(--hero-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 0;
+  }
+
+  .hero-sub {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--ink-2);
+    line-height: 1.35;
+  }
+
+  .hero-sub strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .mini-tile {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+
+  .mini-val {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .mini-lbl {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 3px;
+  }
+
+  .xcard-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .bento-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-hair);
+    border-radius: 12px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .bento-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .bento-title {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .bento-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--bg-panel-strong);
+    border: 1px solid var(--border-soft);
+    color: var(--ink);
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .arena-sub {
+    font-size: 10px;
+    color: var(--ink-3);
+    margin: -2px 0 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .arena-sub strong {
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+
+  .arena-bar {
+    display: flex;
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    gap: 2px;
+    margin-bottom: 9px;
+  }
+
+  .arena-seg {
+    height: 100%;
+    border-radius: 999px;
+    min-width: 4px;
+  }
+
+  .arena-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 12px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-2);
+    gap: 6px;
+  }
+
+  .legend-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .legend-pct {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 11px;
+  }
+
+  .spark-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 44px;
+    width: 100%;
+    padding: 2px 0;
+  }
+
+  .spark-bar {
+    flex: 1;
+    border-radius: 3px 3px 1.5px 1.5px;
+    background: var(--border-hair);
+    min-height: 3px;
+    transition: height 0.25s ease;
+  }
+
+  .spark-bar.peak {
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent-soft);
+  }
+
+  .spark-bar.high {
+    background: var(--accent-2);
+    opacity: 0.85;
+  }
+
+  .spark-bar.mid {
+    background: var(--ink-2);
+    opacity: 0.42;
+  }
+
+  .vel-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 10px;
+    color: var(--ink-2);
+  }
+
+  .vel-strip strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .xcard-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 9px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .foot-quote {
+    font-size: 15.5px;
+    line-height: 1.15;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .foot-cmd {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: var(--pill-bg);
+    border: 1px solid var(--border-hair);
+    color: var(--ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* =========================================================
+     ACTION BAR BELOW X CARD
+     ========================================================= */
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .action-left, .action-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .act-btn {
+    appearance: none;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+    background: var(--secondary, rgba(255, 255, 255, 0.06));
+    color: var(--foreground, #f4f4f6);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .act-btn:hover {
+    border-color: var(--ring, rgba(255, 255, 255, 0.3));
+    background: var(--card, rgba(255, 255, 255, 0.11));
+  }
+
+  .act-btn.primary {
+    background: #f43f8e;
+    border-color: #f43f8e;
+    color: #fff;
+  }
+
+  .act-btn.primary:hover {
+    background: #e11d74;
+    border-color: #e11d74;
+  }
+
+  .toast {
+    font-size: 11px;
+    color: var(--muted-foreground, #a1a1aa);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .toast.show { opacity: 1; }
+
+  /* =========================================================
+     VIEW 2: INTERACTIVE 7-SLIDE WRAPPED STORY DECK
+     ========================================================= */
+  .deck-stage {
+    padding: 18px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 416px;
+    gap: 14px;
+  }
+
+  .deck-progress {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+  }
+
+  .prog-seg {
+    height: 3.5px;
+    border-radius: 999px;
+    background: var(--border-hair);
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    border: none;
+    padding: 0;
+  }
+
+  .prog-seg.done { background: var(--ink-2); opacity: 0.7; }
+  .prog-seg.active { background: var(--accent); box-shadow: 0 0 10px var(--accent-soft); }
+
+  .deck-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .slide-chapter {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .deck-nav-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-circle {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hair);
+    background: var(--bg-panel);
+    color: var(--ink);
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+
+  .nav-circle:hover {
+    background: var(--bg-panel-strong);
+    border-color: var(--accent-border);
+  }
+
+  .slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: slideFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes slideFade {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-h1 {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.038em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .slide-h1 .serif-italic {
+    font-size: 46px;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+    padding: 0 1px;
+  }
+
+  .slide-lead {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    max-width: 560px;
+    margin: 0 0 18px;
+  }
+
+  .kpi-row-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+  }
+
+  .kpi-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .kpi-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-hair);
+    border-radius: 12px;
+    padding: 12px 13px;
+  }
+
+  .kpi-num {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    line-height: 1.08;
+  }
+
+  .kpi-sub {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 5px;
+  }
+
+  .kpi-note {
+    font-size: 11px;
+    color: var(--ink-2);
+    margin-top: 3px;
+  }
+
+  .model-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .model-row {
+    display: grid;
+    grid-template-columns: 168px 1fr 78px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .model-name {
+    color: var(--ink);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--bg-panel-strong);
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .model-stat {
+    text-align: right;
+    color: var(--ink-2);
+    font-size: 11px;
+  }
+
+  /* Heatmap & 24h full chart on Slide 5 */
+  .rhythm-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .chart-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-hair);
+    border-radius: 12px;
+    padding: 12px 13px;
+  }
+
+  .full-spark {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 78px;
+    margin-top: 8px;
+  }
+
+  .axis-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: var(--ink-3);
+    margin-top: 5px;
+  }
+
+  .heatmap-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    grid-auto-flow: column;
+    gap: 3px;
+    height: 82px;
+    margin-top: 8px;
+  }
+
+  .hm-cell {
+    border-radius: 2.5px;
+    background: var(--bg-panel-strong);
+  }
+
+  .traits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 12px 0 16px;
+  }
+
+  .trait-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    background: var(--bg-panel);
+    border: 1px solid var(--border-soft);
+    border-radius: 9px;
+    padding: 8px 11px;
+  }
+
+  .trait-bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .deck-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+
+  .hidden { display: none !important; }
+
+  /* =========================================================
+     MOBILE RESPONSIVE (360px - 560px)
+     ========================================================= */
+  @media (max-width: 580px) {
+    .xcard {
+      aspect-ratio: auto;
+      padding: 15px;
+    }
+    .xcard-top {
+      flex-wrap: nowrap;
+    }
+    .local-pill {
+      display: none;
+    }
+    .brand-title {
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .arch-pill {
+      font-size: 9px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+    .xcard-body {
+      grid-template-columns: 1fr;
+    }
+    .hero-num { font-size: 46px; }
+    .kpi-row-4 { grid-template-columns: 1fr 1fr; }
+    .kpi-row-3 { grid-template-columns: 1fr; }
+    .rhythm-grid { grid-template-columns: 1fr; }
+    .model-row { grid-template-columns: 115px 1fr 64px; }
+    .slide-h1 { font-size: 28px; }
+    .slide-h1 .serif-italic { font-size: 34px; }
+    .foot-quote { white-space: normal; font-size: 13.5px; }
+    .xcard-foot { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="t3w-root">
+  <!-- Studio Switcher Bar -->
+  <div class="studio-bar">
+    <div class="seg-group" role="tablist" aria-label="View mode">
+      <button class="seg-btn active" id="btnViewCard" data-view="card" role="tab" aria-selected="true">X Card (16:9)</button>
+      <button class="seg-btn" id="btnViewDeck" data-view="deck" role="tab" aria-selected="false">Deck (7 Slides)</button>
+    </div>
+
+    <div class="theme-strip" aria-label="Visual themes">
+      <button class="theme-pill active" data-theme="obsidian-rose"><span class="swatch" style="background:linear-gradient(135deg,#f43f8e,#7c3aed)"></span>Obsidian Rose</button>
+      <button class="theme-pill" data-theme="solar-eclipse"><span class="swatch" style="background:linear-gradient(135deg,#ff5d22,#fbbf24)"></span>Solar</button>
+      <button class="theme-pill" data-theme="editorial-zine"><span class="swatch" style="background:linear-gradient(135deg,#f4efe6,#e11d48)"></span>Editorial Zine</button>
+      <button class="theme-pill" data-theme="chromatic-glass"><span class="swatch" style="background:linear-gradient(135deg,#06b6d4,#818cf8)"></span>Prism</button>
+    </div>
+  </div>
+
+  <!-- Main Theme Surface -->
+  <div class="t3w-surface" id="surface" data-theme="obsidian-rose">
+
+    <!-- ==================== VIEW 1: VIRAL X SHARE CARD ==================== -->
+    <div id="viewCard">
+      <div class="stage-frame">
+        <div class="grain-overlay"></div>
+        <div class="stage-inner xcard" id="xcardStage">
+          <!-- Header -->
+          <div class="xcard-top">
+            <div class="brand-lockup">
+              <div class="brand-mark mono">T3</div>
+              <span class="brand-title mono">T3 CODE WRAPPED</span>
+              <span class="year-chip mono" id="xcPeriod">2026</span>
+            </div>
+            <div class="top-badges">
+              <span class="local-pill mono"><span class="local-dot"></span>LOCAL ONLY</span>
+              <span class="arch-pill mono" id="xcArchBadge">THE FLEET ADMIRAL</span>
+            </div>
+          </div>
+
+          <!-- Split Body -->
+          <div class="xcard-body">
+            <div class="xcard-left">
+              <div class="hero-block">
+                <div class="eyebrow mono">TOTAL TOKENS ORCHESTRATED</div>
+                <div class="hero-num tabular" id="xcHeroTokens">57.2B</div>
+                <div class="hero-sub tabular" id="xcHeroSub">
+                  <strong>97.5%</strong> cache hit · <strong>198M</strong> output · <strong>64M</strong> thinking
+                </div>
+              </div>
+
+              <div class="mini-grid">
+                <div class="mini-tile">
+                  <div class="mini-val tabular" id="xcRuns">16,603</div>
+                  <div class="mini-lbl mono">Agent Runs</div>
+                </div>
+                <div class="mini-tile">
+                  <div class="mini-val tabular" id="xcSubagents">7,266</div>
+                  <div class="mini-lbl mono">Subagents</div>
+                </div>
+                <div class="mini-tile">
+                  <div class="mini-val tabular" id="xcWorktrees">2,477</div>
+                  <div class="mini-lbl mono">Worktrees</div>
+                </div>
+                <div class="mini-tile">
+                  <div class="mini-val tabular" id="xcYolo">98.6%</div>
+                  <div class="mini-lbl mono">YOLO Full-Access</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="xcard-right">
+              <div class="bento-box">
+                <div>
+                  <div class="bento-head" style="margin-bottom:6px;">
+                    <span class="bento-title mono">MULTI-MODEL ARENA</span>
+                    <span class="bento-tag mono" id="xcTopModel">claude-opus-5-5</span>
+                  </div>
+                  <div class="arena-sub tabular" id="xcArenaSub">4 providers · 51 handoffs · 95.3% run completion</div>
+                </div>
+                <div>
+                  <div class="arena-bar" id="xcArenaBar"></div>
+                  <div class="arena-legend" id="xcArenaLegend"></div>
+                </div>
+              </div>
+
+              <div class="bento-box">
+                <div class="bento-head">
+                  <span class="bento-title mono" id="xcCadenceTitle">24H CADENCE · PEAK 4 PM</span>
+                  <span class="bento-tag mono" id="xcLeverage">8.0× LEVERAGE</span>
+                </div>
+                <div class="spark-wrap" id="xcSpark"></div>
+                <div class="vel-strip tabular" id="xcVelStrip"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="xcard-foot">
+            <div class="foot-quote serif-italic" id="xcQuote">“More parallel subagents than most engineering orgs.”</div>
+            <div class="foot-cmd mono" id="xcCmd">npx skills add t3-code-wrapped</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Action Bar -->
+      <div class="action-bar">
+        <div class="action-left">
+          <button class="act-btn primary" id="btnExportPng">Export 2400×1350 PNG</button>
+          <button class="act-btn" id="btnCopyTweet">Copy X Post</button>
+          <button class="act-btn" id="btnPrivacy">Privacy: Safe for X</button>
+        </div>
+        <div class="action-right">
+          <span class="toast mono" id="toastMsg"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: 7-SLIDE WRAPPED DECK ==================== -->
+    <div id="viewDeck" class="hidden">
+      <div class="stage-frame">
+        <div class="grain-overlay"></div>
+        <div class="stage-inner deck-stage">
+          <div>
+            <div class="deck-progress" id="deckProgress"></div>
+            <div class="deck-head" style="margin-top: 12px;">
+              <span class="slide-chapter mono" id="slideChapter">01 / 07 · UNWRAP</span>
+              <div class="deck-nav-pills">
+                <button class="nav-circle" id="btnPrev" aria-label="Previous slide">&#8592;</button>
+                <button class="nav-circle" id="btnNext" aria-label="Next slide">&#8594;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-content" id="slideBody"></div>
+
+          <div class="deck-foot mono">
+            <span id="deckFootLeft">T3 CODE WRAPPED · 100% LOCAL</span>
+            <span id="deckFootRight">Use &#8592; / &#8594; keys or click segments</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const STATS = /*__T3_WRAPPED_STATS__*/null;
+  const CONFIG = /*__T3_WRAPPED_CONFIG__*/{};
+
+  if (!STATS) {
+    document.getElementById('slideBody').innerHTML = '<p>No stats injected. Run <code>node scripts/cli.mjs --demo</code>.</p>';
+    return;
+  }
+
+  // Detect standalone browser vs T3 Code inline iframe
+  try {
+    const bgVar = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
+    if (!bgVar) document.body.classList.add('t3w-standalone');
+  } catch (_) {}
+
+  let state = {
+    view: CONFIG.defaultView || 'card',
+    theme: CONFIG.defaultTheme || 'obsidian-rose',
+    privacySafe: CONFIG.privacySafe !== false,
+    slide: 0,
+  };
+
+  const PROVIDER_COLORS = {
+    'obsidian-rose': { Claude: '#f43f8e', Gemini: '#38bdf8', Codex: '#34d399', Grok: '#fbbf24', Other: '#a78bfa' },
+    'solar-eclipse': { Claude: '#ff5d22', Gemini: '#fbbf24', Codex: '#fb7185', Grok: '#38bdf8', Other: '#c084fc' },
+    'editorial-zine': { Claude: '#e11d48', Gemini: '#1d4ed8', Codex: '#15803d', Grok: '#d97706', Other: '#6d28d9' },
+    'chromatic-glass': { Claude: '#818cf8', Gemini: '#22d3ee', Codex: '#34d399', Grok: '#f472b6', Other: '#fbbf24' },
+  };
+
+  const THEME_CANVAS = {
+    'obsidian-rose': {
+      bg: '#07070b', panel: 'rgba(255,255,255,0.048)', border: 'rgba(255,255,255,0.12)', soft: 'rgba(255,255,255,0.075)',
+      ink: '#fafafc', ink2: 'rgba(244,244,250,0.74)', ink3: 'rgba(244,244,250,0.46)',
+      accent: '#f43f8e', accent2: '#8b5cf6', accent3: '#38bdf8',
+      heroTop: '#ffffff', heroBot: '#f8c6df', pillBg: 'rgba(244,63,142,0.22)', pillInk: '#ffffff',
+      g1: 'rgba(244,63,142,0.38)', g2: 'rgba(124,58,237,0.34)', g3: 'rgba(56,189,248,0.14)', light: false
+    },
+    'solar-eclipse': {
+      bg: '#090706', panel: 'rgba(255,246,238,0.05)', border: 'rgba(255,230,210,0.14)', soft: 'rgba(255,230,210,0.08)',
+      ink: '#fffaf5', ink2: 'rgba(255,240,228,0.76)', ink3: 'rgba(255,234,218,0.48)',
+      accent: '#ff5d22', accent2: '#f43f5e', accent3: '#fbbf24',
+      heroTop: '#fffdf9', heroBot: '#ffd2a6', pillBg: 'rgba(255,93,34,0.24)', pillInk: '#ffffff',
+      g1: 'rgba(255,93,34,0.42)', g2: 'rgba(244,63,94,0.30)', g3: 'rgba(251,191,36,0.15)', light: false
+    },
+    'editorial-zine': {
+      bg: '#f4efe6', panel: 'rgba(16,16,20,0.045)', border: 'rgba(16,16,20,0.18)', soft: 'rgba(16,16,20,0.10)',
+      ink: '#111115', ink2: 'rgba(17,17,21,0.72)', ink3: 'rgba(17,17,21,0.52)',
+      accent: '#e11d48', accent2: '#1d4ed8', accent3: '#15803d',
+      heroTop: '#0d0d11', heroBot: '#373742', pillBg: 'rgba(225,29,72,0.13)', pillInk: '#e11d48',
+      g1: 'rgba(225,29,72,0.14)', g2: 'rgba(29,78,216,0.11)', g3: 'rgba(21,128,61,0.07)', light: true
+    },
+    'chromatic-glass': {
+      bg: '#050814', panel: 'rgba(226,240,255,0.05)', border: 'rgba(186,224,255,0.14)', soft: 'rgba(186,224,255,0.08)',
+      ink: '#f4f9ff', ink2: 'rgba(226,240,255,0.76)', ink3: 'rgba(210,232,255,0.48)',
+      accent: '#06b6d4', accent2: '#818cf8', accent3: '#34d399',
+      heroTop: '#ffffff', heroBot: '#a5f3fc', pillBg: 'rgba(6,182,212,0.22)', pillInk: '#ffffff',
+      g1: 'rgba(6,182,212,0.36)', g2: 'rgba(99,102,241,0.34)', g3: 'rgba(52,211,153,0.16)', light: false
+    },
+  };
+
+  function pColor(name) {
+    const map = PROVIDER_COLORS[state.theme] || PROVIDER_COLORS['obsidian-rose'];
+    return map[name] || map.Other;
+  }
+
+  function fmtCompact(n) {
+    if (n == null || Number.isNaN(n)) return '0';
+    const abs = Math.abs(n);
+    if (abs >= 1e12) return (n / 1e12).toFixed(1) + 'T';
+    if (abs >= 1e9) return (n / 1e9).toFixed(1) + 'B';
+    if (abs >= 1e6) return (n / 1e6).toFixed(abs >= 100e6 ? 0 : 1) + 'M';
+    if (abs >= 1e3) return (n / 1e3).toFixed(abs >= 100e3 ? 0 : 1) + 'K';
+    return String(Math.round(n));
+  }
+
+  function fmtNum(n) {
+    return Number(n || 0).toLocaleString('en-US');
+  }
+
+  function fmtHour(h) {
+    const hr = ((h % 24) + 24) % 24;
+    if (hr === 0) return '12 AM';
+    if (hr < 12) return hr + ' AM';
+    if (hr === 12) return '12 PM';
+    return (hr - 12) + ' PM';
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toastMsg');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  /* =========================================================
+     RENDER X SHARE CARD
+     ========================================================= */
+  function renderXCard() {
+    const H = STATS.headline;
+    const F = STATS.fleet;
+    const A = STATS.arena;
+    const R = STATS.rhythm;
+    const D = STATS.dna;
+    const AR = STATS.archetype;
+
+    document.getElementById('xcPeriod').textContent = STATS.period?.label || '2026';
+    document.getElementById('xcArchBadge').textContent = AR.title.toUpperCase();
+    document.getElementById('xcHeroTokens').textContent = fmtCompact(H.totalTokens);
+    document.getElementById('xcHeroSub').innerHTML =
+      `<strong>${H.cacheHitRatePct}%</strong> cache hit &middot; <strong>${fmtCompact(H.outputTokens)}</strong> out &middot; <strong>${fmtCompact(H.reasoningTokens)}</strong> thinking`;
+
+    document.getElementById('xcRuns').textContent = fmtNum(H.totalRuns);
+    document.getElementById('xcSubagents').textContent = fmtNum(F.subagentsTotal);
+    document.getElementById('xcWorktrees').textContent = fmtNum(F.worktreeThreads);
+    document.getElementById('xcYolo').textContent = `${D.yoloPct}%`;
+    document.getElementById('xcTopModel').textContent = A.topModel || 'n/a';
+    document.getElementById('xcArenaSub').innerHTML =
+      `<strong>${(A.providers || []).length}</strong> providers &middot; <strong>${fmtNum(F.crossProviderHandoffs)}</strong> handoffs &middot; <strong>${H.completionRatePct}%</strong> completed`;
+    document.getElementById('xcCadenceTitle').textContent = `24H CADENCE · PEAK ${fmtHour(R.peakHour)}`;
+    document.getElementById('xcLeverage').textContent = `${Number(F.leverageRatio || 1).toFixed(1)}× LEVERAGE`;
+    document.getElementById('xcQuote').textContent = `“${AR.tagline}”`;
+    document.getElementById('xcCmd').textContent = CONFIG.repoCommand || 'npx skills add t3-code-wrapped';
+
+    // Model Arena stacked bar + legend
+    const providers = (A.providers || []).slice(0, 4);
+    const barEl = document.getElementById('xcArenaBar');
+    const legEl = document.getElementById('xcArenaLegend');
+    barEl.innerHTML = providers
+      .map((p) => `<div class="arena-seg" style="width:${Math.max(3, p.sharePct)}%;background:${pColor(p.name)}"></div>`)
+      .join('');
+    legEl.innerHTML = providers
+      .map(
+        (p) => `
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:${pColor(p.name)}"></span>${esc(p.name)}</span>
+          <span class="legend-pct tabular">${p.sharePct}%</span>
+        </div>`
+      )
+      .join('');
+
+    // 24h Sparkline
+    const hours = R.hourBuckets || new Array(24).fill(0);
+    const maxH = Math.max(1, ...hours);
+    const sparkEl = document.getElementById('xcSpark');
+    sparkEl.innerHTML = hours
+      .map((v, idx) => {
+        const pct = Math.max(7, Math.round((v / maxH) * 100));
+        const cls = idx === R.peakHour ? 'peak' : pct >= 72 ? 'high' : pct >= 38 ? 'mid' : '';
+        return `<div class="spark-bar ${cls}" style="height:${pct}%" title="${fmtHour(idx)}: ${fmtNum(v)} runs"></div>`;
+      })
+      .join('');
+
+    // Bottom velocity strip
+    const dbGb = Number(STATS.profile?.dbSizeGb || 0).toFixed(1);
+    document.getElementById('xcVelStrip').innerHTML = `
+      <span><strong>${fmtNum(F.checkpointsCount)}</strong> checkpoints</span>
+      <span><strong>${R.longestStreakDays}d</strong> streak</span>
+      <span><strong>${dbGb} GB</strong> brain</span>
+    `;
+  }
+
+  /* =========================================================
+     RENDER 7-SLIDE WRAPPED DECK
+     ========================================================= */
+  const SLIDE_META = [
+    '01 / 07 · UNWRAP',
+    '02 / 07 · THE TOKEN FURNACE',
+    '03 / 07 · MULTI-MODEL ARENA',
+    '04 / 07 · THE AGENT FLEET',
+    '05 / 07 · CIRCADIAN CADENCE',
+    '06 / 07 · PROMPT DNA',
+    '07 / 07 · YOUR ARCHETYPE',
+  ];
+
+  function renderSlide() {
+    const idx = state.slide;
+    const H = STATS.headline;
+    const F = STATS.fleet;
+    const A = STATS.arena;
+    const R = STATS.rhythm;
+    const D = STATS.dna;
+    const AR = STATS.archetype;
+
+    document.getElementById('slideChapter').textContent = SLIDE_META[idx];
+    const prog = document.getElementById('deckProgress');
+    prog.innerHTML = SLIDE_META.map(
+      (_, i) => `<button class="prog-seg ${i < idx ? 'done' : i === idx ? 'active' : ''}" data-go="${i}" aria-label="Slide ${i + 1}"></button>`
+    ).join('');
+
+    const body = document.getElementById('slideBody');
+    // Re-trigger entrance animation cleanly
+    body.style.animation = 'none';
+    void body.offsetWidth;
+    body.style.animation = '';
+
+    if (idx === 0) {
+      const span = STATS.period?.earliestDate && STATS.period?.latestDate
+        ? `${STATS.period.earliestDate} → ${STATS.period.latestDate}`
+        : STATS.period?.label || '2026';
+      body.innerHTML = `
+        <div class="eyebrow mono">${esc(span)} · ${H.activeProjects} PROJECTS</div>
+        <h1 class="slide-h1">Your ${esc(STATS.period?.label || '2026')} in <span class="serif-italic">T3 Code.</span></h1>
+        <p class="slide-lead">Every multi-model run, parallel subagent, git worktree, and late-night marathon — extracted locally in milliseconds with zero bytes uploaded.</p>
+        <div class="kpi-row-4">
+          <div class="kpi-card"><div class="kpi-num tabular">${fmtCompact(H.totalTokens)}</div><div class="kpi-sub mono">Tokens</div></div>
+          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(H.totalThreads)}</div><div class="kpi-sub mono">Threads</div></div>
+          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(H.totalRuns)}</div><div class="kpi-sub mono">Agent Runs</div></div>
+          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(Math.round(R.totalAgentHours))}h</div><div class="kpi-sub mono">Agent Compute</div></div>
+        </div>
+      `;
+    } else if (idx === 1) {
+      const novels = Math.max(1, Math.round(H.totalTokens / 135000));
+      const cachedW = Math.max(4, H.cacheHitRatePct);
+      const outW = Math.max(2, Math.min(18, H.totalTokens ? (H.outputTokens / H.totalTokens) * 100 * 6 : 2));
+      const freshW = Math.max(2, 100 - cachedW - outW);
+      body.innerHTML = `
+        <div class="eyebrow mono">HONEST NON-DOUBLE-COUNTED TOKEN ACCOUNTING</div>
+        <h1 class="slide-h1"><span class="tabular">${fmtCompact(H.totalTokens)}</span> tokens <span class="serif-italic">processed</span>.</h1>
+        <p class="slide-lead">Roughly <strong>${fmtNum(novels)} full-length novels</strong> of context — with prompt caching absorbing <strong>${H.cacheHitRatePct}%</strong> of your input load.</p>
+        <div class="arena-bar" style="height:12px;margin-bottom:14px;">
+          <div class="arena-seg" style="width:${cachedW}%;background:var(--accent)"></div>
+          <div class="arena-seg" style="width:${freshW}%;background:var(--accent-2)"></div>
+          <div class="arena-seg" style="width:${outW}%;background:var(--accent-3)"></div>
+        </div>
+        <div class="kpi-row-3">
+          <div class="kpi-card">
+            <div class="kpi-num tabular">${fmtCompact(H.outputTokens)}</div>
+            <div class="kpi-sub mono">Output Generated</div>
+            <div class="kpi-note tabular">${fmtCompact(H.reasoningTokens)} reasoning tokens</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num tabular">${H.cacheHitRatePct}%</div>
+            <div class="kpi-sub mono">Cache Hit Rate</div>
+            <div class="kpi-note tabular">${fmtCompact(H.cachedInputTokens)} cached reads</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num tabular">~$${fmtCompact(H.estimatedCacheSavedUsd)}</div>
+            <div class="kpi-sub mono">Est. Cache Savings</div>
+            <div class="kpi-note tabular">~$${fmtCompact(H.estimatedApiUsd)} est. API equiv.</div>
+          </div>
+        </div>
+      `;
+    } else if (idx === 2) {
+      const providers = (A.providers || []).slice(0, 5);
+      const models = (A.topModels || []).slice(0, 5);
+      const maxM = Math.max(1, ...models.map((m) => m.runs));
+      body.innerHTML = `
+        <div class="eyebrow mono">${providers.length} PROVIDERS · ${F.crossProviderHandoffs} CROSS-PROVIDER HANDOFFS</div>
+        <h1 class="slide-h1">Your Multi-Model <span class="serif-italic">Arena</span>.</h1>
+        <div class="arena-bar" style="height:11px;margin:6px 0 14px;">
+          ${providers.map((p) => `<div class="arena-seg" style="width:${Math.max(3, p.sharePct)}%;background:${pColor(p.name)}"></div>`).join('')}
+        </div>
+        <div class="model-list">
+          ${models
+            .map(
+              (m) => `
+            <div class="model-row">
+              <span class="model-name mono">${esc(m.model)}</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, Math.round((m.runs / maxM) * 100))}%;background:${pColor(m.provider)}"></div></div>
+              <span class="model-stat mono tabular">${fmtNum(m.runs)} (${m.sharePct}%)</span>
+            </div>`
+            )
+            .join('')}
+        </div>
+      `;
+    } else if (idx === 3) {
+      const natPct = F.subagentsTotal ? Math.round((F.subagentsNative / F.subagentsTotal) * 100) : 50;
+      const delPct = 100 - natPct;
+      body.innerHTML = `
+        <div class="eyebrow mono">PARALLEL ORCHESTRATION · T3 CODE EXCLUSIVE</div>
+        <h1 class="slide-h1"><span class="tabular">${fmtNum(F.subagentsTotal)}</span> subagents <span class="serif-italic">deployed</span>.</h1>
+        <p class="slide-lead">Every human prompt triggered <strong>${F.leverageRatio}×</strong> agent runs &amp; subagents — splitting <strong>${fmtNum(F.subagentsNative)} native</strong> and <strong>${fmtNum(F.subagentsDelegated)} cross-provider</strong> delegates.</p>
+        <div class="arena-bar" style="height:10px;margin-bottom:14px;">
+          <div class="arena-seg" style="width:${Math.max(4, natPct)}%;background:var(--accent)"></div>
+          <div class="arena-seg" style="width:${Math.max(4, delPct)}%;background:var(--accent-3)"></div>
+        </div>
+        <div class="kpi-row-4">
+          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(F.worktreeThreads)}</div><div class="kpi-sub mono">Worktrees</div></div>
+          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(F.checkpointsCount)}</div><div class="kpi-sub mono">Checkpoints</div></div>
+          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(F.plansCount)}</div><div class="kpi-sub mono">Plans Drafted</div></div>
+          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(F.contextTransfersTotal)}</div><div class="kpi-sub mono">Transfers</div></div>
+        </div>
+      `;
+    } else if (idx === 4) {
+      const hours = R.hourBuckets || new Array(24).fill(0);
+      const maxH = Math.max(1, ...hours);
+      const hm = R.heatmap || [];
+      const maxD = Math.max(1, ...hm.map((d) => d.count));
+      const hmCells = hm
+        .map((d) => {
+          const ratio = d.count / maxD;
+          const op = d.count === 0 ? 0.08 : ratio < 0.25 ? 0.3 : ratio < 0.55 ? 0.55 : ratio < 0.8 ? 0.8 : 1;
+          const bg = d.count === 0 ? 'var(--bg-panel-strong)' : 'var(--accent)';
+          return `<div class="hm-cell" style="background:${bg};opacity:${op}" title="${d.date}: ${d.count} runs"></div>`;
+        })
+        .join('');
+      const parallelMult = R.activeDays ? (R.totalAgentHours / (R.activeDays * 24)).toFixed(1) : '1.0';
+      body.innerHTML = `
+        <div class="eyebrow mono">${R.activeDays} ACTIVE DAYS · ${R.longestStreakDays}-DAY STREAK · ${parallelMult}× REAL-TIME PARALLELISM</div>
+        <h1 class="slide-h1">Peak flow at <span class="serif-italic">${fmtHour(R.peakHour)}</span>.</h1>
+        <div class="rhythm-grid">
+          <div class="chart-panel">
+            <div class="bento-head" style="margin-bottom:2px;">
+              <span class="bento-title mono">24-HOUR SPECTRUM</span>
+              <span class="bento-tag mono">${R.nightSharePct}% NIGHT SHIFT</span>
+            </div>
+            <div class="full-spark">
+              ${hours
+                .map((v, i) => {
+                  const p = Math.max(6, Math.round((v / maxH) * 100));
+                  const cls = i === R.peakHour ? 'peak' : p >= 70 ? 'high' : 'mid';
+                  return `<div class="spark-bar ${cls}" style="height:${p}%" title="${fmtHour(i)}: ${v}"></div>`;
+                })
+                .join('')}
+            </div>
+            <div class="axis-row mono"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></div>
+          </div>
+          <div class="chart-panel">
+            <div class="bento-head" style="margin-bottom:2px;">
+              <span class="bento-title mono">LAST 12 WEEKS</span>
+              <span class="bento-tag mono">MAX ${fmtNum(R.busiestDayRuns)} / DAY</span>
+            </div>
+            <div class="heatmap-grid">${hmCells}</div>
+            <div class="axis-row mono"><span>Busiest: ${esc(R.busiestDay || 'n/a')}</span><span>${fmtNum(Math.round(R.totalAgentHours))}h compute</span></div>
+          </div>
+        </div>
+      `;
+    } else if (idx === 5) {
+      body.innerHTML = `
+        <div class="eyebrow mono">BEHAVIORAL TELEMETRY · LOCAL ONLY</div>
+        <h1 class="slide-h1"><span class="tabular">${D.yoloPct}%</span> Full-Access <span class="serif-italic">YOLO</span>.</h1>
+        <p class="slide-lead">You wrote <strong>${fmtNum(D.humanMessages || D.userMessages)}</strong> human prompts (avg <strong>${fmtNum(D.avgPromptChars)} chars</strong>) and received <strong>${fmtNum(D.assistantMessages)}</strong> assistant responses.</p>
+        <div class="kpi-row-4">
+          <div class="kpi-card"><div class="kpi-num tabular">${D.politePct}%</div><div class="kpi-sub mono">Said Please/Ty</div></div>
+          <div class="kpi-card"><div class="kpi-num tabular">${D.urgentPct}%</div><div class="kpi-sub mono">Fix / Revert</div></div>
+          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(D.maxThreadItems)}</div><div class="kpi-sub mono">Longest Thread</div></div>
+          <div class="kpi-card"><div class="kpi-num tabular">${STATS.profile?.dbSizeGb || 0} GB</div><div class="kpi-sub mono">SQLite Brain</div></div>
+        </div>
+      `;
+    } else {
+      const topProjs = (STATS.topProjects || []).slice(0, 3);
+      const projLine = topProjs
+        .map((p) => `${state.privacySafe ? p.redactedName : p.name} (${p.sharePct}%)`)
+        .join(' · ');
+      body.innerHTML = `
+        <div class="eyebrow mono">${esc(AR.rarity)} · ARCHETYPE REVEAL</div>
+        <h1 class="slide-h1">${esc(AR.prefix)} <span class="serif-italic">${esc(AR.serifAccent)}</span>.</h1>
+        <p class="slide-lead" style="margin-bottom:8px;">“${esc(AR.tagline)}”</p>
+        <div class="traits-list">
+          ${(AR.traits || []).map((t) => `<div class="trait-item"><span class="trait-bullet"></span><span>${esc(t)}</span></div>`).join('')}
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span class="mono" style="font-size:10.5px;color:var(--ink-3);">Top Focus: ${esc(projLine || 'Multi-repo')}</span>
+          <button class="act-btn primary" id="btnJumpCard">Open X Share Card &rarr;</button>
+        </div>
+      `;
+      const jump = document.getElementById('btnJumpCard');
+      if (jump) jump.addEventListener('click', () => setView('card'));
+    }
+
+    // Bind progress clicks
+    prog.querySelectorAll('.prog-seg').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.slide = Number(b.dataset.go);
+        renderSlide();
+      });
+    });
+  }
+
+  /* =========================================================
+     PURE RETINA CANVAS2D PNG EXPORTER (2400x1350 · ZERO DEPS)
+     ========================================================= */
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function exportRetinaPng() {
+    const W = 2400, H = 1350;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const T = THEME_CANVAS[state.theme] || THEME_CANVAS['obsidian-rose'];
+    const HS = STATS.headline;
+    const F = STATS.fleet;
+    const A = STATS.arena;
+    const R = STATS.rhythm;
+    const D = STATS.dna;
+    const AR = STATS.archetype;
+
+    // 1. Base background
+    ctx.fillStyle = T.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Layered atmospheric mesh gradients
+    const blobs = [
+      [W * 0.90, H * 0.08, W * 0.62, T.g1],
+      [W * 0.08, H * 0.94, W * 0.60, T.g2],
+      [W * 0.58, H * 0.54, W * 0.44, T.g3],
+    ];
+    for (const [cx, cy, rad, col] of blobs) {
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      g.addColorStop(0, col);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // 3. Subtle architectural grid
+    ctx.strokeStyle = T.light ? 'rgba(17,17,21,0.04)' : 'rgba(255,255,255,0.032)';
+    ctx.lineWidth = 1.5;
+    for (let x = 0; x <= W; x += 84) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y <= H; y += 84) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    // 4. Outer framing card glow + hairline
+    const pad = 74;
+    roundRect(ctx, 28, 28, W - 56, H - 56, 44);
+    ctx.strokeStyle = T.border;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Top specular rim line
+    const rimG = ctx.createLinearGradient(120, 28, W - 120, 28);
+    rimG.addColorStop(0, 'rgba(255,255,255,0)');
+    rimG.addColorStop(0.35, T.accent);
+    rimG.addColorStop(0.55, T.light ? 'rgba(17,17,21,0.35)' : 'rgba(255,255,255,0.65)');
+    rimG.addColorStop(0.78, T.accent2);
+    rimG.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.strokeStyle = rimG;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(120, 28);
+    ctx.lineTo(W - 120, 28);
+    ctx.stroke();
+
+    // 5. Header row
+    const topY = 94;
+    roundRect(ctx, pad, topY, 64, 64, 16);
+    ctx.fillStyle = T.accent;
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 30px "JetBrains Mono", monospace';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('T3', pad + 14, topY + 34);
+
+    ctx.fillStyle = T.ink;
+    ctx.font = '700 30px "JetBrains Mono", monospace';
+    ctx.fillText('T3 CODE WRAPPED', pad + 88, topY + 33);
+
+    const yr = STATS.period?.label || '2026';
+    roundRect(ctx, pad + 408, topY + 12, 108, 42, 21);
+    ctx.fillStyle = T.panel;
+    ctx.fill();
+    ctx.strokeStyle = T.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = T.ink2;
+    ctx.font = '600 24px "JetBrains Mono", monospace';
+    ctx.fillText(yr, pad + 432, topY + 34);
+
+    // Archetype pill top-right
+    const badgeTxt = AR.title.toUpperCase();
+    ctx.font = '700 24px "JetBrains Mono", monospace';
+    const bw = ctx.measureText(badgeTxt).width + 58;
+    roundRect(ctx, W - pad - bw, topY + 8, bw, 48, 24);
+    ctx.fillStyle = T.pillBg;
+    ctx.fill();
+    ctx.strokeStyle = T.accent;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = T.pillInk;
+    ctx.fillText(badgeTxt, W - pad - bw + 29, topY + 33);
+
+    // 6. Left Hero Column
+    const leftX = pad;
+    const leftW = 1010;
+    ctx.fillStyle = T.ink3;
+    ctx.font = '600 24px "JetBrains Mono", monospace';
+    ctx.fillText('TOTAL TOKENS ORCHESTRATED', leftX, 246);
+
+    const heroStr = fmtCompact(HS.totalTokens);
+    const heroG = ctx.createLinearGradient(0, 275, 0, 470);
+    heroG.addColorStop(0, T.heroTop);
+    heroG.addColorStop(1, T.heroBot);
+    ctx.fillStyle = heroG;
+    ctx.font = '800 186px "Plus Jakarta Sans", -apple-system, sans-serif';
+    ctx.fillText(heroStr, leftX - 6, 376);
+
+    ctx.fillStyle = T.ink2;
+    ctx.font = '500 30px "Plus Jakarta Sans", -apple-system, sans-serif';
+    ctx.fillText(
+      `${HS.cacheHitRatePct}% cache hit  ·  ${fmtCompact(HS.outputTokens)} output  ·  ${fmtCompact(HS.reasoningTokens)} thinking`,
+      leftX,
+      504
+    );
+
+    // 2x2 Stat tiles
+    const tiles = [
+      [fmtNum(HS.totalRuns), 'AGENT RUNS'],
+      [fmtNum(F.subagentsTotal), 'SUBAGENTS'],
+      [fmtNum(F.worktreeThreads), 'WORKTREES'],
+      [`${D.yoloPct}%`, 'YOLO FULL-ACCESS'],
+    ];
+    const tileW = (leftW - 26) / 2;
+    const tileH = 192;
+    tiles.forEach(([val, lbl], i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const tx = leftX + col * (tileW + 26);
+      const ty = 582 + row * (tileH + 26);
+      roundRect(ctx, tx, ty, tileW, tileH, 26);
+      ctx.fillStyle = T.panel;
+      ctx.fill();
+      ctx.strokeStyle = T.border;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = T.ink;
+      ctx.font = '800 58px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.fillText(val, tx + 32, ty + 78);
+
+      ctx.fillStyle = T.ink3;
+      ctx.font = '600 22px "JetBrains Mono", monospace';
+      ctx.fillText(lbl, tx + 32, ty + 144);
+    });
+
+    // 7. Right Bento Column
+    const rightX = leftX + leftW + 52;
+    const rightW = W - rightX - pad;
+
+    // Bento 1: Multi-Model Arena
+    const b1Y = 224, b1H = 372;
+    roundRect(ctx, rightX, b1Y, rightW, b1H, 30);
+    ctx.fillStyle = T.panel;
+    ctx.fill();
+    ctx.strokeStyle = T.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = T.ink3;
+    ctx.font = '700 24px "JetBrains Mono", monospace';
+    ctx.fillText('MULTI-MODEL ARENA', rightX + 38, b1Y + 48);
+
+    ctx.fillStyle = T.ink2;
+    ctx.font = '500 24px "Plus Jakarta Sans", -apple-system, sans-serif';
+    ctx.fillText(
+      `${(A.providers || []).length} providers  ·  ${fmtNum(F.crossProviderHandoffs)} handoffs  ·  ${HS.completionRatePct}% completed`,
+      rightX + 38,
+      b1Y + 92
+    );
+
+    const mvp = A.topModel || 'n/a';
+    ctx.font = '600 24px "JetBrains Mono", monospace';
+    const mw = Math.min(460, ctx.measureText(mvp).width + 44);
+    roundRect(ctx, rightX + rightW - 38 - mw, b1Y + 24, mw, 48, 14);
+    ctx.fillStyle = T.soft;
+    ctx.fill();
+    ctx.fillStyle = T.ink;
+    ctx.fillText(mvp, rightX + rightW - 38 - mw + 22, b1Y + 49);
+
+    // Stacked bar
+    const barX = rightX + 38, barY = b1Y + 138, barW = rightW - 76, barH = 28;
+    const providers = (A.providers || []).slice(0, 4);
+    let curX = barX;
+    providers.forEach((p, idx) => {
+      const segW = Math.max(24, (p.sharePct / 100) * (barW - (providers.length - 1) * 8));
+      roundRect(ctx, curX, barY, Math.min(segW, barX + barW - curX), barH, 14);
+      ctx.fillStyle = pColor(p.name);
+      ctx.fill();
+      curX += segW + 8;
+    });
+
+    // 2x2 Provider Legend
+    providers.forEach((p, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const lx = barX + col * (barW / 2 + 12);
+      const ly = b1Y + 224 + row * 68;
+      ctx.beginPath();
+      ctx.arc(lx + 11, ly, 10, 0, Math.PI * 2);
+      ctx.fillStyle = pColor(p.name);
+      ctx.fill();
+      ctx.fillStyle = T.ink2;
+      ctx.font = '500 30px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.fillText(p.name, lx + 34, ly + 1);
+      ctx.fillStyle = T.ink;
+      ctx.font = '700 30px "JetBrains Mono", monospace';
+      const pctS = `${p.sharePct}%`;
+      const pw = ctx.measureText(pctS).width;
+      ctx.fillText(pctS, lx + barW / 2 - 28 - pw, ly + 1);
+    });
+
+    // Bento 2: 24h Cadence
+    const b2Y = b1Y + b1H + 34, b2H = 362;
+    roundRect(ctx, rightX, b2Y, rightW, b2H, 30);
+    ctx.fillStyle = T.panel;
+    ctx.fill();
+    ctx.strokeStyle = T.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = T.ink3;
+    ctx.font = '700 24px "JetBrains Mono", monospace';
+    ctx.fillText(`24H CADENCE · PEAK ${fmtHour(R.peakHour)}`, rightX + 38, b2Y + 52);
+
+    const levTxt = `${Number(F.leverageRatio || 1).toFixed(1)}× LEVERAGE`;
+    ctx.font = '600 24px "JetBrains Mono", monospace';
+    const lw = ctx.measureText(levTxt).width + 44;
+    roundRect(ctx, rightX + rightW - 38 - lw, b2Y + 26, lw, 48, 14);
+    ctx.fillStyle = T.soft;
+    ctx.fill();
+    ctx.fillStyle = T.ink;
+    ctx.fillText(levTxt, rightX + rightW - 38 - lw + 22, b2Y + 51);
+
+    const hours = R.hourBuckets || new Array(24).fill(0);
+    const maxHr = Math.max(1, ...hours);
+    const spX = rightX + 38, spW = rightW - 76, spBase = b2Y + 252, spMaxH = 148;
+    const gap = 10;
+    const colW = (spW - gap * 23) / 24;
+    hours.forEach((v, i) => {
+      const pct = Math.max(0.08, v / maxHr);
+      const ch = pct * spMaxH;
+      roundRect(ctx, spX + i * (colW + gap), spBase - ch, colW, ch, 8);
+      ctx.fillStyle = i === R.peakHour ? T.accent : pct >= 0.72 ? T.accent2 : T.light ? 'rgba(17,17,21,0.22)' : 'rgba(255,255,255,0.20)';
+      ctx.fill();
+    });
+
+    ctx.strokeStyle = T.soft;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(spX, b2Y + 284);
+    ctx.lineTo(spX + spW, b2Y + 284);
+    ctx.stroke();
+
+    ctx.fillStyle = T.ink2;
+    ctx.font = '600 24px "JetBrains Mono", monospace';
+    ctx.fillText(`${fmtNum(F.checkpointsCount)} checkpoints`, spX, b2Y + 324);
+    const streakTxt = `${R.longestStreakDays}d streak`;
+    ctx.fillText(streakTxt, spX + spW * 0.45, b2Y + 324);
+    const dbTxt = `${Number(STATS.profile?.dbSizeGb || 0).toFixed(1)} GB brain`;
+    const dbW = ctx.measureText(dbTxt).width;
+    ctx.fillText(dbTxt, spX + spW - dbW, b2Y + 324);
+
+    // 8. Footer Strip
+    const footY = H - 156;
+    ctx.strokeStyle = T.soft;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pad, footY);
+    ctx.lineTo(W - pad, footY);
+    ctx.stroke();
+
+    ctx.fillStyle = T.ink2;
+    ctx.font = 'italic 44px "Instrument Serif", Georgia, serif';
+    ctx.fillText(`“${AR.tagline}”`, pad, footY + 62);
+
+    const cmd = CONFIG.repoCommand || 'npx skills add t3-code-wrapped';
+    ctx.font = '600 24px "JetBrains Mono", monospace';
+    const cw = ctx.measureText(cmd).width + 52;
+    roundRect(ctx, W - pad - cw, footY + 32, cw, 58, 16);
+    ctx.fillStyle = T.panel;
+    ctx.fill();
+    ctx.strokeStyle = T.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = T.ink;
+    ctx.fillText(cmd, W - pad - cw + 26, footY + 62);
+
+    // Trigger PNG download
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `t3-code-wrapped-${yr}-${state.theme}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast(`Exported 2400×1350 PNG (${state.theme})`);
+  }
+
+  function copyTweet() {
+    const H = STATS.headline;
+    const F = STATS.fleet;
+    const A = STATS.arena;
+    const D = STATS.dna;
+    const AR = STATS.archetype;
+    const split = (A.providers || [])
+      .slice(0, 4)
+      .map((p) => `${p.name} ${p.sharePct}%`)
+      .join(' · ');
+    const tweet = [
+      `My ${STATS.period?.label || '2026'} T3 Code Wrapped — "${AR.title}"`,
+      ``,
+      `• ${fmtCompact(H.totalTokens)} tokens (${H.cacheHitRatePct}% cache hit)`,
+      `• ${fmtNum(H.totalRuns)} runs · ${fmtNum(F.subagentsTotal)} subagents · ${fmtNum(F.worktreeThreads)} worktrees`,
+      `• Model split: ${split}`,
+      `• ${D.yoloPct}% full-access YOLO mode`,
+      ``,
+      `100% local, zero data uploaded. Generate yours:`,
+      CONFIG.repoCommand || 'npx skills add t3-code-wrapped',
+    ].join('\n');
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tweet).then(
+        () => showToast('Copied X post to clipboard!'),
+        () => showToast('Clipboard blocked in preview — open HTML locally to copy')
+      );
+    } else {
+      showToast('Open HTML locally to copy to clipboard');
+    }
+  }
+
+  /* =========================================================
+     CONTROLS & EVENT BINDING
+     ========================================================= */
+  function setView(v) {
+    state.view = v;
+    document.getElementById('viewCard').classList.toggle('hidden', v !== 'card');
+    document.getElementById('viewDeck').classList.toggle('hidden', v !== 'deck');
+    document.getElementById('btnViewCard').classList.toggle('active', v === 'card');
+    document.getElementById('btnViewDeck').classList.toggle('active', v === 'deck');
+    if (v === 'deck') renderSlide();
+    else renderXCard();
+  }
+
+  function setTheme(t) {
+    state.theme = t;
+    document.getElementById('surface').setAttribute('data-theme', t);
+    document.querySelectorAll('.theme-pill').forEach((p) => {
+      p.classList.toggle('active', p.dataset.theme === t);
+    });
+    renderXCard();
+    if (state.view === 'deck') renderSlide();
+  }
+
+  document.getElementById('btnViewCard').addEventListener('click', () => setView('card'));
+  document.getElementById('btnViewDeck').addEventListener('click', () => setView('deck'));
+  document.querySelectorAll('.theme-pill').forEach((p) => {
+    p.addEventListener('click', () => setTheme(p.dataset.theme));
+  });
+  document.getElementById('btnExportPng').addEventListener('click', exportRetinaPng);
+  document.getElementById('btnCopyTweet').addEventListener('click', copyTweet);
+  document.getElementById('btnPrivacy').addEventListener('click', () => {
+    state.privacySafe = !state.privacySafe;
+    document.getElementById('btnPrivacy').textContent = state.privacySafe ? 'Privacy: Safe for X' : 'Privacy: Showing Projects';
+    showToast(state.privacySafe ? 'Project names redacted for X' : 'Showing project names locally');
+    if (state.view === 'deck') renderSlide();
+  });
+
+  document.getElementById('btnPrev').addEventListener('click', () => {
+    state.slide = (state.slide + SLIDE_META.length - 1) % SLIDE_META.length;
+    renderSlide();
+  });
+  document.getElementById('btnNext').addEventListener('click', () => {
+    state.slide = (state.slide + 1) % SLIDE_META.length;
+    renderSlide();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (state.view !== 'deck') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault();
+      state.slide = (state.slide + 1) % SLIDE_META.length;
+      renderSlide();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      state.slide = (state.slide + SLIDE_META.length - 1) % SLIDE_META.length;
+      renderSlide();
+    }
+  });
+
+  // Initial mount
+  setTheme(state.theme);
+  setView(state.view);
+})();
+</script>
+</body>
+</html>

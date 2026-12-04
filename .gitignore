@@ -1,0 +1,9 @@
+node_modules/
+.t3-wrapped/
+dist/
+*.png
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store
+Thumbs.db
