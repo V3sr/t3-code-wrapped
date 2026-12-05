@@ -1,7 +1,7 @@
 {
   "name": "t3-code-wrapped",
-  "version": "1.1.0",
-  "description": "Spotify Wrapped for T3 Code — interactive 7-slide deck, viral 16:9 X share card, 9:16 receipt & 10s animated reel. Zero dependencies, 100% local & read-only.",
+  "version": "2.0.0",
+  "description": "Spotify Wrapped-style interactive 12-chapter story with evolving Web Audio soundtrack, 16:9 X share card, 9:16 agent receipt & 10s 60fps reel for T3 Code. Zero deps, 100% local & read-only.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://github.com/V3sr/t3-code-wrapped#readme",

@@ -22,6 +22,7 @@
     "cacheHitRatePct": 95.9,
     "estimatedApiUsd": 9374,
     "estimatedCacheSavedUsd": 47412,
+    "totalApiCalls": 104760,
     "totalRuns": 8420,
     "completedRuns": 8091,
     "completionRatePct": 96.1,
@@ -49,18 +50,20 @@
     "tokensPerPrompt": 9210250
   },
   "arena": {
+    "metric": "tokens",
+    "totalModelsCount": 14,
     "providers": [
-      { "name": "Claude", "runs": 4884, "sharePct": 58.0 },
-      { "name": "Codex", "runs": 1852, "sharePct": 22.0 },
-      { "name": "Gemini", "runs": 1263, "sharePct": 15.0 },
-      { "name": "Grok", "runs": 421, "sharePct": 5.0 }
+      { "name": "Claude", "runs": 4884, "tokens": 10683890000, "sharePct": 58.0 },
+      { "name": "Codex", "runs": 1852, "tokens": 4052510000, "sharePct": 22.0 },
+      { "name": "Gemini", "runs": 1263, "tokens": 2763075000, "sharePct": 15.0 },
+      { "name": "Grok", "runs": 421, "tokens": 921025000, "sharePct": 5.0 }
     ],
     "topModels": [
-      { "model": "claude-opus-5-5", "provider": "Claude", "runs": 3120, "sharePct": 37.1 },
-      { "model": "gpt-6.2-sol", "provider": "Codex", "runs": 1852, "sharePct": 22.0 },
-      { "model": "claude-sonnet-5-5", "provider": "Claude", "runs": 1764, "sharePct": 21.0 },
-      { "model": "gemini-4-neon", "provider": "Gemini", "runs": 1263, "sharePct": 15.0 },
-      { "model": "grok-4.7", "provider": "Grok", "runs": 421, "sharePct": 5.0 }
+      { "model": "claude-opus-5-5", "provider": "Claude", "runs": 3120, "tokens": 6834005500, "sharePct": 37.1 },
+      { "model": "gpt-6.2-sol", "provider": "Codex", "runs": 1852, "tokens": 4052510000, "sharePct": 22.0 },
+      { "model": "claude-sonnet-5-5", "provider": "Claude", "runs": 1764, "tokens": 3868305000, "sharePct": 21.0 },
+      { "model": "gemini-4-neon", "provider": "Gemini", "runs": 1263, "tokens": 2763075000, "sharePct": 15.0 },
+      { "model": "grok-4.7", "provider": "Grok", "runs": 421, "tokens": 921025000, "sharePct": 5.0 }
     ],
     "topModel": "claude-opus-5-5",
     "topProvider": "Claude"
@@ -71,9 +74,20 @@
     "peakHour": 15,
     "nightSharePct": 30.8,
     "activeDays": 148,
-    "longestStreakDays": 31,
+    "longestStreakDays": 42,
     "busiestDay": "2026-11-12",
     "busiestDayRuns": 482,
+    "busiestDayTokens": 2480000000,
+    "monthly": [
+      { "month": "2026-06", "label": "Jun", "tokens": 420000000, "calls": 2840 },
+      { "month": "2026-07", "label": "Jul", "tokens": 980000000, "calls": 6120 },
+      { "month": "2026-08", "label": "Aug", "tokens": 1640000000, "calls": 9800 },
+      { "month": "2026-09", "label": "Sep", "tokens": 2480000000, "calls": 14200 },
+      { "month": "2026-10", "label": "Oct", "tokens": 5120000000, "calls": 29400 },
+      { "month": "2026-11", "label": "Nov", "tokens": 6420000000, "calls": 34800 },
+      { "month": "2026-12", "label": "Dec", "tokens": 1360500000, "calls": 7600 }
+    ],
+    "peakMonth": { "month": "2026-11", "label": "Nov", "tokens": 6420000000, "calls": 34800 },
     "totalAgentHours": 1124.5,
     "avgRunSeconds": 481,
     "longestRunMinutes": 214,
@@ -105,7 +119,17 @@
     "politePct": 11.4,
     "urgentPct": 8.6,
     "continuePct": 14.2,
-    "maxThreadItems": 4820
+    "maxThreadItems": 4820,
+    "topWords": [
+      { "word": "build", "count": 284 },
+      { "word": "check", "count": 241 },
+      { "word": "fix", "count": 196 },
+      { "word": "test", "count": 168 },
+      { "word": "continue", "count": 142 },
+      { "word": "ship", "count": 115 },
+      { "word": "review", "count": 94 },
+      { "word": "refactor", "count": 78 }
+    ]
   },
   "topProjects": [
     { "name": "core-platform", "redactedName": "Project A", "runs": 3420, "threads": 780, "sharePct": 40.6 },

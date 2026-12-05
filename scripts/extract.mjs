@@ -316,6 +316,53 @@ export function computeRoasts(m) {
   return [...new Set(roasts)];
 }
 
+const SAFE_SIGNATURE_VOCAB = new Set([
+  'fix', 'build', 'check', 'test', 'update', 'create', 'clean', 'verify', 'refactor',
+  'optimize', 'polish', 'deploy', 'push', 'commit', 'merge', 'ship', 'debug', 'audit',
+  'review', 'design', 'research', 'plan', 'implement', 'improve', 'upgrade', 'redesign',
+  'prototype', 'export', 'render', 'animate', 'style', 'layout', 'mobile', 'desktop',
+  'local', 'redo', 'retry', 'continue', 'proceed', 'stop', 'undo', 'revert', 'please',
+  'thanks', 'explain', 'compare', 'analyze', 'search', 'automate', 'sync', 'delete',
+  'launch', 'install', 'setup', 'script', 'skill', 'agent', 'subagent', 'worktree',
+  'branch', 'repo', 'readme', 'video', 'audio', 'theme', 'story', 'wrapped', 'receipt',
+]);
+
+const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function buildMonthlySeries(dailyCalls, dailyTokens) {
+  const mCalls = new Map();
+  const mTokens = new Map();
+  for (const [dk, c] of dailyCalls.entries()) {
+    const ym = dk.slice(0, 7);
+    mCalls.set(ym, (mCalls.get(ym) || 0) + c);
+  }
+  for (const [dk, t] of dailyTokens.entries()) {
+    const ym = dk.slice(0, 7);
+    mTokens.set(ym, (mTokens.get(ym) || 0) + t);
+  }
+  const keys = [...new Set([...mCalls.keys(), ...mTokens.keys()])].sort();
+  if (keys.length === 0) return [];
+  // Fill contiguous months from first to last (cap at 12 most recent months)
+  const [sy, sm] = keys[0].split('-').map(Number);
+  const [ey, em] = keys[keys.length - 1].split('-').map(Number);
+  const series = [];
+  let y = sy;
+  let m = sm;
+  while (y < ey || (y === ey && m <= em)) {
+    const ym = `${y}-${String(m).padStart(2, '0')}`;
+    series.push({
+      month: ym,
+      label: MONTH_SHORT[m - 1] || ym,
+      tokens: mTokens.get(ym) || 0,
+      calls: mCalls.get(ym) || 0,
+    });
+    m += 1;
+    if (m > 12) { m = 1; y += 1; }
+    if (series.length > 24) break;
+  }
+  return series.slice(-12);
+}
+
 function toLocalPartsFromMs(ms) {
   if (!Number.isFinite(ms) || ms <= 0) return null;
   const d = new Date(ms);
@@ -853,6 +900,7 @@ export async function extractStats(opts) {
     let continueHits = 0;
     let totalUserChars = 0;
     let sampledUserCount = 1;
+    const wordCounts = new Map();
 
     if (tables.has('orchestration_v2_projection_messages')) {
       const roleRows = db
@@ -875,7 +923,7 @@ export async function extractStats(opts) {
         .prepare(
           `SELECT
              length(json_extract(payload_json, '$.text')) AS len,
-             lower(substr(json_extract(payload_json, '$.text'), 1, 300)) AS head
+             lower(substr(json_extract(payload_json, '$.text'), 1, 500)) AS head
            FROM orchestration_v2_projection_messages
            WHERE role = 'user'
              AND COALESCE(json_extract(payload_json, '$.createdBy'), 'user') = 'user'
@@ -889,14 +937,25 @@ export async function extractStats(opts) {
       for (const m of userSample) {
         totalUserChars += Number(m.len || 0);
         const h = m.head || '';
-        if (/\b(please|pls|thanks|thank you|appreciate|ty)\b/.test(h)) politeHits += 1;
-        if (/\b(fix|broken|bug|error|undo|revert|wrong|nope|stop|fail)\b/.test(h)) urgentHits += 1;
-        if (/^(continue|go on|keep going|proceed|yes|yep|yeah|ok|okay|lgtm|do it|go ahead)\b/.test(h.trim())) {
+        const h300 = h.slice(0, 300);
+        if (/\b(please|pls|thanks|thank you|appreciate|ty)\b/.test(h300)) politeHits += 1;
+        if (/\b(fix|broken|bug|error|undo|revert|wrong|nope|stop|fail)\b/.test(h300)) urgentHits += 1;
+        if (/^(continue|go on|keep going|proceed|yes|yep|yeah|ok|okay|lgtm|do it|go ahead)\b/.test(h300.trim())) {
           continueHits += 1;
+        }
+        const matched = new Set(h.match(/\b[a-z]{3,16}\b/g) || []);
+        for (const w of matched) {
+          if (SAFE_SIGNATURE_VOCAB.has(w)) {
+            wordCounts.set(w, (wordCounts.get(w) || 0) + 1);
+          }
         }
       }
       sampledUserCount = userSample.length || 1;
     }
+    const topWords = [...wordCounts.entries()]
+      .map(([word, count]) => ({ word, count }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 10);
     const userMessages = humanMessages || agentPromptMessages;
 
     // 7. Sort providers, models, projects, and compute derived rates
@@ -949,6 +1008,8 @@ export async function extractStats(opts) {
 
     const streaks = computeStreaks(dailyActivity);
     const busiestDayTokens = streaks.busiestDay ? dailyTokens.get(streaks.busiestDay) || 0 : 0;
+    const monthly = buildMonthlySeries(dailyActivity, dailyTokens);
+    const peakMonth = monthly.reduce((best, cur) => ((cur.tokens || cur.calls) > (best.tokens || best.calls) ? cur : best), monthly[0] || { month: '', label: 'n/a', tokens: 0, calls: 0 });
 
     let peakHour = 0;
     for (let h = 1; h < 24; h++) {
@@ -1052,6 +1113,7 @@ export async function extractStats(opts) {
       },
       arena: {
         metric: arenaMetric,
+        totalModelsCount: arenaModelWeight.size,
         providers,
         topModels,
         topModel: topModels[0]?.model || 'unknown',
@@ -1067,6 +1129,8 @@ export async function extractStats(opts) {
         busiestDay: streaks.busiestDay,
         busiestDayRuns: streaks.busiestDayCount,
         busiestDayTokens,
+        monthly,
+        peakMonth,
         totalAgentHours: Number((totalRunDurationMs / 3600000).toFixed(1)),
         avgRunSeconds: timedRuns > 0 ? Math.round(totalRunDurationMs / timedRuns / 1000) : 0,
         longestRunMinutes: Math.round(longestRunMs / 60000),
@@ -1086,6 +1150,7 @@ export async function extractStats(opts) {
         urgentPct: Number(((urgentHits / sampledUserCount) * 100).toFixed(1)),
         continuePct: Number(((continueHits / sampledUserCount) * 100).toFixed(1)),
         maxThreadItems,
+        topWords,
       },
       topProjects,
       archetype,

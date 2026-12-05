@@ -96,6 +96,45 @@ def normalize_provider(provider_raw: str | None, model_raw: str | None) -> str:
     return clean[:1].upper() + clean[1:] if clean else "Other"
 
 
+SAFE_SIGNATURE_VOCAB = {
+    "fix", "build", "check", "test", "update", "create", "clean", "verify", "refactor",
+    "optimize", "polish", "deploy", "push", "commit", "merge", "ship", "debug", "audit",
+    "review", "design", "research", "plan", "implement", "improve", "upgrade", "redesign",
+    "prototype", "export", "render", "animate", "style", "layout", "mobile", "desktop",
+    "local", "redo", "retry", "continue", "proceed", "stop", "undo", "revert", "please",
+    "thanks", "explain", "compare", "analyze", "search", "automate", "sync", "delete",
+    "launch", "install", "setup", "script", "skill", "agent", "subagent", "worktree",
+    "branch", "repo", "readme", "video", "audio", "theme", "story", "wrapped", "receipt",
+}
+MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def build_monthly_series(daily_calls: dict[str, int], daily_toks: dict[str, int]):
+    mc = Counter()
+    mt = Counter()
+    for dk, c in daily_calls.items():
+        mc[dk[:7]] += c
+    for dk, t in daily_toks.items():
+        mt[dk[:7]] += t
+    keys = sorted(set(mc.keys()) | set(mt.keys()))
+    if not keys:
+        return []
+    sy, sm = map(int, keys[0].split("-"))
+    ey, em = map(int, keys[-1].split("-"))
+    out = []
+    y, m = sy, sm
+    while y < ey or (y == ey and m <= em):
+        ym = f"{y}-{m:02d}"
+        out.append({"month": ym, "label": MONTH_SHORT[m - 1], "tokens": mt.get(ym, 0), "calls": mc.get(ym, 0)})
+        m += 1
+        if m > 12:
+            m = 1
+            y += 1
+        if len(out) > 24:
+            break
+    return out[-12:]
+
+
 def parse_local_dt(iso_str: str | None):
     if not iso_str:
         return None
@@ -607,6 +646,7 @@ def main():
 
     human_msgs = agent_prompt_msgs = asst_msgs = polite = urgent = cont = total_chars = 0
     sample_n = 1
+    word_counts = Counter()
     if "orchestration_v2_projection_messages" in tables:
         for role, cb, cnt in cur.execute("SELECT role, json_extract(payload_json, '$.createdBy'), COUNT(*) FROM orchestration_v2_projection_messages GROUP BY role, 2"):
             c = int(cnt or 0)
@@ -619,7 +659,7 @@ def main():
                     human_msgs += c
         rows = cur.execute(
             """
-            SELECT length(json_extract(payload_json, '$.text')), lower(substr(json_extract(payload_json, '$.text'), 1, 300))
+            SELECT length(json_extract(payload_json, '$.text')), lower(substr(json_extract(payload_json, '$.text'), 1, 500))
             FROM orchestration_v2_projection_messages
             WHERE role = 'user'
               AND COALESCE(json_extract(payload_json, '$.createdBy'), 'user') = 'user'
@@ -632,12 +672,17 @@ def main():
         for ln, head in rows:
             total_chars += int(ln or 0)
             h = head or ""
-            if re.search(r"\b(please|pls|thanks|thank you|appreciate|ty)\b", h):
+            h300 = h[:300]
+            if re.search(r"\b(please|pls|thanks|thank you|appreciate|ty)\b", h300):
                 polite += 1
-            if re.search(r"\b(fix|broken|bug|error|undo|revert|wrong|nope|stop|fail)\b", h):
+            if re.search(r"\b(fix|broken|bug|error|undo|revert|wrong|nope|stop|fail)\b", h300):
                 urgent += 1
-            if re.match(r"^(continue|go on|keep going|proceed|yes|yep|yeah|ok|okay|lgtm|do it|go ahead)\b", h.strip()):
+            if re.match(r"^(continue|go on|keep going|proceed|yes|yep|yeah|ok|okay|lgtm|do it|go ahead)\b", h300.strip()):
                 cont += 1
+            for w in set(re.findall(r"\b[a-z]{3,16}\b", h)):
+                if w in SAFE_SIGNATURE_VOCAB:
+                    word_counts[w] += 1
+    top_words = [{"word": w, "count": c} for w, c in word_counts.most_common(10)]
     user_msgs = human_msgs or agent_prompt_msgs
     con.close()
 
@@ -666,6 +711,8 @@ def main():
 
     active_days, longest_streak, busiest_day, busiest_runs = compute_streaks(daily_activity)
     busiest_toks = daily_toks.get(busiest_day, 0) if busiest_day else 0
+    monthly = build_monthly_series(daily_activity, daily_toks)
+    peak_month = max(monthly, key=lambda x: x["tokens"] or x["calls"]) if monthly else {"month": "", "label": "n/a", "tokens": 0, "calls": 0}
     end_date = latest_dt.date() if latest_dt else datetime.now().date()
     heatmap = []
     for i in range(83, -1, -1):
@@ -742,6 +789,7 @@ def main():
         },
         "arena": {
             "metric": arena_metric,
+            "totalModelsCount": len(arena_model),
             "providers": providers,
             "topModels": top_models,
             "topModel": top_models[0]["model"] if top_models else "unknown",
@@ -757,6 +805,8 @@ def main():
             "busiestDay": busiest_day,
             "busiestDayRuns": busiest_runs,
             "busiestDayTokens": busiest_toks,
+            "monthly": monthly,
+            "peakMonth": peak_month,
             "totalAgentHours": round(total_dur_sec / 3600.0, 1),
             "avgRunSeconds": round(total_dur_sec / timed_runs) if timed_runs else 0,
             "longestRunMinutes": round(longest_dur_sec / 60.0),
@@ -776,6 +826,7 @@ def main():
             "urgentPct": round((urgent / sample_n) * 100, 1),
             "continuePct": round((cont / sample_n) * 100, 1),
             "maxThreadItems": max_items,
+            "topWords": top_words,
         },
         "topProjects": top_projects,
         "archetype": archetype,

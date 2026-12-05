@@ -16,9 +16,11 @@ const ROOT = path.resolve(__dirname, '..');
 export function renderHtml(stats, options = {}) {
   const templatePath = path.join(ROOT, 'templates', 'wrapped.html');
   const template = fs.readFileSync(templatePath, 'utf8');
+  const viewAlias = options.view === 'deck' ? 'story' : (options.view || 'story');
   const config = {
-    defaultView: options.view || 'card', // 'card' | 'receipt' | 'deck'
+    defaultView: viewAlias, // 'story' | 'card' | 'receipt'
     defaultTheme: options.theme || 'obsidian-rose', // 'obsidian-rose' | 'solar-eclipse' | 'editorial-zine' | 'chromatic-glass'
+    defaultSlide: Number.isFinite(Number(options.slide)) ? Number(options.slide) : 0,
     privacySafe: options.showProjects ? false : true,
     repoCommand: options.repoCommand || 'npx skills add V3sr/t3-code-wrapped',
     chromeFree: Boolean(options.chromeFree),
@@ -39,7 +41,8 @@ if (isMain) {
   let input = path.join(ROOT, 'examples', 'demo-stats.json');
   let out = path.join(ROOT, '.t3-wrapped', 'wrapped.html');
   let theme = 'obsidian-rose';
-  let view = 'card';
+  let view = 'story';
+  let slide = 0;
   let showProjects = false;
   let chromeFree = false;
   let repoCommand = 'npx skills add V3sr/t3-code-wrapped';
@@ -49,13 +52,14 @@ if (isMain) {
     else if ((args[i] === '--out' || args[i] === '-o') && args[i + 1]) out = args[++i];
     else if (args[i] === '--theme' && args[i + 1]) theme = args[++i];
     else if (args[i] === '--view' && args[i + 1]) view = args[++i];
+    else if (args[i] === '--slide' && args[i + 1]) slide = Number(args[++i]);
     else if (args[i] === '--show-projects') showProjects = true;
     else if (args[i] === '--chrome-free') chromeFree = true;
     else if (args[i] === '--repo-cmd' && args[i + 1]) repoCommand = args[++i];
   }
 
   const stats = JSON.parse(fs.readFileSync(input, 'utf8'));
-  const html = renderHtml(stats, { theme, view, showProjects, chromeFree, repoCommand });
+  const html = renderHtml(stats, { theme, view, slide, showProjects, chromeFree, repoCommand });
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
   fs.writeFileSync(out, html, 'utf8');
   console.log(path.resolve(out));

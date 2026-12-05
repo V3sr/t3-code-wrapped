@@ -26,7 +26,8 @@ function parseArgs(argv) {
     year: null,
     handle: '',
     theme: 'obsidian-rose',
-    view: 'card',
+    view: 'story',
+    slide: 0,
     showProjects: false,
     repoCommand: 'npx skills add V3sr/t3-code-wrapped',
     outDir: path.join(process.cwd(), '.t3-wrapped'),
@@ -42,6 +43,7 @@ function parseArgs(argv) {
     else if (a === '--handle' && argv[i + 1]) opts.handle = argv[++i];
     else if (a === '--theme' && argv[i + 1]) opts.theme = argv[++i];
     else if (a === '--view' && argv[i + 1]) opts.view = argv[++i];
+    else if (a === '--slide' && argv[i + 1]) opts.slide = Number(argv[++i]);
     else if (a === '--show-projects') opts.showProjects = true;
     else if (a === '--repo-cmd' && argv[i + 1]) opts.repoCommand = argv[++i];
     else if ((a === '--out-dir' || a === '-o') && argv[i + 1]) opts.outDir = path.resolve(argv[++i]);
@@ -60,7 +62,8 @@ Options:
   --db <path>            Explicit path to statev2.sqlite
   --handle <@handle>     Display handle on X Card, Receipt & Reel
   --theme <id>           obsidian-rose | solar-eclipse | editorial-zine | chromatic-glass
-  --view <id>            card | receipt | deck (default: card)
+  --view <id>            story | card | receipt (default: story)
+  --slide <0-11>         Starting story chapter index (default: 0)
   --show-projects        Show project names instead of redacted labels
   --out-dir <path>       Output folder (default: ./.t3-wrapped)
   --json-only            Only write stats.json without rendering HTML
@@ -113,6 +116,7 @@ if (opts.jsonOnly) {
 const html = renderHtml(stats, {
   theme: opts.theme,
   view: opts.view,
+  slide: opts.slide,
   showProjects: opts.showProjects,
   repoCommand: opts.repoCommand,
 });

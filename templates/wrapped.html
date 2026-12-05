@@ -21,8 +21,8 @@
   }
 
   body.t3w-standalone {
-    background: #09090d !important;
-    padding: 28px 18px 40px;
+    background: #08080c !important;
+    padding: 26px 18px 42px;
     display: flex;
     justify-content: center;
   }
@@ -47,27 +47,25 @@
     padding: 0;
   }
 
-  body.t3w-chrome-free .t3w-root {
-    max-width: none;
-  }
+  body.t3w-chrome-free .t3w-root { max-width: none; }
 
   /* =========================================================
-     THEME TOKENS (4 Curated Production Themes)
+     SHARE CARD / RECEIPT THEME TOKENS (4 Curated Themes)
      ========================================================= */
   .t3w-surface {
     --bg: #07070b;
-    --bg-panel: rgba(255, 255, 255, 0.042);
-    --bg-panel-strong: rgba(255, 255, 255, 0.072);
-    --border-hair: rgba(255, 255, 255, 0.11);
-    --border-soft: rgba(255, 255, 255, 0.07);
+    --bg-panel: rgba(255, 255, 255, 0.044);
+    --bg-panel-strong: rgba(255, 255, 255, 0.078);
+    --border-hair: rgba(255, 255, 255, 0.12);
+    --border-soft: rgba(255, 255, 255, 0.075);
     --ink: #fafafc;
-    --ink-2: rgba(244, 244, 250, 0.72);
-    --ink-3: rgba(244, 244, 250, 0.46);
+    --ink-2: rgba(244, 244, 250, 0.74);
+    --ink-3: rgba(244, 244, 250, 0.48);
     --accent: #f43f8e;
     --accent-2: #8b5cf6;
     --accent-3: #38bdf8;
     --accent-soft: rgba(244, 63, 142, 0.16);
-    --accent-border: rgba(244, 63, 142, 0.38);
+    --accent-border: rgba(244, 63, 142, 0.40);
     --rim: linear-gradient(90deg, transparent 5%, rgba(244, 63, 142, 0.75) 36%, rgba(255, 255, 255, 0.48) 52%, rgba(139, 92, 246, 0.58) 72%, transparent 95%);
     --hero-grad: linear-gradient(180deg, #ffffff 18%, #f8c6df 98%);
     --mesh:
@@ -77,7 +75,7 @@
     --grain-op: 0.055;
     --grid-color: rgba(255, 255, 255, 0.032);
     --pill-bg: rgba(255, 255, 255, 0.07);
-    --shadow-stage: 0 20px 50px -22px rgba(0, 0, 0, 0.65);
+    --shadow-stage: 0 22px 54px -22px rgba(0, 0, 0, 0.68);
     --p-claude: #f43f8e;
     --p-gemini: #38bdf8;
     --p-codex: #34d399;
@@ -116,8 +114,8 @@
 
   .t3w-surface[data-theme="editorial-zine"] {
     --bg: #f4efe6;
-    --bg-panel: rgba(16, 16, 20, 0.04);
-    --bg-panel-strong: rgba(16, 16, 20, 0.075);
+    --bg-panel: rgba(16, 16, 20, 0.045);
+    --bg-panel-strong: rgba(16, 16, 20, 0.08);
     --border-hair: rgba(16, 16, 20, 0.16);
     --border-soft: rgba(16, 16, 20, 0.10);
     --ink: #111115;
@@ -174,7 +172,7 @@
   }
 
   /* =========================================================
-     TOP STUDIO BAR (Single-row crisp at 728px)
+     TOP STUDIO NAVIGATION BAR
      ========================================================= */
   .studio-bar {
     display: flex;
@@ -203,7 +201,7 @@
     font-family: inherit;
     font-size: 11px;
     font-weight: 600;
-    padding: 5px 9px;
+    padding: 5px 10px;
     border-radius: 7px;
     cursor: pointer;
     white-space: nowrap;
@@ -214,7 +212,6 @@
   }
 
   .seg-btn:hover { color: var(--foreground, #fff); }
-
   .seg-btn.active {
     background: var(--card, rgba(255, 255, 255, 0.12));
     color: var(--foreground, #fff);
@@ -246,31 +243,34 @@
     transition: all 0.16s ease;
   }
 
-  .theme-pill:hover {
-    color: var(--foreground, #fff);
-    border-color: var(--ring, rgba(255, 255, 255, 0.28));
-  }
-
+  .theme-pill:hover { color: var(--foreground, #fff); border-color: var(--ring, rgba(255, 255, 255, 0.28)); }
   .theme-pill.active {
     color: var(--foreground, #fff);
     border-color: var(--ring, rgba(244, 63, 142, 0.65));
     background: var(--card, rgba(255, 255, 255, 0.11));
   }
 
-  .swatch {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  .swatch { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+
+  .story-bar-hint {
+    font-size: 10.5px;
+    color: var(--muted-foreground, #a1a1aa);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
+  .mono { font-family: 'JetBrains Mono', var(--font-mono, ui-monospace, SFMono-Regular, monospace); }
+  .serif-italic { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .hidden { display: none !important; }
+
   /* =========================================================
-     SHARED STAGE CANVAS (Mesh + Micro-Grain + Rim Specular)
+     SHARED STAGE FRAME
      ========================================================= */
   .stage-frame {
     position: relative;
-    border-radius: 18px;
+    border-radius: 20px;
     background-color: var(--bg);
     background-image: var(--mesh);
     border: 1px solid var(--border-hair);
@@ -300,7 +300,7 @@
     height: 1px;
     background: var(--rim);
     pointer-events: none;
-    z-index: 3;
+    z-index: 4;
   }
 
   .grain-overlay {
@@ -309,14 +309,611 @@
     pointer-events: none;
     opacity: var(--grain-op);
     mix-blend-mode: overlay;
-    z-index: 1;
+    z-index: 2;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  .stage-inner { position: relative; z-index: 2; }
-  .mono { font-family: 'JetBrains Mono', var(--font-mono, ui-monospace, SFMono-Regular, monospace); }
-  .serif-italic { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; }
-  .tabular { font-variant-numeric: tabular-nums; }
+  .stage-inner { position: relative; z-index: 3; }
+
+  /* =========================================================
+     VIEW 0: SPOTIFY-STYLE 12-CHAPTER INTERACTIVE STORY
+     ========================================================= */
+  .story-shell {
+    position: relative;
+    height: 492px;
+    border-radius: 20px;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    transition: background-color 0.55s ease, color 0.45s ease, border-color 0.45s ease;
+    background: #08060e;
+    color: #fafafc;
+  }
+
+  .story-shell.is-light {
+    border-color: rgba(17, 17, 21, 0.16);
+    color: #111115 !important;
+  }
+
+  .story-shell.is-light .st-display,
+  .story-shell.is-light .track-name,
+  .story-shell.is-light .track-val,
+  .story-shell.is-light .story-chapter-tag,
+  .story-shell.is-light .story-footer {
+    color: #111115 !important;
+  }
+
+  .story-shell.is-light .st-display .serif-italic {
+    color: #e11d48 !important;
+  }
+
+  .story-bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .story-rim {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1.5px;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 5%, var(--st-accent, #f43f8e) 35%, rgba(255,255,255,0.65) 52%, var(--st-accent-2, #8b5cf6) 72%, transparent 95%);
+    opacity: 0.85;
+  }
+
+  .story-chrome {
+    position: relative;
+    z-index: 6;
+    padding: 14px 18px 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .story-shell.holding .story-chrome,
+  .story-shell.holding .story-footer {
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  .story-pips {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+  }
+
+  .pip-btn {
+    appearance: none;
+    border: none;
+    padding: 4px 0;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .pip-track {
+    display: block;
+    height: 3px;
+    width: 100%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+  }
+
+  .story-shell.is-light .pip-track {
+    background: rgba(17, 17, 21, 0.16);
+  }
+
+  .pip-fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 999px;
+    background: #ffffff;
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  .story-shell.is-light .pip-fill { background: #111115; }
+  .pip-btn.done .pip-fill { transform: scaleX(1); }
+  .pip-btn.active .pip-fill { background: var(--st-accent, #f43f8e); }
+
+  .story-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .story-chapter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .story-t3-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--st-accent, #f43f8e);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    box-shadow: 0 0 16px var(--st-glow, rgba(244, 63, 142, 0.45));
+  }
+
+  .story-ctrl-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .st-icon-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(10, 10, 16, 0.36);
+    color: #fff;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    height: 27px;
+    padding: 0 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    backdrop-filter: blur(8px);
+    transition: all 0.15s ease;
+  }
+
+  .st-icon-btn:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.36); }
+  .st-icon-btn.round { width: 27px; padding: 0; }
+  .st-icon-btn.sound-on { border-color: var(--st-accent, #f43f8e); background: rgba(244, 63, 142, 0.22); }
+
+  .story-shell.is-light .st-icon-btn {
+    border-color: rgba(17, 17, 21, 0.18);
+    background: rgba(17, 17, 21, 0.06);
+    color: #111115;
+  }
+
+  .story-shell.is-light .st-icon-btn:hover { background: rgba(17, 17, 21, 0.13); }
+
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 1.5px;
+    height: 10px;
+  }
+
+  .eq-bars span {
+    width: 2px;
+    background: currentColor;
+    border-radius: 1px;
+    height: 4px;
+  }
+
+  .sound-on .eq-bars span:nth-child(1) { animation: eqBounce 0.65s infinite ease-in-out; }
+  .sound-on .eq-bars span:nth-child(2) { animation: eqBounce 0.52s 0.15s infinite ease-in-out; }
+  .sound-on .eq-bars span:nth-child(3) { animation: eqBounce 0.72s 0.28s infinite ease-in-out; }
+
+  @keyframes eqBounce {
+    0%, 100% { height: 3px; }
+    50% { height: 10px; }
+  }
+
+  /* Main Story Body Stage */
+  .story-viewport {
+    position: relative;
+    z-index: 4;
+    height: 382px;
+    padding: 12px 30px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .story-slide {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Directional Choreographed 3-Beat Entrances (transition-only so frame 0 paints 100% crisp) */
+  .story-slide.animate-in .beat-1,
+  .story-slide.animate-in .beat-2,
+  .story-slide.animate-in .beat-3,
+  .story-slide.animate-in .beat-4 {
+    opacity: 0;
+    animation: beatEnter 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .story-slide.animate-in .beat-1 { animation-delay: 0.01s; }
+  .story-slide.animate-in .beat-2 { animation-delay: 0.06s; }
+  .story-slide.animate-in .beat-3 { animation-delay: 0.13s; }
+  .story-slide.animate-in .beat-4 { animation-delay: 0.21s; }
+
+  @keyframes beatEnter {
+    from { opacity: 0; transform: translate3d(calc(var(--dir, 1) * 18px), 9px, 0) scale(0.985); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  .story-shell.holding .beat-1,
+  .story-shell.holding .beat-2,
+  .story-shell.holding .beat-3,
+  .story-shell.holding .beat-4 {
+    animation-play-state: paused;
+  }
+
+  .st-eyebrow {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--st-accent, #f43f8e);
+    margin-bottom: 8px;
+  }
+
+  .st-display {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -0.042em;
+    margin: 0 0 10px;
+  }
+
+  .st-display .serif-italic {
+    font-size: 55px;
+    color: var(--st-accent, #f43f8e);
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    padding-left: 3px;
+  }
+
+  .st-giant {
+    font-size: 84px;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+    margin: 2px 0 8px;
+    background: linear-gradient(180deg, #ffffff 18%, var(--st-accent-soft-ink, #f8c6df) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .story-shell.is-light .st-giant {
+    background: linear-gradient(180deg, #111115 20%, #3d3d4a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .st-sub {
+    font-size: 14.5px;
+    line-height: 1.48;
+    opacity: 0.78;
+    max-width: 560px;
+    margin: 0;
+  }
+
+  .st-sub strong { opacity: 1; font-weight: 700; color: inherit; }
+
+  .st-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 16px;
+  }
+
+  .st-chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.085);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+  }
+
+  .story-shell.is-light .st-chip {
+    background: rgba(17, 17, 21, 0.06);
+    border-color: rgba(17, 17, 21, 0.16);
+  }
+
+  .st-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .st-primary-btn {
+    appearance: none;
+    border: none;
+    background: var(--st-accent, #f43f8e);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 30px -8px var(--st-glow, rgba(244, 63, 142, 0.7));
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .st-primary-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+  .st-ghost-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .st-ghost-btn:hover { background: rgba(255, 255, 255, 0.15); }
+
+  /* Chapter 2: Monthly Rising Bars */
+  .month-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 158px;
+    margin-top: 16px;
+    padding-top: 18px;
+  }
+
+  .m-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 6px;
+  }
+
+  .m-val {
+    font-size: 10px;
+    font-weight: 700;
+    opacity: 0.75;
+    white-space: nowrap;
+  }
+
+  .m-bar-wrap {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .m-bar {
+    width: 100%;
+    border-radius: 8px 8px 3px 3px;
+    background: rgba(255, 255, 255, 0.16);
+    transform-origin: bottom center;
+  }
+
+  .story-slide.animate-in .m-bar {
+    animation: barGrow 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .m-col.peak .m-bar {
+    background: linear-gradient(180deg, #38bdf8 0%, #3b82f6 100%);
+    box-shadow: 0 0 26px rgba(56, 189, 248, 0.45);
+  }
+
+  .m-col.high .m-bar {
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.65), rgba(59, 130, 246, 0.45));
+  }
+
+  .m-lbl {
+    font-size: 10.5px;
+    font-weight: 600;
+    opacity: 0.62;
+    text-transform: uppercase;
+  }
+
+  .m-col.peak .m-lbl, .m-col.peak .m-val { opacity: 1; color: #38bdf8; }
+
+  @keyframes barGrow {
+    from { transform: scaleY(0.05); opacity: 0.2; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+
+  /* Chapter 5: Spinning Vinyl Spotlight */
+  .crush-layout {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 26px;
+    align-items: center;
+  }
+
+  .vinyl-disc {
+    width: 164px;
+    height: 164px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, #04120e 0 18%, #10b981 18.5% 27%, #071914 27.5% 32%, transparent 32.5%),
+      repeating-radial-gradient(circle at 50% 50%, rgba(52, 211, 153, 0.18) 0 1px, rgba(4, 18, 14, 0.92) 2px 6px);
+    border: 1.5px solid rgba(52, 211, 153, 0.45);
+    box-shadow: 0 0 46px rgba(16, 185, 129, 0.35), inset 0 0 24px rgba(16, 185, 129, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: vinylSpin 9s linear infinite;
+  }
+
+  .story-shell.holding .vinyl-disc { animation-play-state: paused; }
+
+  .vinyl-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    z-index: 2;
+  }
+
+  @keyframes vinylSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Chapter 6: Zine Top 5 Tracklist */
+  .tracklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .track-row {
+    display: grid;
+    grid-template-columns: 28px 175px 1fr 84px;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    background: rgba(17, 17, 21, 0.045);
+    border: 1px solid rgba(17, 17, 21, 0.10);
+  }
+
+  .track-row.first {
+    background: rgba(225, 29, 72, 0.09);
+    border-color: rgba(225, 29, 72, 0.32);
+  }
+
+  .track-num { font-size: 12px; font-weight: 800; color: #e11d48; }
+  .track-name { font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .track-bar-bg { height: 8px; border-radius: 999px; background: rgba(17, 17, 21, 0.11); overflow: hidden; }
+  .track-bar-fg { height: 100%; border-radius: 999px; transform-origin: left; }
+  .story-slide.animate-in .track-bar-fg { animation: barX 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .track-val { text-align: right; font-size: 11px; font-weight: 700; opacity: 0.8; }
+
+  @keyframes barX {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* Chapter 7: Arena Split */
+  .arena-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-top: 14px;
+  }
+
+  .arena-mini {
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Chapter 9: 24h Radial Clock */
+  .clock-layout {
+    display: grid;
+    grid-template-columns: 205px 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .clock-svg {
+    width: 200px;
+    height: 200px;
+    display: block;
+    overflow: visible;
+  }
+
+  /* Chapter 10: Signature Words Cloud */
+  .word-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    align-items: center;
+  }
+
+  .word-pill {
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: rgba(132, 204, 22, 0.11);
+    border: 1px solid rgba(132, 204, 22, 0.34);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .word-pill.top {
+    background: #84cc16;
+    color: #071207;
+    border-color: #a3e635;
+    font-size: 16px;
+    padding: 8px 16px;
+    box-shadow: 0 0 28px rgba(132, 204, 22, 0.42);
+  }
+
+  /* Chapter 11: Holographic 3D Tilt Archetype Card */
+  .aura-card {
+    background: linear-gradient(135deg, rgba(244, 63, 142, 0.18), rgba(139, 92, 246, 0.16), rgba(56, 189, 248, 0.14));
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 18px;
+    padding: 20px 22px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 22px 50px -20px rgba(0, 0, 0, 0.65);
+    transition: transform 0.18s ease-out;
+    transform-style: preserve-3d;
+  }
+
+  .story-footer {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    z-index: 6;
+    padding: 10px 20px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    opacity: 0.56;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+  }
 
   /* =========================================================
      VIEW 1: VIRAL 16:9 X / TWITTER SHARE CARD
@@ -331,723 +928,136 @@
     gap: 12px;
   }
 
-  .xcard-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .brand-lockup {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-
+  .xcard-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand-lockup { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
   .brand-mark {
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    background: var(--accent);
-    color: #fff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 11px;
-    letter-spacing: -0.04em;
-    box-shadow: 0 0 18px var(--accent-soft);
-    flex-shrink: 0;
+    width: 22px; height: 22px; border-radius: 6px; background: var(--accent); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px;
+    letter-spacing: -0.04em; box-shadow: 0 0 18px var(--accent-soft); flex-shrink: 0;
   }
-
-  .brand-title {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink);
-    white-space: nowrap;
-  }
-
-  .year-chip {
-    font-size: 10px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: var(--pill-bg);
-    border: 1px solid var(--border-hair);
-    color: var(--ink-2);
-  }
-
-  .handle-chip {
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--ink-2);
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: var(--bg-panel-strong);
-    border: 1px solid var(--border-soft);
-  }
-
-  .top-badges {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    flex-shrink: 0;
-  }
-
+  .brand-title { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+  .year-chip { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--border-hair); color: var(--ink-2); }
+  .handle-chip { font-size: 10px; font-weight: 600; color: var(--ink-2); padding: 2px 7px; border-radius: 999px; background: var(--bg-panel-strong); border: 1px solid var(--border-soft); }
+  .top-badges { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
   .arch-pill {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    color: var(--accent);
-    white-space: nowrap;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px;
+    border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); white-space: nowrap;
   }
-
   .t3w-surface:not([data-theme="editorial-zine"]) .arch-pill { color: #fff; }
+  .local-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+  .local-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.7); }
 
-  .local-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 9.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    white-space: nowrap;
-  }
-
-  .local-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
-  }
-
-  .xcard-body {
-    display: grid;
-    grid-template-columns: 1.02fr 1.18fr;
-    gap: 16px;
-    flex: 1;
-    min-height: 0;
-    align-items: stretch;
-  }
-
-  .xcard-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-width: 0;
-  }
-
-  .hero-block { padding-top: 2px; }
-
-  .eyebrow {
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: 4px;
-  }
-
+  .xcard-body { display: grid; grid-template-columns: 1.02fr 1.18fr; gap: 16px; flex: 1; min-height: 0; align-items: stretch; }
+  .xcard-left { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  .eyebrow { font-size: 9.5px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
   .hero-num {
-    font-size: 56px;
-    font-weight: 800;
-    line-height: 0.94;
-    letter-spacing: -0.048em;
-    background: var(--hero-grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    margin: 0;
+    font-size: 56px; font-weight: 800; line-height: 0.94; letter-spacing: -0.048em;
+    background: var(--hero-grad); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 0;
   }
-
-  .hero-sub {
-    margin-top: 6px;
-    font-size: 11px;
-    color: var(--ink-2);
-    line-height: 1.35;
-  }
-
+  .hero-sub { margin-top: 6px; font-size: 11px; color: var(--ink-2); line-height: 1.35; }
   .hero-sub strong { color: var(--ink); font-weight: 600; }
 
-  .mini-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    margin-top: 10px;
-  }
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+  .mini-tile { background: var(--bg-panel); border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; }
+  .mini-val { font-size: 16px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; }
+  .mini-lbl { font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-top: 3px; }
 
-  .mini-tile {
-    background: var(--bg-panel);
-    border: 1px solid var(--border-soft);
-    border-radius: 10px;
-    padding: 8px 10px;
-  }
-
-  .mini-val {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-    line-height: 1.1;
-  }
-
-  .mini-lbl {
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-top: 3px;
-  }
-
-  .xcard-right {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-width: 0;
-  }
-
+  .xcard-right { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .bento-box {
-    background: var(--bg-panel);
-    border: 1px solid var(--border-hair);
-    border-radius: 12px;
-    padding: 11px 13px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex: 1;
-    min-height: 0;
+    background: var(--bg-panel); border: 1px solid var(--border-hair); border-radius: 12px;
+    padding: 11px 13px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; min-height: 0;
   }
-
-  .bento-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-
-  .bento-title {
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-  }
-
-  .bento-tag {
-    font-size: 10px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 6px;
-    background: var(--bg-panel-strong);
-    border: 1px solid var(--border-soft);
-    color: var(--ink);
-    max-width: 170px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .arena-sub {
-    font-size: 10px;
-    color: var(--ink-3);
-    margin: -1px 0 8px;
-    letter-spacing: 0.02em;
-  }
-
+  .bento-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .bento-title { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+  .bento-tag { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: var(--bg-panel-strong); border: 1px solid var(--border-soft); color: var(--ink); max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .arena-sub { font-size: 10px; color: var(--ink-3); margin: -1px 0 8px; }
   .arena-sub strong { color: var(--ink-2); font-weight: 600; }
-
-  .arena-bar {
-    display: flex;
-    width: 100%;
-    height: 10px;
-    border-radius: 999px;
-    overflow: hidden;
-    gap: 2px;
-    margin-bottom: 9px;
-  }
-
+  .arena-bar { display: flex; width: 100%; height: 10px; border-radius: 999px; overflow: hidden; gap: 2px; margin-bottom: 9px; }
   .arena-seg { height: 100%; border-radius: 999px; min-width: 4px; }
-
-  .arena-legend {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5px 12px;
-  }
-
-  .legend-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--ink-2);
-    gap: 6px;
-  }
-
+  .arena-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; }
+  .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--ink-2); gap: 6px; }
   .legend-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
   .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
   .legend-pct { font-weight: 700; color: var(--ink); font-size: 11px; }
-
-  .spark-wrap {
-    display: flex;
-    align-items: flex-end;
-    gap: 3px;
-    height: 44px;
-    width: 100%;
-    padding: 2px 0;
-  }
-
-  .spark-bar {
-    flex: 1;
-    border-radius: 3px 3px 1.5px 1.5px;
-    background: var(--border-hair);
-    min-height: 3px;
-  }
-
+  .spark-wrap { display: flex; align-items: flex-end; gap: 3px; height: 44px; width: 100%; padding: 2px 0; }
+  .spark-bar { flex: 1; border-radius: 3px 3px 1.5px 1.5px; background: var(--border-hair); min-height: 3px; }
   .spark-bar.peak { background: var(--accent); box-shadow: 0 0 12px var(--accent-soft); }
   .spark-bar.high { background: var(--accent-2); opacity: 0.85; }
   .spark-bar.mid { background: var(--ink-2); opacity: 0.42; }
-
-  .vel-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    margin-top: 7px;
-    padding-top: 7px;
-    border-top: 1px solid var(--border-soft);
-    font-size: 10px;
-    color: var(--ink-2);
-  }
-
+  .vel-strip { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--border-soft); font-size: 10px; color: var(--ink-2); }
   .vel-strip strong { color: var(--ink); font-weight: 700; }
+  .xcard-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 9px; border-top: 1px solid var(--border-soft); }
+  .foot-quote { font-size: 15px; line-height: 1.18; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .foot-cmd { font-size: 9.8px; font-weight: 600; padding: 4px 9px; border-radius: 7px; background: var(--pill-bg); border: 1px solid var(--border-hair); color: var(--ink); white-space: nowrap; flex-shrink: 0; }
 
-  .xcard-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 9px;
-    border-top: 1px solid var(--border-soft);
-  }
-
-  .foot-quote {
-    font-size: 15px;
-    line-height: 1.18;
-    color: var(--ink-2);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .foot-cmd {
-    font-size: 9.8px;
-    font-weight: 600;
-    padding: 4px 9px;
-    border-radius: 7px;
-    background: var(--pill-bg);
-    border: 1px solid var(--border-hair);
-    color: var(--ink);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  /* =========================================================
-     LIVE 10-SECOND REEL OVERLAY
-     ========================================================= */
-  .reel-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    background: #07070b;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .reel-overlay canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: contain;
-  }
-
+  /* 10s Reel Overlay */
+  .reel-overlay { position: absolute; inset: 0; z-index: 12; background: #07070b; display: flex; align-items: center; justify-content: center; }
+  .reel-overlay canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
   .reel-hud {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: rgba(7, 7, 11, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #fff;
-    font-size: 10.5px;
-    backdrop-filter: blur(8px);
+    position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 10px; border-radius: 999px; background: rgba(7, 7, 11, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; font-size: 10.5px; backdrop-filter: blur(8px);
   }
-
-  .rec-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ef4444;
-    animation: recPulse 0.9s infinite ease-in-out;
-  }
-
-  @keyframes recPulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.25; }
-  }
-
-  .reel-stop {
-    appearance: none;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    font-family: inherit;
-    font-size: 10px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 6px;
-    cursor: pointer;
-  }
+  .rec-dot { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; animation: recPulse 0.9s infinite ease-in-out; }
+  @keyframes recPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  .reel-stop { appearance: none; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff; font-family: inherit; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 6px; cursor: pointer; }
 
   /* =========================================================
      VIEW 2: COLLECTIBLE 9:16 RECEIPT CARD
      ========================================================= */
-  .receipt-wrap {
-    display: flex;
-    justify-content: center;
-    padding: 2px 0;
-  }
-
-  .receipt-card {
-    width: 100%;
-    max-width: 396px;
-    padding: 20px 22px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
-
-  .rc-center {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .rc-rule {
-    border: none;
-    border-top: 1px dashed var(--border-hair);
-    margin: 2px 0;
-    width: 100%;
-  }
-
-  .rc-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    color: var(--ink-3);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .rc-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .rc-row {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    font-size: 11px;
-    color: var(--ink-2);
-  }
-
-  .rc-dots {
-    flex: 1;
-    border-bottom: 1px dotted var(--border-hair);
-    transform: translateY(-3px);
-  }
-
-  .rc-val {
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .rc-total {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--ink);
-    letter-spacing: -0.01em;
-  }
-
-  .rc-total .rc-accent {
-    color: var(--accent);
-    font-size: 15px;
-  }
-
-  .rc-barcode {
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    gap: 1.5px;
-    height: 30px;
-    opacity: 0.78;
-    margin-top: 2px;
-  }
-
+  .receipt-wrap { display: flex; justify-content: center; padding: 2px 0; }
+  .receipt-card { width: 100%; max-width: 396px; padding: 20px 22px 18px; display: flex; flex-direction: column; gap: 11px; }
+  .rc-center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .rc-rule { border: none; border-top: 1px dashed var(--border-hair); margin: 2px 0; width: 100%; }
+  .rc-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; }
+  .rc-lines { display: flex; flex-direction: column; gap: 6px; }
+  .rc-row { display: flex; align-items: baseline; gap: 6px; font-size: 11px; color: var(--ink-2); }
+  .rc-dots { flex: 1; border-bottom: 1px dotted var(--border-hair); transform: translateY(-3px); }
+  .rc-val { font-weight: 700; color: var(--ink); }
+  .rc-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 800; color: var(--ink); }
+  .rc-total .rc-accent { color: var(--accent); font-size: 15px; }
+  .rc-barcode { display: flex; align-items: stretch; justify-content: center; gap: 1.5px; height: 30px; opacity: 0.78; margin-top: 2px; }
   .rc-bar { background: var(--ink); border-radius: 1px; }
 
   /* =========================================================
-     VIEW 3: INTERACTIVE 7-SLIDE WRAPPED STORY DECK
+     SHARED ACTION BAR
      ========================================================= */
-  .deck-stage {
-    padding: 18px 22px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 416px;
-    gap: 14px;
-  }
-
-  .deck-progress {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
-  }
-
-  .prog-seg {
-    height: 3.5px;
-    border-radius: 999px;
-    background: var(--border-hair);
-    cursor: pointer;
-    border: none;
-    padding: 0;
-  }
-
-  .prog-seg.done { background: var(--ink-2); opacity: 0.7; }
-  .prog-seg.active { background: var(--accent); box-shadow: 0 0 10px var(--accent-soft); }
-
-  .deck-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .slide-chapter {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .deck-nav-pills { display: inline-flex; align-items: center; gap: 6px; }
-
-  .nav-circle {
-    appearance: none;
-    width: 28px;
-    height: 28px;
-    border-radius: 999px;
-    border: 1px solid var(--border-hair);
-    background: var(--bg-panel);
-    color: var(--ink);
-    font-size: 13px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s ease;
-  }
-
-  .nav-circle:hover { background: var(--bg-panel-strong); border-color: var(--accent-border); }
-
-  .slide-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    animation: slideFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  @keyframes slideFade {
-    from { opacity: 0; transform: translateY(7px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .slide-h1 {
-    font-size: 38px;
-    font-weight: 800;
-    line-height: 1.04;
-    letter-spacing: -0.038em;
-    margin: 0 0 8px;
-    color: var(--ink);
-  }
-
-  .slide-h1 .serif-italic {
-    font-size: 46px;
-    color: var(--accent);
-    letter-spacing: -0.01em;
-    padding: 0 1px;
-  }
-
-  .slide-lead {
-    font-size: 13.5px;
-    color: var(--ink-2);
-    line-height: 1.5;
-    max-width: 560px;
-    margin: 0 0 18px;
-  }
-
-  .kpi-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
-  .kpi-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-
-  .kpi-card {
-    background: var(--bg-panel);
-    border: 1px solid var(--border-hair);
-    border-radius: 12px;
-    padding: 12px 13px;
-  }
-
-  .kpi-num { font-size: 24px; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); line-height: 1.08; }
-  .kpi-sub { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-top: 5px; }
-  .kpi-note { font-size: 11px; color: var(--ink-2); margin-top: 3px; }
-
-  .model-list { display: flex; flex-direction: column; gap: 8px; }
-  .model-row { display: grid; grid-template-columns: 168px 1fr 82px; align-items: center; gap: 10px; font-size: 12px; }
-  .model-name { color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bar-track { height: 10px; border-radius: 999px; background: var(--bg-panel-strong); overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 999px; }
-  .model-stat { text-align: right; color: var(--ink-2); font-size: 11px; }
-
-  .rhythm-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; margin-top: 4px; }
-  .chart-panel { background: var(--bg-panel); border: 1px solid var(--border-hair); border-radius: 12px; padding: 12px 13px; }
-  .full-spark { display: flex; align-items: flex-end; gap: 3px; height: 78px; margin-top: 8px; }
-  .axis-row { display: flex; justify-content: space-between; font-size: 9px; color: var(--ink-3); margin-top: 5px; }
-  .heatmap-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; gap: 3px; height: 82px; margin-top: 8px; }
-  .hm-cell { border-radius: 2.5px; background: var(--bg-panel-strong); }
-
-  .traits-list { display: flex; flex-direction: column; gap: 7px; margin: 12px 0 16px; }
-  .trait-item { display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--ink-2); background: var(--bg-panel); border: 1px solid var(--border-soft); border-radius: 9px; padding: 8px 11px; }
-  .trait-bullet { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-
-  .deck-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border-soft);
-    font-size: 11px;
-    color: var(--ink-3);
-  }
-
-  /* =========================================================
-     ACTION BAR BELOW STAGE
-     ========================================================= */
-  .action-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 7px;
-    margin-top: 10px;
-  }
-
-  .action-left, .action-right {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
+  .action-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; margin-top: 10px; }
+  .action-left, .action-right { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .act-btn {
-    appearance: none;
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
-    background: var(--secondary, rgba(255, 255, 255, 0.06));
-    color: var(--foreground, #f4f4f6);
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 6px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-    transition: all 0.15s ease;
+    appearance: none; border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+    background: var(--secondary, rgba(255, 255, 255, 0.06)); color: var(--foreground, #f4f4f6);
+    font-family: inherit; font-size: 11px; font-weight: 600; padding: 6px 10px; border-radius: 8px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; transition: all 0.15s ease;
   }
-
-  .act-btn:hover {
-    border-color: var(--ring, rgba(255, 255, 255, 0.3));
-    background: var(--card, rgba(255, 255, 255, 0.11));
-  }
-
-  .act-btn.primary {
-    background: #f43f8e;
-    border-color: #f43f8e;
-    color: #fff;
-  }
-
-  .act-btn.primary:hover {
-    background: #e11d74;
-    border-color: #e11d74;
-  }
-
+  .act-btn:hover { border-color: var(--ring, rgba(255, 255, 255, 0.3)); background: var(--card, rgba(255, 255, 255, 0.11)); }
+  .act-btn.primary { background: #f43f8e; border-color: #f43f8e; color: #fff; }
+  .act-btn.primary:hover { background: #e11d74; border-color: #e11d74; }
   .handle-input {
-    width: 106px;
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
-    background: var(--secondary, rgba(255, 255, 255, 0.05));
-    color: var(--foreground, #f4f4f6);
-    font-family: 'JetBrains Mono', var(--font-mono, ui-monospace, monospace);
-    font-size: 11px;
-    padding: 5.5px 8px;
-    border-radius: 8px;
-    outline: none;
+    width: 104px; border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+    background: var(--secondary, rgba(255, 255, 255, 0.05)); color: var(--foreground, #f4f4f6);
+    font-family: 'JetBrains Mono', var(--font-mono, ui-monospace, monospace); font-size: 11px; padding: 5.5px 8px; border-radius: 8px; outline: none;
   }
-
-  .handle-input:focus {
-    border-color: #f43f8e;
-  }
-
-  .toast {
-    font-size: 10.5px;
-    color: var(--muted-foreground, #a1a1aa);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
+  .handle-input:focus { border-color: #f43f8e; }
+  .toast { font-size: 10.5px; color: var(--muted-foreground, #a1a1aa); opacity: 0; transition: opacity 0.2s ease; }
   .toast.show { opacity: 1; }
-  .hidden { display: none !important; }
 
   /* =========================================================
      MOBILE RESPONSIVE (360px - 580px)
      ========================================================= */
   @media (max-width: 580px) {
+    .story-shell { height: 556px; }
+    .story-viewport { height: 446px; padding: 12px 18px 10px; }
+    .st-display { font-size: 31px; }
+    .st-display .serif-italic { font-size: 38px; }
+    .st-giant { font-size: 62px; }
+    .st-sub { font-size: 13px; }
+    .crush-layout { grid-template-columns: 1fr; gap: 14px; text-align: center; justify-items: center; }
+    .vinyl-disc { width: 116px; height: 116px; }
+    .clock-layout { grid-template-columns: 1fr; gap: 12px; justify-items: center; text-align: center; }
+    .clock-svg { width: 156px; height: 156px; }
+    .arena-cards { grid-template-columns: 1fr 1fr; }
+    .track-row { grid-template-columns: 24px 124px 1fr 64px; gap: 6px; padding: 5px 8px; }
     .xcard { aspect-ratio: auto; padding: 15px; }
     .xcard-top { flex-wrap: nowrap; }
     .local-pill, .handle-chip { display: none; }
@@ -1055,12 +1065,6 @@
     .arch-pill { font-size: 9px; padding: 3px 8px; }
     .xcard-body { grid-template-columns: 1fr; }
     .hero-num { font-size: 46px; }
-    .kpi-row-4 { grid-template-columns: 1fr 1fr; }
-    .kpi-row-3 { grid-template-columns: 1fr; }
-    .rhythm-grid { grid-template-columns: 1fr; }
-    .model-row { grid-template-columns: 115px 1fr 64px; }
-    .slide-h1 { font-size: 28px; }
-    .slide-h1 .serif-italic { font-size: 34px; }
     .foot-quote { white-space: normal; font-size: 13.5px; }
     .xcard-foot { flex-direction: column; align-items: flex-start; gap: 8px; }
   }
@@ -1068,31 +1072,71 @@
 </head>
 <body>
 <div class="t3w-root">
-  <!-- Studio Switcher Bar -->
+  <!-- Top Studio Bar -->
   <div class="studio-bar">
-    <div class="seg-group" role="tablist" aria-label="View mode">
-      <button class="seg-btn active" id="btnViewCard" data-view="card" role="tab">X Card</button>
-      <button class="seg-btn" id="btnViewReceipt" data-view="receipt" role="tab">Receipt</button>
-      <button class="seg-btn" id="btnViewDeck" data-view="deck" role="tab">Deck (7)</button>
+    <div class="seg-group" role="tablist" aria-label="Experience mode">
+      <button class="seg-btn active" id="btnViewStory" data-view="story" role="tab">Story (12)</button>
+      <button class="seg-btn" id="btnViewCard" data-view="card" role="tab">X Card (16:9)</button>
+      <button class="seg-btn" id="btnViewReceipt" data-view="receipt" role="tab">Receipt (9:16)</button>
     </div>
 
-    <div class="theme-strip" aria-label="Visual themes">
+    <div class="theme-strip hidden" id="themeStrip" aria-label="Card visual themes">
       <button class="theme-pill active" data-theme="obsidian-rose"><span class="swatch" style="background:linear-gradient(135deg,#f43f8e,#7c3aed)"></span>Obsidian</button>
       <button class="theme-pill" data-theme="solar-eclipse"><span class="swatch" style="background:linear-gradient(135deg,#ff5d22,#fbbf24)"></span>Solar</button>
       <button class="theme-pill" data-theme="editorial-zine"><span class="swatch" style="background:linear-gradient(135deg,#f4efe6,#e11d48)"></span>Zine</button>
       <button class="theme-pill" data-theme="chromatic-glass"><span class="swatch" style="background:linear-gradient(135deg,#06b6d4,#818cf8)"></span>Prism</button>
+    </div>
+
+    <div class="story-bar-hint mono" id="storyBarHint">
+      <span>Tap right &rarr; &middot; Hold to pause &middot; <kbd style="opacity:.8">M</kbd> sound</span>
     </div>
   </div>
 
   <!-- Main Theme Surface -->
   <div class="t3w-surface" id="surface" data-theme="obsidian-rose">
 
+    <!-- ==================== VIEW 0: 12-CHAPTER SPOTIFY STORY ==================== -->
+    <div id="viewStory">
+      <div class="story-shell" id="storyShell">
+        <canvas class="story-bg-canvas" id="storyCanvas"></canvas>
+        <div class="grain-overlay"></div>
+        <div class="story-rim"></div>
+
+        <!-- Top Story Chrome (12 Pips + Controls) -->
+        <div class="story-chrome" id="storyChrome">
+          <div class="story-pips" id="storyPips"></div>
+          <div class="story-topbar">
+            <div class="story-chapter-tag mono">
+              <span class="story-t3-dot">T3</span>
+              <span id="storyChapterLabel">01 / 12 &middot; OPENING</span>
+            </div>
+            <div class="story-ctrl-group">
+              <button class="st-icon-btn" id="btnSound" title="Toggle Web Audio Soundtrack (M)">
+                <span class="eq-bars"><span></span><span></span><span></span></span>
+                <span id="soundLbl">Sound Off</span>
+              </button>
+              <button class="st-icon-btn round" id="btnPlayPause" title="Play / Pause Story (Space)">&#9654;</button>
+              <button class="st-icon-btn round" id="btnStoryPrev" title="Previous Chapter (Left Arrow)">&#8592;</button>
+              <button class="st-icon-btn round" id="btnStoryNext" title="Next Chapter (Right Arrow)">&#8594;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Choreographed Slide Stage -->
+        <div class="story-viewport" id="storyViewport"></div>
+
+        <!-- Subtle Bottom Story Hint -->
+        <div class="story-footer mono">
+          <span id="storyFootLeft">T3 CODE WRAPPED &middot; 100% LOCAL</span>
+          <span id="storyFootRight">Tap edges or press &larr; / &rarr;</span>
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== VIEW 1: VIRAL 16:9 X SHARE CARD ==================== -->
-    <div id="viewCard">
+    <div id="viewCard" class="hidden">
       <div class="stage-frame">
         <div class="grain-overlay"></div>
-
-        <!-- Live 10s Video Reel Overlay (shown while playing/recording) -->
         <div class="reel-overlay hidden" id="reelOverlay">
           <canvas id="reelCanvas" width="1280" height="720"></canvas>
           <div class="reel-hud mono">
@@ -1120,27 +1164,14 @@
             <div class="xcard-left">
               <div class="hero-block">
                 <div class="eyebrow mono">TOTAL TOKENS ORCHESTRATED</div>
-                <div class="hero-num tabular" id="xcHeroTokens">57.2B</div>
+                <div class="hero-num tabular" id="xcHeroTokens">0</div>
                 <div class="hero-sub tabular" id="xcHeroSub"></div>
               </div>
-
               <div class="mini-grid">
-                <div class="mini-tile">
-                  <div class="mini-val tabular" id="xcRuns">0</div>
-                  <div class="mini-lbl mono">Agent Runs</div>
-                </div>
-                <div class="mini-tile">
-                  <div class="mini-val tabular" id="xcSubagents">0</div>
-                  <div class="mini-lbl mono">Subagents</div>
-                </div>
-                <div class="mini-tile">
-                  <div class="mini-val tabular" id="xcWorktrees">0</div>
-                  <div class="mini-lbl mono">Worktrees</div>
-                </div>
-                <div class="mini-tile">
-                  <div class="mini-val tabular" id="xcYolo">0%</div>
-                  <div class="mini-lbl mono">YOLO Full-Access</div>
-                </div>
+                <div class="mini-tile"><div class="mini-val tabular" id="xcRuns">0</div><div class="mini-lbl mono">Agent Runs</div></div>
+                <div class="mini-tile"><div class="mini-val tabular" id="xcSubagents">0</div><div class="mini-lbl mono">Subagents</div></div>
+                <div class="mini-tile"><div class="mini-val tabular" id="xcWorktrees">0</div><div class="mini-lbl mono">Worktrees</div></div>
+                <div class="mini-tile"><div class="mini-val tabular" id="xcYolo">0%</div><div class="mini-lbl mono">YOLO Full-Access</div></div>
               </div>
             </div>
 
@@ -1191,69 +1222,27 @@
               </div>
               <span class="arch-pill mono" id="rcArchBadge" style="margin-top:3px;">THE FLEET ADMIRAL</span>
             </div>
-
             <hr class="rc-rule" />
-            <div class="rc-meta mono">
-              <span id="rcSerial">ORD #T3-2026</span>
-              <span id="rcHandle">LOCAL · 0 UPLOAD</span>
-            </div>
+            <div class="rc-meta mono"><span id="rcSerial">ORD #T3-2026</span><span id="rcHandle">LOCAL &middot; 0 UPLOAD</span></div>
             <hr class="rc-rule" />
-
             <div class="rc-lines mono tabular" id="rcLines"></div>
-
             <hr class="rc-rule" />
             <div>
-              <div class="rc-meta mono" style="margin-bottom:6px;">
-                <span>MODEL SPLIT</span>
-                <span id="rcTopModel">claude-opus-5-5</span>
-              </div>
+              <div class="rc-meta mono" style="margin-bottom:6px;"><span>MODEL SPLIT</span><span id="rcTopModel">n/a</span></div>
               <div class="arena-bar" id="rcArenaBar" style="height:8px;margin-bottom:6px;"></div>
               <div class="arena-legend" id="rcArenaLegend"></div>
             </div>
-
             <hr class="rc-rule" />
-            <div class="rc-total mono tabular">
-              <span>EST. CACHE SAVINGS</span>
-              <span class="rc-accent" id="rcSaved">~$0</span>
-            </div>
+            <div class="rc-total mono tabular"><span>EST. CACHE SAVINGS</span><span class="rc-accent" id="rcSaved">~$0</span></div>
             <div class="foot-quote serif-italic" id="rcQuote" style="white-space:normal;text-align:center;font-size:14.5px;margin-top:2px;"></div>
-
             <div class="rc-barcode" id="rcBarcode"></div>
-            <div class="rc-center">
-              <div class="foot-cmd mono" id="rcCmd" style="font-size:9.5px;">npx skills add V3sr/t3-code-wrapped</div>
-            </div>
+            <div class="rc-center"><div class="foot-cmd mono" id="rcCmd" style="font-size:9.5px;">npx skills add V3sr/t3-code-wrapped</div></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ==================== VIEW 3: 7-SLIDE WRAPPED DECK ==================== -->
-    <div id="viewDeck" class="hidden">
-      <div class="stage-frame">
-        <div class="grain-overlay"></div>
-        <div class="stage-inner deck-stage">
-          <div>
-            <div class="deck-progress" id="deckProgress"></div>
-            <div class="deck-head" style="margin-top: 12px;">
-              <span class="slide-chapter mono" id="slideChapter">01 / 07 · UNWRAP</span>
-              <div class="deck-nav-pills">
-                <button class="nav-circle" id="btnPrev" aria-label="Previous slide">&#8592;</button>
-                <button class="nav-circle" id="btnNext" aria-label="Next slide">&#8594;</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="slide-content" id="slideBody"></div>
-
-          <div class="deck-foot mono">
-            <span>T3 CODE WRAPPED · 100% LOCAL</span>
-            <span>Use &#8592; / &#8594; keys or click segments</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Shared Action Bar -->
+    <!-- Shared Export & Personalization Bar -->
     <div class="action-bar">
       <div class="action-left">
         <button class="act-btn primary" id="btnExportPng">Export 2400×1350 PNG</button>
@@ -1276,7 +1265,7 @@
   const CONFIG = /*__T3_WRAPPED_CONFIG__*/{};
 
   if (!STATS) {
-    document.getElementById('slideBody').innerHTML = '<p>No stats injected. Run <code>node scripts/cli.mjs --demo</code>.</p>';
+    document.getElementById('storyViewport').innerHTML = '<p style="padding:20px;">No stats injected. Run <code>node scripts/cli.mjs --demo</code>.</p>';
     return;
   }
 
@@ -1294,11 +1283,31 @@
       ? STATS.roasts
       : [STATS.archetype?.tagline || 'Shipped at multi-agent speed.'];
 
+  const CHAPTERS = [
+    { id: 'opening',   label: '01 / 12 · OPENING',         bg: '#08060e', accent: '#f43f8e', accent2: '#8b5cf6', softInk: '#f8c6df', glow: 'rgba(244,63,142,0.55)',  mode: 'aurora',        light: false, dur: 6500 },
+    { id: 'monthly',   label: '02 / 12 · MONTHLY SURGE',   bg: '#06091b', accent: '#38bdf8', accent2: '#3b82f6', softInk: '#bae6fd', glow: 'rgba(56,189,248,0.55)',  mode: 'horizon',       light: false, dur: 6800 },
+    { id: 'tokens',    label: '03 / 12 · TOKEN FURNACE',   bg: '#120608', accent: '#ff5d22', accent2: '#fbbf24', softInk: '#fed7aa', glow: 'rgba(255,93,34,0.55)',   mode: 'embers',        light: false, dur: 6800 },
+    { id: 'busiest',   label: '04 / 12 · BUSIEST DAY',     bg: '#16050d', accent: '#f43f5e', accent2: '#fb7185', softInk: '#fecdd3', glow: 'rgba(244,63,94,0.58)',   mode: 'shockwave',     light: false, dur: 6500 },
+    { id: 'crush',     label: '05 / 12 · #1 MODEL CRUSH',  bg: '#04120e', accent: '#10b981', accent2: '#34d399', softInk: '#a7f3d0', glow: 'rgba(16,185,129,0.55)',  mode: 'spotlight',     light: false, dur: 6800 },
+    { id: 'tracklist', label: '06 / 12 · TOP 5 TRACKLIST', bg: '#f4efe6', accent: '#e11d48', accent2: '#1d4ed8', softInk: '#111115', glow: 'rgba(225,29,72,0.35)',   mode: 'zine',          light: true,  dur: 7200 },
+    { id: 'arena',     label: '07 / 12 · MODEL ARENA',     bg: '#050b18', accent: '#06b6d4', accent2: '#f43f8e', softInk: '#a5f3fc', glow: 'rgba(6,182,212,0.52)',   mode: 'prism',         light: false, dur: 6800 },
+    { id: 'fleet',     label: '08 / 12 · AGENT ARMY',      bg: '#0b051a', accent: '#a78bfa', accent2: '#38bdf8', softInk: '#ddd6fe', glow: 'rgba(139,92,246,0.55)',  mode: 'constellation', light: false, dur: 7000 },
+    { id: 'rhythm',    label: '09 / 12 · GOLDEN HOUR',     bg: '#110a05', accent: '#f59e0b', accent2: '#f43f5e', softInk: '#fde68a', glow: 'rgba(245,158,11,0.55)',  mode: 'clockglow',     light: false, dur: 7000 },
+    { id: 'words',     label: '10 / 12 · SIGNATURE WORDS', bg: '#071207', accent: '#84cc16', accent2: '#22c55e', softInk: '#d9f99d', glow: 'rgba(132,204,22,0.52)',  mode: 'kinetic',       light: false, dur: 6800 },
+    { id: 'archetype', label: '11 / 12 · CODING AURA',     bg: '#090612', accent: '#f43f8e', accent2: '#38bdf8', softInk: '#f5d0fe', glow: 'rgba(244,63,142,0.55)',  mode: 'foil',          light: false, dur: 7600 },
+    { id: 'finale',    label: '12 / 12 · THAT’S A WRAP',   bg: '#07070b', accent: '#f43f8e', accent2: '#8b5cf6', softInk: '#f8c6df', glow: 'rgba(244,63,142,0.55)',  mode: 'finale',        light: false, dur: 999999 },
+  ];
+
   let state = {
-    view: CONFIG.defaultView || 'card',
+    view: CONFIG.defaultView === 'deck' ? 'story' : (CONFIG.defaultView || 'story'),
     theme: CONFIG.defaultTheme || 'obsidian-rose',
     privacySafe: CONFIG.privacySafe !== false,
-    slide: 0,
+    chapter: Math.max(0, Math.min(CHAPTERS.length - 1, Number(CONFIG.defaultSlide || 0))),
+    dir: 1,
+    playing: false,
+    holding: false,
+    soundOn: false,
+    progress: 0, // 0..1 of current chapter
     roastIdx: 0,
     handle: (STATS.profile?.handle || '').trim(),
     reelAbort: null,
@@ -1342,20 +1351,18 @@
     },
   };
 
-  function pColor(name) {
-    const map = PROVIDER_COLORS[state.theme] || PROVIDER_COLORS['obsidian-rose'];
+  function pColor(name, forceTheme) {
+    const map = PROVIDER_COLORS[forceTheme || state.theme] || PROVIDER_COLORS['obsidian-rose'];
     return map[name] || map.Other;
   }
 
-  function currentRoast() {
-    return ROASTS[state.roastIdx % ROASTS.length] || STATS.archetype.tagline;
-  }
+  function currentRoast() { return ROASTS[state.roastIdx % ROASTS.length] || STATS.archetype.tagline; }
 
   function fmtCompact(n) {
     if (n == null || Number.isNaN(n)) return '0';
     const abs = Math.abs(n);
     if (abs >= 1e12) return (n / 1e12).toFixed(1) + 'T';
-    if (abs >= 1e9) return (n / 1e9).toFixed(1) + 'B';
+    if (abs >= 1e9) return (n / 1e9).toFixed(abs >= 100e9 ? 1 : abs >= 10e9 ? 2 : 1) + 'B';
     if (abs >= 1e6) return (n / 1e6).toFixed(abs >= 100e6 ? 0 : 1) + 'M';
     if (abs >= 1e3) return (n / 1e3).toFixed(abs >= 100e3 ? 0 : 1) + 'K';
     return String(Math.round(n));
@@ -1371,12 +1378,16 @@
     return (hr - 12) + ' PM';
   }
 
+  function fmtPrettyDate(isoDate) {
+    if (!isoDate) return 'Your Peak Day';
+    const d = new Date(isoDate + 'T12:00:00');
+    if (Number.isNaN(d.getTime())) return isoDate;
+    return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  }
+
   function esc(str) {
     return String(str == null ? '' : str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
   function showToast(msg) {
@@ -1388,30 +1399,754 @@
   }
 
   /* =========================================================
-     RENDER X SHARE CARD (16:9)
+     EVOLVING WEB AUDIO API SYNTH SOUNDTRACK (ZERO FILES)
+     ========================================================= */
+  const StoryAudio = (() => {
+    let ctx = null, master = null, filter = null, timer = null, step = 0, active = false;
+    // D major / B minor lush pentatonic chords per mood tier
+    const CHORDS = [
+      [146.83, 220.00, 277.18, 329.63], // Dmaj9 (Opening)
+      [123.47, 185.00, 220.00, 293.66], // Bm7 (Monthly)
+      [196.00, 246.94, 293.66, 369.99], // Gmaj7 (Furnace)
+      [220.00, 277.18, 329.63, 440.00], // A6 (Busiest Climax)
+    ];
+    const ARP_SCALE = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25, 739.99];
+
+    function ensure() {
+      if (ctx) return true;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 1400;
+      master = ctx.createGain();
+      master.gain.value = 0.0001;
+      filter.connect(master);
+      master.connect(ctx.destination);
+      return true;
+    }
+
+    function playNote(freq, dur, vol, type = 'triangle', detune = 0) {
+      if (!ctx || !active) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (detune) osc.detune.setValueAtTime(detune, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(vol, now + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(g);
+      g.connect(filter);
+      osc.start(now);
+      osc.stop(now + dur + 0.05);
+    }
+
+    function playSoftKick() {
+      if (!ctx || !active) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(110, now);
+      osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+      g.gain.setValueAtTime(0.24, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
+      osc.connect(g);
+      g.connect(master);
+      osc.start(now);
+      osc.stop(now + 0.21);
+    }
+
+    function tick() {
+      if (!active || !ctx || state.holding) return;
+      const ch = state.chapter;
+      // Dynamically adjust filter brightness across story arc
+      const bright = ch === 3 ? 2500 : ch >= 4 && ch <= 7 ? 1900 : ch === 10 ? 2200 : 1250;
+      filter.frequency.setTargetAtTime(bright, ctx.currentTime, 0.25);
+
+      // Pad chord every 8 steps
+      if (step % 8 === 0) {
+        const chord = CHORDS[(Math.floor(step / 8) + ch) % CHORDS.length];
+        chord.forEach((f, idx) => {
+          playNote(f, 2.5, 0.055, 'triangle', idx % 2 ? 4 : -4);
+        });
+      }
+      // Subtle sub-bass from Chapter 2 onward
+      if (ch >= 1 && ch < 11 && step % 4 === 0) {
+        const root = CHORDS[ch % CHORDS.length][0] * 0.5;
+        playNote(root, 0.75, 0.11, 'sine');
+      }
+      // Soft kick pulse on energetic chapters (3..8)
+      if (ch >= 2 && ch <= 8 && (step % 4 === 0 || (ch === 3 && step % 4 === 2))) {
+        playSoftKick();
+      }
+      // Evolving pentatonic bell arpeggio (chapters 1..10)
+      if (ch >= 1 && ch <= 10 && (step % 2 === 0 || ch === 3 || ch === 7)) {
+        const note = ARP_SCALE[(step * 3 + ch) % ARP_SCALE.length];
+        const oct = ch === 7 || ch === 10 ? 1.5 : 1;
+        playNote(note * (oct === 1.5 && step % 4 === 0 ? 1.5 : 1), 0.34, 0.048, 'sine');
+      }
+      step += 1;
+    }
+
+    return {
+      toggle(forceOn) {
+        const target = typeof forceOn === 'boolean' ? forceOn : !active;
+        if (target) {
+          if (!ensure()) return false;
+          if (ctx.state === 'suspended') ctx.resume();
+          active = true;
+          master.gain.setTargetAtTime(0.55, ctx.currentTime, 0.18);
+          if (!timer) { tick(); timer = setInterval(tick, 355); }
+        } else {
+          active = false;
+          if (master && ctx) master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.12);
+          if (timer) { clearInterval(timer); timer = null; }
+        }
+        state.soundOn = active;
+        updateSoundBtn();
+        return active;
+      },
+      chime(dir = 1) {
+        if (!active || !ctx) return;
+        const base = dir > 0 ? 587.33 : 440;
+        playNote(base, 0.24, 0.06, 'sine');
+        setTimeout(() => playNote(dir > 0 ? 739.99 : 369.99, 0.26, 0.045, 'sine'), 55);
+      },
+      duck(isDucked) {
+        if (!active || !master || !ctx) return;
+        master.gain.setTargetAtTime(isDucked ? 0.18 : 0.55, ctx.currentTime, 0.1);
+      },
+    };
+  })();
+
+  function updateSoundBtn() {
+    const b = document.getElementById('btnSound');
+    const lbl = document.getElementById('soundLbl');
+    b.classList.toggle('sound-on', state.soundOn);
+    lbl.textContent = state.soundOn ? 'Synth On' : 'Sound Off';
+  }
+
+  /* =========================================================
+     LIVING AMBIENT STORY CANVAS (12 BESPOKE VISUAL WORLDS)
+     ========================================================= */
+  const StoryBG = (() => {
+    const canvas = document.getElementById('storyCanvas');
+    const ctx = canvas.getContext('2d');
+    const nodes = Array.from({ length: 36 }, (_, i) => ({
+      x: ((i * 73) % 100) / 100,
+      y: ((i * 41 + 17) % 100) / 100,
+      vx: (((i * 29) % 11) - 5) * 0.00028,
+      vy: (((i * 19) % 11) - 5) * 0.00028,
+      r: 1.4 + (i % 3) * 0.9,
+    }));
+    const embers = Array.from({ length: 42 }, (_, i) => ({
+      x: ((i * 53) % 100) / 100,
+      y: ((i * 37) % 100) / 100,
+      vy: 0.0012 + (i % 5) * 0.00045,
+      r: 1.2 + (i % 4) * 0.85,
+      ph: i * 0.7,
+    }));
+    let mouseX = 0.5, mouseY = 0.5;
+    let t = 0;
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = Math.max(320, Math.round(rect.width * dpr));
+      const h = Math.max(320, Math.round(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w; canvas.height = h;
+      }
+    }
+
+    function draw(dtMs) {
+      if (state.view !== 'story') return;
+      resize();
+      const W = canvas.width, H = canvas.height;
+      if (!state.holding) t += dtMs * 0.001;
+      const ch = CHAPTERS[state.chapter];
+
+      ctx.fillStyle = ch.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      function glow(cx, cy, rad, col) {
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        g.addColorStop(0, col);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      if (ch.mode === 'zine') {
+        glow(W * 0.92, H * 0.08, W * 0.45, 'rgba(225,29,72,0.14)');
+        glow(W * 0.08, H * 0.92, W * 0.42, 'rgba(29,78,216,0.10)');
+        // Subtle archival dot pattern
+        ctx.fillStyle = 'rgba(17,17,21,0.055)';
+        const sp = Math.round(W / 28);
+        for (let x = sp / 2; x < W; x += sp) {
+          for (let y = sp / 2; y < H; y += sp) {
+            ctx.beginPath(); ctx.arc(x, y, 1.1, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        return;
+      }
+
+      // Dynamic ambient blobs tailored to each chapter world
+      glow(W * (0.84 + Math.sin(t * 0.7) * 0.07), H * (0.14 + Math.cos(t * 0.6) * 0.07), W * 0.56, ch.glow);
+      glow(W * (0.12 + Math.cos(t * 0.55) * 0.07), H * (0.90 + Math.sin(t * 0.5) * 0.07), W * 0.54, hexAlpha(ch.accent2, 0.32));
+
+      if (ch.mode === 'embers') {
+        for (const e of embers) {
+          if (!state.holding) {
+            e.y -= e.vy;
+            if (e.y < -0.05) e.y = 1.05;
+          }
+          const ex = (e.x + Math.sin(t * 1.4 + e.ph) * 0.02) * W;
+          const ey = e.y * H;
+          ctx.beginPath();
+          ctx.arc(ex, ey, e.r * 1.4, 0, Math.PI * 2);
+          ctx.fillStyle = e.ph % 2 > 1 ? 'rgba(251,191,36,0.58)' : 'rgba(255,93,34,0.62)';
+          ctx.fill();
+        }
+      } else if (ch.mode === 'shockwave') {
+        for (let i = 0; i < 4; i++) {
+          const prog = (((t * 0.32 + i * 0.25) % 1) + 1) % 1;
+          const rad = Math.max(4, prog * W * 0.56);
+          ctx.beginPath();
+          ctx.arc(W * 0.5, H * 0.52, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(244,63,94,${(1 - prog) * 0.36})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      } else if (ch.mode === 'constellation') {
+        for (const n of nodes) {
+          if (!state.holding) {
+            n.x = (n.x + n.vx + 1) % 1;
+            n.y = (n.y + n.vy + 1) % 1;
+          }
+        }
+        ctx.lineWidth = 1;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          const ax = a.x * W, ay = a.y * H;
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dx = ax - b.x * W, dy = ay - b.y * H;
+            const d = Math.hypot(dx, dy);
+            if (d < W * 0.16) {
+              ctx.strokeStyle = `rgba(167,139,250,${(1 - d / (W * 0.16)) * 0.28})`;
+              ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(b.x * W, b.y * H); ctx.stroke();
+            }
+          }
+          ctx.beginPath(); ctx.arc(ax, ay, a.r * 1.3, 0, Math.PI * 2);
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(56,189,248,0.75)' : 'rgba(167,139,250,0.68)';
+          ctx.fill();
+        }
+      } else if (ch.mode === 'foil') {
+        glow(W * mouseX, H * mouseY, W * 0.44, 'rgba(56,189,248,0.28)');
+        glow(W * (1 - mouseX), H * (1 - mouseY), W * 0.42, 'rgba(244,63,142,0.26)');
+      } else if (ch.mode === 'finale') {
+        for (const e of embers) {
+          const ex = ((e.x + Math.sin(t + e.ph) * 0.015 + 1) % 1) * W;
+          const ey = ((e.y + t * 0.04) % 1) * H;
+          ctx.fillStyle = ['#f43f8e', '#38bdf8', '#34d399', '#fbbf24'][Math.floor(e.ph) % 4];
+          ctx.globalAlpha = 0.38;
+          ctx.fillRect(ex, ey, 4, 4);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // Crisp subtle architectural hairline grid
+      ctx.strokeStyle = 'rgba(255,255,255,0.032)';
+      ctx.lineWidth = 1;
+      const gStep = Math.round(W / 24);
+      for (let x = 0; x <= W; x += gStep) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y <= H; y += gStep) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    }
+
+    function hexAlpha(hex, a) {
+      const h = hex.replace('#', '');
+      const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+      return `rgba(${r},${g},${b},${a})`;
+    }
+
+    return {
+      draw,
+      setPointer(nx, ny) { mouseX = nx; mouseY = ny; },
+    };
+  })();
+
+  /* =========================================================
+     ODOMETER NUMBER COUNT-UP ENGINE
+     ========================================================= */
+  let counterRaf = 0;
+  function animateOdometerCounters(rootEl) {
+    cancelAnimationFrame(counterRaf);
+    const els = [...rootEl.querySelectorAll('[data-count]')];
+    if (!els.length) return;
+    const start = performance.now();
+    const DUR = 920;
+
+    function formatVal(val, fmt) {
+      if (fmt === 'compact') return fmtCompact(val);
+      if (fmt === 'pct1') return val.toFixed(1) + '%';
+      if (fmt === 'usd') return '~$' + fmtCompact(val);
+      if (fmt === 'x1') return val.toFixed(1) + '×';
+      if (fmt === 'days') return Math.round(val) + 'd';
+      return fmtNum(Math.round(val));
+    }
+
+    function frame(now) {
+      const p = Math.min(1, (now - start) / DUR);
+      const ease = 1 - Math.pow(1 - p, 3);
+      for (const el of els) {
+        const target = Number(el.dataset.count || 0);
+        el.textContent = formatVal(target * ease, el.dataset.fmt || 'num');
+      }
+      if (p < 1) counterRaf = requestAnimationFrame(frame);
+    }
+    counterRaf = requestAnimationFrame(frame);
+  }
+
+  /* =========================================================
+     24-HOUR RADIAL CLOCK SVG BUILDER (CHAPTER 9)
+     ========================================================= */
+  function buildRadialClockSvg(hourBuckets, peakHour) {
+    const cx = 100, cy = 100, innerR = 38, maxLen = 46;
+    const maxV = Math.max(1, ...hourBuckets);
+    let spokes = '';
+    for (let h = 0; h < 24; h++) {
+      const angle = ((h / 24) * Math.PI * 2) - Math.PI / 2;
+      const ratio = Math.max(0.14, (hourBuckets[h] || 0) / maxV);
+      const len = ratio * maxLen;
+      const x1 = (cx + Math.cos(angle) * innerR).toFixed(1);
+      const y1 = (cy + Math.sin(angle) * innerR).toFixed(1);
+      const x2 = (cx + Math.cos(angle) * (innerR + len)).toFixed(1);
+      const y2 = (cy + Math.sin(angle) * (innerR + len)).toFixed(1);
+      const isPeak = h === peakHour;
+      const isNight = h >= 22 || h <= 4;
+      const col = isPeak ? '#fbbf24' : isNight ? '#fb7185' : 'rgba(255,255,255,0.52)';
+      const sw = isPeak ? 6.5 : 4;
+      spokes += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" />`;
+    }
+    return `
+      <svg class="clock-svg" viewBox="0 0 200 200" aria-label="24 hour activity clock">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.12)" stroke-dasharray="2 6" />
+        <circle cx="100" cy="100" r="34" fill="rgba(245,158,11,0.18)" stroke="rgba(251,191,36,0.65)" stroke-width="1.5" />
+        ${spokes}
+        <text x="100" y="96" text-anchor="middle" fill="#fff" font-size="15" font-weight="800" font-family="'Plus Jakarta Sans',sans-serif">${esc(fmtHour(peakHour))}</text>
+        <text x="100" y="112" text-anchor="middle" fill="rgba(255,255,255,0.58)" font-size="8" font-weight="700" letter-spacing="1.2" font-family="'JetBrains Mono',monospace">PEAK</text>
+        <text x="100" y="10" text-anchor="middle" fill="rgba(255,255,255,0.42)" font-size="8" font-family="'JetBrains Mono',monospace">12A</text>
+        <text x="193" y="103" text-anchor="middle" fill="rgba(255,255,255,0.42)" font-size="8" font-family="'JetBrains Mono',monospace">6A</text>
+        <text x="100" y="196" text-anchor="middle" fill="rgba(255,255,255,0.42)" font-size="8" font-family="'JetBrains Mono',monospace">12P</text>
+        <text x="8" y="103" text-anchor="middle" fill="rgba(255,255,255,0.42)" font-size="8" font-family="'JetBrains Mono',monospace">6P</text>
+      </svg>`;
+  }
+
+  /* =========================================================
+     RENDER ACTIVE STORY CHAPTER (0..11)
+     ========================================================= */
+  function buildPips() {
+    const el = document.getElementById('storyPips');
+    el.innerHTML = CHAPTERS.map(
+      (c, i) => `<button class="pip-btn" data-jump="${i}" aria-label="${esc(c.label)}"><span class="pip-track"><span class="pip-fill"></span></span></button>`
+    ).join('');
+    el.querySelectorAll('.pip-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToChapter(Number(btn.dataset.jump));
+      });
+    });
+  }
+
+  function syncPips() {
+    const btns = document.querySelectorAll('#storyPips .pip-btn');
+    btns.forEach((b, i) => {
+      b.classList.toggle('done', i < state.chapter);
+      b.classList.toggle('active', i === state.chapter);
+      const fill = b.querySelector('.pip-fill');
+      if (i < state.chapter || (i === state.chapter && state.chapter === CHAPTERS.length - 1)) fill.style.transform = 'scaleX(1)';
+      else if (i > state.chapter) fill.style.transform = 'scaleX(0)';
+      else fill.style.transform = `scaleX(${Math.max(0.06, Math.min(1, state.progress))})`;
+    });
+  }
+
+  function renderChapter(animate = false) {
+    const ch = CHAPTERS[state.chapter];
+    const shell = document.getElementById('storyShell');
+    shell.classList.toggle('is-light', ch.light);
+    shell.style.backgroundColor = ch.bg;
+    shell.style.setProperty('--st-accent', ch.accent);
+    shell.style.setProperty('--st-accent-2', ch.accent2);
+    shell.style.setProperty('--st-accent-soft-ink', ch.softInk);
+    shell.style.setProperty('--st-glow', ch.glow);
+    shell.style.setProperty('--dir', state.dir);
+
+    document.getElementById('storyChapterLabel').textContent = ch.label;
+    document.getElementById('btnPlayPause').innerHTML = state.playing ? '&#10074;&#10074;' : '&#9654;';
+
+    const H = STATS.headline, F = STATS.fleet, A = STATS.arena, R = STATS.rhythm, D = STATS.dna, AR = STATS.archetype;
+    const vp = document.getElementById('storyViewport');
+    const animCls = animate ? ' animate-in' : '';
+    let html = '';
+
+    if (state.chapter === 0) {
+      const span = STATS.period?.earliestDate && STATS.period?.latestDate
+        ? `${STATS.period.earliestDate} → ${STATS.period.latestDate}` : (STATS.period?.label || '2026');
+      const handleTag = state.handle ? ` · ${state.handle.startsWith('@') ? state.handle : '@' + state.handle}` : '';
+      html = `
+        <div class="story-slide">
+          <div class="st-eyebrow mono beat-1">${esc(span)}${esc(handleTag)}</div>
+          <h1 class="st-display beat-2">Your ${esc(STATS.period?.label || '2026')} in <span class="serif-italic">T3 Code.</span></h1>
+          <p class="st-sub beat-3">Every model swap, midnight breakthrough, parallel subagent, and git worktree — stitched into a 12-chapter local story.</p>
+          <div class="st-pill-row mono beat-3">
+            <span class="st-chip tabular">${fmtCompact(H.totalTokens)} tokens</span>
+            <span class="st-chip tabular">${(A.providers || []).length} AI providers</span>
+            <span class="st-chip tabular">${R.longestStreakDays}d streak</span>
+          </div>
+          <div class="st-cta-row beat-4">
+            <button class="st-primary-btn" id="btnBeginStory">Begin Story (with Sound) &#9654;</button>
+            <button class="st-ghost-btn" id="btnSkipCard">Skip to X Card</button>
+          </div>
+        </div>`;
+    } else if (state.chapter === 1) {
+      const monthly = (R.monthly && R.monthly.length) ? R.monthly : [{ label: '2026', tokens: H.totalTokens, calls: H.totalRuns }];
+      const peak = R.peakMonth || monthly.reduce((a, b) => ((b.tokens || b.calls) > (a.tokens || a.calls) ? b : a), monthly[0]);
+      const maxM = Math.max(1, ...monthly.map((m) => m.tokens || m.calls || 0));
+      const fullMonthNames = { Jan:'January', Feb:'February', Mar:'March', Apr:'April', May:'May', Jun:'June', Jul:'July', Aug:'August', Sep:'September', Oct:'October', Nov:'November', Dec:'December' };
+      const peakName = fullMonthNames[peak.label] || peak.label;
+      html = `
+        <div class="story-slide">
+          <div class="st-eyebrow mono beat-1">${R.activeDays} ACTIVE CODING DAYS</div>
+          <h1 class="st-display beat-2">Then <span class="serif-italic">${esc(peakName)}</span> went nuclear.</h1>
+          <p class="st-sub beat-2">You peaked at <strong>${fmtCompact(peak.tokens || peak.calls)}</strong> ${peak.tokens ? 'tokens' : 'runs'} in ${esc(peakName)} alone.</p>
+          <div class="month-chart beat-3">
+            ${monthly.map((m, idx) => {
+              const v = m.tokens || m.calls || 0;
+              const pct = Math.max(6, Math.round((v / maxM) * 100));
+              const isPeak = m.month === peak.month;
+              const cls = isPeak ? 'peak' : pct >= 55 ? 'high' : '';
+              return `
+                <div class="m-col ${cls}">
+                  <span class="m-val mono tabular">${v > 0 ? fmtCompact(v) : ''}</span>
+                  <div class="m-bar-wrap"><div class="m-bar" style="height:${pct}%;animation-delay:${idx * 65}ms"></div></div>
+                  <span class="m-lbl mono">${esc(m.label)}</span>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    } else if (state.chapter === 2) {
+      const novels = Math.max(1, Math.round(H.totalTokens / 135000));
+      html = `
+        <div class="story-slide">
+          <div class="st-eyebrow mono beat-1">TOTAL CONTEXT ORCHESTRATED</div>
+          <div class="st-giant tabular beat-2" data-count="${H.totalTokens}" data-fmt="compact">${fmtCompact(H.totalTokens)}</div>
+          <p class="st-sub beat-3">Tokens processed — roughly <strong>${fmtNum(novels)} full-length novels</strong> of context flowing through your terminal.</p>
+          <div class="st-pill-row mono beat-4">
+            <span class="st-chip tabular">${H.cacheHitRatePct}% prompt cache hit</span>
+            <span class="st-chip tabular">${fmtCompact(H.outputTokens)} output</span>
+            <span class="st-chip tabular">${fmtCompact(H.reasoningTokens)} thinking</span>
+            <span class="st-chip tabular">~$${fmtCompact(H.estimatedCacheSavedUsd)} cache saved</span>
+          </div>
+        </div>`;
+    } else if (state.chapter === 3) {
+      const dayTok = R.busiestDayTokens || 0;
+      const pctOfYear = dayTok && H.totalTokens ? ((dayTok / H.totalTokens) * 100).toFixed(1) : null;
+      html = `
+        <div class="story-slide">
+          <div class="st-eyebrow mono beat-1">${esc(fmtPrettyDate(R.busiestDay)).toUpperCase()}</div>
+          <h1 class="st-display beat-2">One day was <span class="serif-italic">unhinged.</span></h1>
+          <div class="st-giant tabular beat-3" data-count="${dayTok || R.busiestDayRuns}" data-fmt="${dayTok ? 'compact' : 'num'}">${dayTok ? fmtCompact(dayTok) : fmtNum(R.busiestDayRuns)}</div>
+          <p class="st-sub beat-4">${dayTok ? `<strong>Tokens in 24 hours</strong> across <strong>${fmtNum(R.busiestDayRuns)}</strong> model calls${pctOfYear ? ` — <strong>${pctOfYear}%</strong> of your entire year in a single day.` : '.'}` : `<strong>Agent runs in a single 24-hour burst.</strong>`}</p>
+        </div>`;
+    } else if (state.chapter === 4) {
+      const top = (A.topModels && A.topModels[0]) || { model: A.topModel, tokens: 0, runs: H.totalRuns, sharePct: 100 };
+      const totalModels = A.totalModelsCount || (A.topModels || []).length || 1;
+      html = `
+        <div class="story-slide">
+          <div class="crush-layout">
+            <div class="vinyl-disc beat-2"><span class="vinyl-label mono">#1</span></div>
+            <div>
+              <div class="st-eyebrow mono beat-1">YOUR #1 MODEL CRUSH</div>
+              <h1 class="st-display beat-2" style="font-size:36px;word-break:break-word;">${esc(top.model)}</h1>
+              <p class="st-sub beat-3">Out of <strong>${totalModels} models</strong>, this one carried <strong>${top.sharePct}%</strong> of your entire workload.</p>
+              <div class="st-pill-row mono beat-4">
+                ${top.tokens ? `<span class="st-chip tabular">${fmtCompact(top.tokens)} tokens</span>` : ''}
+                <span class="st-chip tabular">${fmtNum(top.runs)} calls</span>
+                <span class="st-chip">${esc(top.provider || A.topProvider)}</span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    } else if (state.chapter === 5) {
+      const models = (A.topModels || []).slice(0, 5);
+      const byTok = A.metric === 'tokens';
+      const maxM = Math.max(1, ...models.map((m) => (byTok ? m.tokens : m.runs) || 0));
+      html = `
+        <div class="story-slide">
+          <div class="st-eyebrow mono beat-1">LINER NOTES &middot; ${byTok ? 'BY TOKEN VOLUME' : 'BY RUN COUNT'}</div>
+          <h1 class="st-display beat-2" style="font-size:36px;">Your Top 5 <span class="serif-italic">Models.</span></h1>
+          <div class="tracklist beat-3">
+            ${models.map((m, i) => {
+              const v = byTok ? m.tokens : m.runs;
+              const w = Math.max(5, Math.round((v / maxM) * 100));
+              const col = pColor(m.provider, 'editorial-zine');
+              return `
+                <div class="track-row ${i === 0 ? 'first' : ''}">
+                  <span class="track-num mono">0${i + 1}</span>
+                  <span class="track-name mono">${esc(m.model)}</span>
+                  <div class="track-bar-bg"><div class="track-bar-fg" style="width:${w}%;background:${col};animation-delay:${i * 80}ms"></div></div>
+                  <span class="track-val mono tabular">${byTok ? fmtCompact(m.tokens) : fmtNum(m.runs)}</span>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    } else if (state.chapter === 6) {
+      const provs = (A.providers || []).slice(0, 4);
+      html = `
+        <div class="story-slide">
+          <div class="st-eyebrow mono beat-1">${provs.length} PROVIDERS &middot; ${fmtCompact(H.totalApiCalls || H.totalRuns)} API CALLS &middot; ${fmtNum(F.crossProviderHandoffs)} HANDOFFS</div>
+          <h1 class="st-display beat-2">One cockpit. <span class="serif-italic">Four labs.</span></h1>
+          <div class="arena-bar beat-3" style="height:14px;margin:10px 0 4px;">
+            ${provs.map((p) => `<div class="arena-seg" style="width:${Math.max(3, p.sharePct)}%;background:${pColor(p.name, 'obsidian-rose')}"></div>`).join('')}
+          </div>
+          <div class="arena-cards beat-4">
+            ${provs.map((p) => `
+              <div class="arena-mini">
+                <div style="display:flex;align-items:center;gap:6px;font-size:11px;opacity:.75;"><span class="dot" style="background:${pColor(p.name, 'obsidian-rose')}"></span>${esc(p.name)}</div>
+                <div class="tabular" style="font-size:24px;font-weight:800;margin-top:4px;">${p.sharePct}%</div>
+                <div class="mono tabular" style="font-size:10px;opacity:.55;margin-top:2px;">${p.tokens ? fmtCompact(p.tokens) : fmtNum(p.runs) + ' runs'}</div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    } else if (state.chapter === 7) {
+      html = `
+        <div class="story-slide">
+          <div class="st-eyebrow mono beat-1">PARALLEL ORCHESTRATION &middot; T3 CODE EXCLUSIVE</div>
+          <h1 class="st-display beat-2" style="font-size:38px;">You commanded an <span class="serif-italic">army.</span></h1>
+          <div class="st-giant tabular beat-3" data-count="${F.subagentsTotal}" data-fmt="num">${fmtNum(F.subagentsTotal)}</div>
+          <p class="st-sub beat-3">Subagents deployed — <strong>${Number(F.leverageRatio || 1).toFixed(1)}×</strong> agent runs &amp; delegates triggered per human prompt.</p>
+          <div class="st-pill-row mono beat-4">
+            <span class="st-chip tabular">${fmtNum(F.worktreeThreads)} worktrees</span>
+            <span class="st-chip tabular">${fmtNum(F.checkpointsCount)} git checkpoints</span>
+            <span class="st-chip tabular">${fmtNum(F.plansCount)} plans</span>
+          </div>
+        </div>`;
+    } else if (state.chapter === 8) {
+      html = `
+        <div class="story-slide">
+          <div class="clock-layout">
+            <div class="beat-2">${buildRadialClockSvg(R.hourBuckets || new Array(24).fill(0), R.peakHour)}</div>
+            <div>
+              <div class="st-eyebrow mono beat-1">CIRCADIAN RHYTHM &amp; STREAK</div>
+              <h1 class="st-display beat-2" style="font-size:38px;">Golden hour: <span class="serif-italic">${esc(fmtHour(R.peakHour))}.</span></h1>
+              <p class="st-sub beat-3">You held a <strong>${R.longestStreakDays}-day continuous streak</strong>, with <strong>${R.nightSharePct}%</strong> of your activity firing after 10 PM.</p>
+              <div class="st-pill-row mono beat-4">
+                <span class="st-chip tabular">${R.longestStreakDays}d streak</span>
+                <span class="st-chip tabular">${R.activeDays} active days</span>
+                <span class="st-chip tabular">${fmtNum(Math.round(R.totalAgentHours))}h compute</span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    } else if (state.chapter === 9) {
+      const words = (D.topWords && D.topWords.length) ? D.topWords.slice(0, 8) : [{ word: 'build', count: 120 }, { word: 'check', count: 95 }, { word: 'fix', count: 78 }];
+      const topW = words[0];
+      html = `
+        <div class="story-slide">
+          <div class="st-eyebrow mono beat-1">PROMPT DNA &middot; ${D.yoloPct}% FULL-ACCESS YOLO</div>
+          <h1 class="st-display beat-2" style="font-size:38px;">Your go-to word: <span class="serif-italic">“${esc(topW.word)}”.</span></h1>
+          <p class="st-sub beat-2">Appeared in <strong>${fmtNum(topW.count)}</strong> prompts — while “please” only made <strong>${D.politePct}%</strong>. Longest thread: <strong>${fmtNum(D.maxThreadItems)} items</strong>.</p>
+          <div class="word-cloud mono beat-3">
+            ${words.map((w, i) => `<span class="word-pill ${i === 0 ? 'top' : ''}"><span>${esc(w.word)}</span><span style="opacity:.65;font-size:10px;">${w.count}</span></span>`).join('')}
+          </div>
+        </div>`;
+    } else if (state.chapter === 10) {
+      html = `
+        <div class="story-slide">
+          <div class="aura-card beat-2" id="auraTiltCard">
+            <div class="st-eyebrow mono" style="margin-bottom:6px;">${esc(AR.rarity)} &middot; YOUR CODING AURA</div>
+            <h1 class="st-display" style="font-size:42px;margin-bottom:6px;">${esc(AR.prefix)} <span class="serif-italic">${esc(AR.serifAccent)}.</span></h1>
+            <p class="serif-italic" id="storyRoastText" style="font-size:21px;margin:0 0 14px;opacity:.92;">“${esc(currentRoast())}”</p>
+            <div class="st-pill-row mono" style="margin-top:0;">
+              <span class="st-chip tabular">~$${fmtCompact(H.estimatedApiUsd)} API value</span>
+              <span class="st-chip tabular">~$${fmtCompact(H.estimatedCacheSavedUsd)} saved</span>
+              <span class="st-chip tabular">${Number(STATS.profile?.dbSizeGb || 0).toFixed(1)} GB SQLite brain</span>
+            </div>
+            <div class="st-cta-row" style="margin-top:14px;">
+              <button class="st-ghost-btn" id="btnStoryShuffle">Shuffle Roast</button>
+              <button class="st-primary-btn" id="btnAuraNext">Share Studio &rarr;</button>
+            </div>
+          </div>
+        </div>`;
+    } else {
+      html = `
+        <div class="story-slide" style="text-align:center;align-items:center;">
+          <div class="st-eyebrow mono beat-1">${esc(STATS.period?.label || '2026')} &middot; ${esc(AR.title.toUpperCase())}</div>
+          <h1 class="st-display beat-2">That’s a <span class="serif-italic">Wrap.</span></h1>
+          <p class="st-sub beat-3" style="text-align:center;">${fmtCompact(H.totalTokens)} tokens &middot; ${fmtNum(F.subagentsTotal)} subagents &middot; ${R.longestStreakDays}-day streak &middot; ${D.yoloPct}% YOLO.<br/>Pick a format below and drop your split on X.</p>
+          <div class="st-cta-row beat-4" style="justify-content:center;">
+            <button class="st-primary-btn" id="btnFinCard">Open 16:9 X Card</button>
+            <button class="st-ghost-btn" id="btnFinReceipt">9:16 Receipt</button>
+            <button class="st-ghost-btn" id="btnFinReel">10s X Reel</button>
+            <button class="st-ghost-btn" id="btnFinReplay">&#8634;&nbsp;Replay</button>
+          </div>
+        </div>`;
+    }
+
+    vp.innerHTML = animCls ? html.replace('class="story-slide"', 'class="story-slide animate-in"') : html;
+    syncPips();
+    if (animate) animateOdometerCounters(vp);
+
+    // Bind in-slide CTA buttons (stopPropagation so taps don't double-fire navigation)
+    const bind = (id, fn) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', (e) => { e.stopPropagation(); fn(); });
+    };
+    bind('btnBeginStory', () => {
+      StoryAudio.toggle(true);
+      state.playing = true;
+      goToChapter(1, 1);
+    });
+    bind('btnSkipCard', () => setView('card'));
+    bind('btnStoryShuffle', () => {
+      state.roastIdx = (state.roastIdx + 1) % ROASTS.length;
+      const el = document.getElementById('storyRoastText');
+      if (el) el.textContent = `“${currentRoast()}”`;
+      renderXCard(); renderReceipt();
+      showToast(`Roast ${state.roastIdx + 1}/${ROASTS.length}`);
+    });
+    bind('btnAuraNext', () => goToChapter(11, 1));
+    bind('btnFinCard', () => setView('card'));
+    bind('btnFinReceipt', () => setView('receipt'));
+    bind('btnFinReel', () => startReelExport());
+    bind('btnFinReplay', () => { state.playing = true; goToChapter(0, -1); });
+
+    // Subtle 3D mouse tilt on Chapter 11 holographic aura card
+    const tilt = document.getElementById('auraTiltCard');
+    if (tilt) {
+      tilt.addEventListener('mousemove', (e) => {
+        const r = tilt.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        tilt.style.transform = `perspective(700px) rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg)`;
+      });
+      tilt.addEventListener('mouseleave', () => { tilt.style.transform = 'none'; });
+    }
+  }
+
+  function goToChapter(idx, forcedDir) {
+    const next = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
+    state.dir = forcedDir || (next >= state.chapter ? 1 : -1);
+    state.chapter = next;
+    state.progress = 0;
+    StoryAudio.chime(state.dir);
+    renderChapter(true);
+  }
+
+  // Main unified Story RAF Loop (drives smooth auto-advance pips + ambient canvas)
+  let lastTs = performance.now();
+  function mainLoop(now) {
+    const dt = Math.max(0, Math.min(80, now - lastTs));
+    lastTs = now;
+    if (state.view === 'story') {
+      StoryBG.draw(dt);
+      if (state.playing && !state.holding && state.chapter < CHAPTERS.length - 1) {
+        state.progress += dt / CHAPTERS[state.chapter].dur;
+        if (state.progress >= 1) {
+          goToChapter(state.chapter + 1, 1);
+        } else {
+          syncPips();
+        }
+      }
+    }
+    requestAnimationFrame(mainLoop);
+  }
+
+  /* =========================================================
+     SPOTIFY TAP / HOLD-TO-PAUSE / SWIPE GESTURES
+     ========================================================= */
+  const storyShell = document.getElementById('storyShell');
+  let downTime = 0, downX = 0, downY = 0, holdTimer = 0, didHold = false;
+
+  storyShell.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button, input, a')) return;
+    downTime = performance.now();
+    downX = e.clientX;
+    downY = e.clientY;
+    didHold = false;
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => {
+      didHold = true;
+      state.holding = true;
+      storyShell.classList.add('holding');
+      StoryAudio.duck(true);
+    }, 180);
+  });
+
+  function releasePointer(e) {
+    clearTimeout(holdTimer);
+    if (didHold) {
+      state.holding = false;
+      storyShell.classList.remove('holding');
+      StoryAudio.duck(false);
+      didHold = false;
+      return;
+    }
+    if (!downTime || e.target.closest('button, input, a')) { downTime = 0; return; }
+    const elapsed = performance.now() - downTime;
+    downTime = 0;
+    const dx = e.clientX - downX;
+    const dy = e.clientY - downY;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) goToChapter(state.chapter + 1, 1);
+      else goToChapter(state.chapter - 1, -1);
+      return;
+    }
+    if (elapsed < 260 && Math.abs(dx) < 16 && Math.abs(dy) < 16) {
+      const rect = storyShell.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      if (relX < 0.28) goToChapter(state.chapter - 1, -1);
+      else {
+        if (state.chapter === 0 && !state.playing) state.playing = true;
+        goToChapter(state.chapter + 1, 1);
+      }
+    }
+  }
+
+  storyShell.addEventListener('pointerup', releasePointer);
+  storyShell.addEventListener('pointercancel', () => {
+    clearTimeout(holdTimer);
+    state.holding = false;
+    storyShell.classList.remove('holding');
+    StoryAudio.duck(false);
+    downTime = 0;
+  });
+  storyShell.addEventListener('pointermove', (e) => {
+    const r = storyShell.getBoundingClientRect();
+    StoryBG.setPointer((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
+
+  /* =========================================================
+     RENDER X SHARE CARD (16:9) & RECEIPT (9:16)
      ========================================================= */
   function renderXCard() {
-    const H = STATS.headline;
-    const F = STATS.fleet;
-    const A = STATS.arena;
-    const R = STATS.rhythm;
-    const D = STATS.dna;
-    const AR = STATS.archetype;
-
+    const H = STATS.headline, F = STATS.fleet, A = STATS.arena, R = STATS.rhythm, D = STATS.dna, AR = STATS.archetype;
     document.getElementById('xcPeriod').textContent = STATS.period?.label || '2026';
     const hEl = document.getElementById('xcHandle');
     if (state.handle) {
       hEl.textContent = state.handle.startsWith('@') ? state.handle : '@' + state.handle;
       hEl.classList.remove('hidden');
-    } else {
-      hEl.classList.add('hidden');
-    }
+    } else hEl.classList.add('hidden');
 
     document.getElementById('xcArchBadge').textContent = AR.title.toUpperCase();
     document.getElementById('xcHeroTokens').textContent = fmtCompact(H.totalTokens);
     document.getElementById('xcHeroSub').innerHTML =
       `<strong>${H.cacheHitRatePct}%</strong> cache hit &middot; <strong>${fmtCompact(H.outputTokens)}</strong> out &middot; <strong>${fmtCompact(H.reasoningTokens)}</strong> thinking`;
-
     document.getElementById('xcRuns').textContent = fmtNum(H.totalRuns);
     document.getElementById('xcSubagents').textContent = fmtNum(F.subagentsTotal);
     document.getElementById('xcWorktrees').textContent = fmtNum(F.worktreeThreads);
@@ -1429,59 +2164,35 @@
 
     const providers = (A.providers || []).slice(0, 4);
     document.getElementById('xcArenaBar').innerHTML = providers
-      .map((p) => `<div class="arena-seg" style="width:${Math.max(3, p.sharePct)}%;background:${pColor(p.name)}"></div>`)
-      .join('');
+      .map((p) => `<div class="arena-seg" style="width:${Math.max(3, p.sharePct)}%;background:${pColor(p.name)}"></div>`).join('');
     document.getElementById('xcArenaLegend').innerHTML = providers
-      .map(
-        (p) => `
-        <div class="legend-item">
-          <span class="legend-left"><span class="dot" style="background:${pColor(p.name)}"></span>${esc(p.name)}</span>
-          <span class="legend-pct tabular">${p.sharePct}%</span>
-        </div>`
-      )
-      .join('');
+      .map((p) => `<div class="legend-item"><span class="legend-left"><span class="dot" style="background:${pColor(p.name)}"></span>${esc(p.name)}</span><span class="legend-pct tabular">${p.sharePct}%</span></div>`).join('');
 
     const hours = R.hourBuckets || new Array(24).fill(0);
     const maxH = Math.max(1, ...hours);
-    document.getElementById('xcSpark').innerHTML = hours
-      .map((v, idx) => {
-        const pct = Math.max(7, Math.round((v / maxH) * 100));
-        const cls = idx === R.peakHour ? 'peak' : pct >= 72 ? 'high' : pct >= 38 ? 'mid' : '';
-        return `<div class="spark-bar ${cls}" style="height:${pct}%" title="${fmtHour(idx)}: ${fmtNum(v)} runs"></div>`;
-      })
-      .join('');
+    document.getElementById('xcSpark').innerHTML = hours.map((v, idx) => {
+      const pct = Math.max(7, Math.round((v / maxH) * 100));
+      const cls = idx === R.peakHour ? 'peak' : pct >= 72 ? 'high' : pct >= 38 ? 'mid' : '';
+      return `<div class="spark-bar ${cls}" style="height:${pct}%" title="${fmtHour(idx)}: ${fmtNum(v)}"></div>`;
+    }).join('');
 
     const dbGb = Number(STATS.profile?.dbSizeGb || 0).toFixed(1);
-    document.getElementById('xcVelStrip').innerHTML = `
-      <span><strong>${fmtNum(F.checkpointsCount)}</strong> checkpoints</span>
-      <span><strong>${R.longestStreakDays}d</strong> streak</span>
-      <span><strong>${dbGb} GB</strong> brain</span>
-    `;
+    document.getElementById('xcVelStrip').innerHTML =
+      `<span><strong>${fmtNum(F.checkpointsCount)}</strong> checkpoints</span><span><strong>${R.longestStreakDays}d</strong> streak</span><span><strong>${dbGb} GB</strong> brain</span>`;
   }
 
-  /* =========================================================
-     RENDER RECEIPT CARD (9:16)
-     ========================================================= */
   function renderReceipt() {
-    const H = STATS.headline;
-    const F = STATS.fleet;
-    const A = STATS.arena;
-    const R = STATS.rhythm;
-    const D = STATS.dna;
-    const AR = STATS.archetype;
-
+    const H = STATS.headline, F = STATS.fleet, A = STATS.arena, R = STATS.rhythm, D = STATS.dna, AR = STATS.archetype;
     const serialHash = ((H.totalRuns * 2654435761) >>> 0).toString(16).slice(0, 4).toUpperCase();
     document.getElementById('rcArchBadge').textContent = AR.title.toUpperCase();
     document.getElementById('rcSerial').textContent = `ORD #T3-${STATS.period?.label || '2026'}-${serialHash}`;
-    document.getElementById('rcHandle').textContent = state.handle
-      ? (state.handle.startsWith('@') ? state.handle : '@' + state.handle)
-      : 'LOCAL · 0 UPLOAD';
+    document.getElementById('rcHandle').textContent = state.handle ? (state.handle.startsWith('@') ? state.handle : '@' + state.handle) : 'LOCAL · 0 UPLOAD';
 
     const rows = [
       ['TOKENS ORCHESTRATED', fmtCompact(H.totalTokens)],
       ['PROMPT CACHE HIT', `${H.cacheHitRatePct}%`],
       ['OUTPUT / THINKING', `${fmtCompact(H.outputTokens)} / ${fmtCompact(H.reasoningTokens)}`],
-      ['AGENT RUNS', fmtNum(H.totalRuns)],
+      ['API CALLS / RUNS', `${fmtCompact(H.totalApiCalls || H.totalRuns)} / ${fmtNum(H.totalRuns)}`],
       ['SUBAGENTS DEPLOYED', fmtNum(F.subagentsTotal)],
       ['GIT WORKTREES', fmtNum(F.worktreeThreads)],
       ['CHECKPOINTS SAVED', fmtNum(F.checkpointsCount)],
@@ -1490,267 +2201,39 @@
       ['PEAK HOUR / STREAK', `${fmtHour(R.peakHour)} · ${R.longestStreakDays}d`],
       ['LOCAL SQLITE BRAIN', `${Number(STATS.profile?.dbSizeGb || 0).toFixed(1)} GB`],
     ];
-
     document.getElementById('rcLines').innerHTML = rows
-      .map(([k, v]) => `<div class="rc-row"><span>${esc(k)}</span><span class="rc-dots"></span><span class="rc-val">${esc(v)}</span></div>`)
-      .join('');
+      .map(([k, v]) => `<div class="rc-row"><span>${esc(k)}</span><span class="rc-dots"></span><span class="rc-val">${esc(v)}</span></div>`).join('');
 
     const providers = (A.providers || []).slice(0, 4);
     document.getElementById('rcTopModel').textContent = A.topModel || 'n/a';
     document.getElementById('rcArenaBar').innerHTML = providers
-      .map((p) => `<div class="arena-seg" style="width:${Math.max(3, p.sharePct)}%;background:${pColor(p.name)}"></div>`)
-      .join('');
+      .map((p) => `<div class="arena-seg" style="width:${Math.max(3, p.sharePct)}%;background:${pColor(p.name)}"></div>`).join('');
     document.getElementById('rcArenaLegend').innerHTML = providers
-      .map(
-        (p) => `
-        <div class="legend-item">
-          <span class="legend-left"><span class="dot" style="background:${pColor(p.name)}"></span>${esc(p.name)}</span>
-          <span class="legend-pct tabular">${p.sharePct}%</span>
-        </div>`
-      )
-      .join('');
+      .map((p) => `<div class="legend-item"><span class="legend-left"><span class="dot" style="background:${pColor(p.name)}"></span>${esc(p.name)}</span><span class="legend-pct tabular">${p.sharePct}%</span></div>`).join('');
 
     document.getElementById('rcSaved').textContent = `~$${fmtCompact(H.estimatedCacheSavedUsd)}`;
     document.getElementById('rcQuote').textContent = `“${currentRoast()}”`;
     document.getElementById('rcCmd').textContent = CONFIG.repoCommand || 'npx skills add V3sr/t3-code-wrapped';
 
-    // Deterministic visual barcode
     const seed = H.totalRuns + F.subagentsTotal * 7;
-    const bars = [];
+    let bars = '';
     for (let i = 0; i < 46; i++) {
       const w = ((seed * (i + 3) + i * 17) % 4 === 0) ? 3.5 : ((seed + i * 11) % 3 === 0 ? 2.2 : 1.2);
-      bars.push(`<div class="rc-bar" style="width:${w}px"></div>`);
+      bars += `<div class="rc-bar" style="width:${w}px"></div>`;
     }
-    document.getElementById('rcBarcode').innerHTML = bars.join('');
+    document.getElementById('rcBarcode').innerHTML = bars;
   }
 
   /* =========================================================
-     RENDER 7-SLIDE WRAPPED DECK
-     ========================================================= */
-  const SLIDE_META = [
-    '01 / 07 · UNWRAP',
-    '02 / 07 · THE TOKEN FURNACE',
-    '03 / 07 · MULTI-MODEL ARENA',
-    '04 / 07 · THE AGENT FLEET',
-    '05 / 07 · CIRCADIAN CADENCE',
-    '06 / 07 · PROMPT DNA',
-    '07 / 07 · YOUR ARCHETYPE',
-  ];
-
-  function renderSlide() {
-    const idx = state.slide;
-    const H = STATS.headline;
-    const F = STATS.fleet;
-    const A = STATS.arena;
-    const R = STATS.rhythm;
-    const D = STATS.dna;
-    const AR = STATS.archetype;
-
-    document.getElementById('slideChapter').textContent = SLIDE_META[idx];
-    const prog = document.getElementById('deckProgress');
-    prog.innerHTML = SLIDE_META.map(
-      (_, i) => `<button class="prog-seg ${i < idx ? 'done' : i === idx ? 'active' : ''}" data-go="${i}" aria-label="Slide ${i + 1}"></button>`
-    ).join('');
-
-    const body = document.getElementById('slideBody');
-    body.style.animation = 'none';
-    void body.offsetWidth;
-    body.style.animation = '';
-
-    if (idx === 0) {
-      const span = STATS.period?.earliestDate && STATS.period?.latestDate
-        ? `${STATS.period.earliestDate} → ${STATS.period.latestDate}`
-        : STATS.period?.label || '2026';
-      body.innerHTML = `
-        <div class="eyebrow mono">${esc(span)} · ${H.activeProjects} PROJECTS</div>
-        <h1 class="slide-h1">Your ${esc(STATS.period?.label || '2026')} in <span class="serif-italic">T3 Code.</span></h1>
-        <p class="slide-lead">Every multi-model run, parallel subagent, git worktree, and late-night marathon — extracted locally in milliseconds with zero bytes uploaded.</p>
-        <div class="kpi-row-4">
-          <div class="kpi-card"><div class="kpi-num tabular">${fmtCompact(H.totalTokens)}</div><div class="kpi-sub mono">Tokens</div></div>
-          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(H.totalThreads)}</div><div class="kpi-sub mono">Threads</div></div>
-          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(H.totalRuns)}</div><div class="kpi-sub mono">Agent Runs</div></div>
-          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(Math.round(R.totalAgentHours))}h</div><div class="kpi-sub mono">Agent Compute</div></div>
-        </div>
-      `;
-    } else if (idx === 1) {
-      const novels = Math.max(1, Math.round(H.totalTokens / 135000));
-      const cachedW = Math.max(4, H.cacheHitRatePct);
-      const outW = Math.max(2, Math.min(18, H.totalTokens ? (H.outputTokens / H.totalTokens) * 100 * 6 : 2));
-      const freshW = Math.max(2, 100 - cachedW - outW);
-      body.innerHTML = `
-        <div class="eyebrow mono">HONEST NON-DOUBLE-COUNTED TOKEN ACCOUNTING</div>
-        <h1 class="slide-h1"><span class="tabular">${fmtCompact(H.totalTokens)}</span> tokens <span class="serif-italic">processed.</span></h1>
-        <p class="slide-lead">Roughly <strong>${fmtNum(novels)} full-length novels</strong> of context — with prompt caching absorbing <strong>${H.cacheHitRatePct}%</strong> of your input load.</p>
-        <div class="arena-bar" style="height:12px;margin-bottom:14px;">
-          <div class="arena-seg" style="width:${cachedW}%;background:var(--accent)"></div>
-          <div class="arena-seg" style="width:${freshW}%;background:var(--accent-2)"></div>
-          <div class="arena-seg" style="width:${outW}%;background:var(--accent-3)"></div>
-        </div>
-        <div class="kpi-row-3">
-          <div class="kpi-card">
-            <div class="kpi-num tabular">${fmtCompact(H.outputTokens)}</div>
-            <div class="kpi-sub mono">Output Generated</div>
-            <div class="kpi-note tabular">${fmtCompact(H.reasoningTokens)} reasoning tokens</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-num tabular">${H.cacheHitRatePct}%</div>
-            <div class="kpi-sub mono">Cache Hit Rate</div>
-            <div class="kpi-note tabular">${fmtCompact(H.cachedInputTokens)} cached reads</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-num tabular">~$${fmtCompact(H.estimatedCacheSavedUsd)}</div>
-            <div class="kpi-sub mono">Est. Cache Savings</div>
-            <div class="kpi-note tabular">~$${fmtCompact(H.estimatedApiUsd)} est. API equiv.</div>
-          </div>
-        </div>
-      `;
-    } else if (idx === 2) {
-      const providers = (A.providers || []).slice(0, 5);
-      const models = (A.topModels || []).slice(0, 5);
-      const byTok = A.metric === 'tokens';
-      const maxM = Math.max(1, ...models.map((m) => (byTok ? m.tokens : m.runs) || 0));
-      body.innerHTML = `
-        <div class="eyebrow mono">${providers.length} PROVIDERS · ${byTok ? 'RANKED BY TOKEN VOLUME' : 'RANKED BY RUNS'} · ${F.crossProviderHandoffs} HANDOFFS</div>
-        <h1 class="slide-h1">Your Multi-Model <span class="serif-italic">Arena.</span></h1>
-        <div class="arena-bar" style="height:11px;margin:6px 0 14px;">
-          ${providers.map((p) => `<div class="arena-seg" style="width:${Math.max(3, p.sharePct)}%;background:${pColor(p.name)}"></div>`).join('')}
-        </div>
-        <div class="model-list">
-          ${models
-            .map(
-              (m) => {
-                const val = byTok ? m.tokens : m.runs;
-                const label = byTok ? `${fmtCompact(m.tokens)} (${m.sharePct}%)` : `${fmtNum(m.runs)} (${m.sharePct}%)`;
-                return `
-            <div class="model-row">
-              <span class="model-name mono">${esc(m.model)}</span>
-              <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, Math.round((val / maxM) * 100))}%;background:${pColor(m.provider)}"></div></div>
-              <span class="model-stat mono tabular">${label}</span>
-            </div>`;
-              }
-            )
-            .join('')}
-        </div>
-      `;
-    } else if (idx === 3) {
-      const natPct = F.subagentsTotal ? Math.round((F.subagentsNative / F.subagentsTotal) * 100) : 50;
-      const delPct = 100 - natPct;
-      body.innerHTML = `
-        <div class="eyebrow mono">PARALLEL ORCHESTRATION · T3 CODE EXCLUSIVE</div>
-        <h1 class="slide-h1"><span class="tabular">${fmtNum(F.subagentsTotal)}</span> subagents <span class="serif-italic">deployed.</span></h1>
-        <p class="slide-lead">Every human prompt triggered <strong>${Number(F.leverageRatio || 1).toFixed(1)}×</strong> agent runs &amp; subagents — splitting <strong>${fmtNum(F.subagentsNative)} native</strong> and <strong>${fmtNum(F.subagentsDelegated)} cross-provider</strong> delegates.</p>
-        <div class="arena-bar" style="height:10px;margin-bottom:14px;">
-          <div class="arena-seg" style="width:${Math.max(4, natPct)}%;background:var(--accent)"></div>
-          <div class="arena-seg" style="width:${Math.max(4, delPct)}%;background:var(--accent-3)"></div>
-        </div>
-        <div class="kpi-row-4">
-          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(F.worktreeThreads)}</div><div class="kpi-sub mono">Worktrees</div></div>
-          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(F.checkpointsCount)}</div><div class="kpi-sub mono">Checkpoints</div></div>
-          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(F.plansCount)}</div><div class="kpi-sub mono">Plans Drafted</div></div>
-          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(F.contextTransfersTotal)}</div><div class="kpi-sub mono">Transfers</div></div>
-        </div>
-      `;
-    } else if (idx === 4) {
-      const hours = R.hourBuckets || new Array(24).fill(0);
-      const maxH = Math.max(1, ...hours);
-      const hm = R.heatmap || [];
-      const maxD = Math.max(1, ...hm.map((d) => d.count));
-      const hmCells = hm
-        .map((d) => {
-          const ratio = d.count / maxD;
-          const op = d.count === 0 ? 0.08 : ratio < 0.25 ? 0.3 : ratio < 0.55 ? 0.55 : ratio < 0.8 ? 0.8 : 1;
-          const bg = d.count === 0 ? 'var(--bg-panel-strong)' : 'var(--accent)';
-          return `<div class="hm-cell" style="background:${bg};opacity:${op}" title="${d.date}: ${d.count} runs"></div>`;
-        })
-        .join('');
-      const parallelMult = R.activeDays ? (R.totalAgentHours / (R.activeDays * 24)).toFixed(1) : '1.0';
-      body.innerHTML = `
-        <div class="eyebrow mono">${R.activeDays} ACTIVE DAYS · ${R.longestStreakDays}-DAY STREAK · ${parallelMult}× REAL-TIME PARALLELISM</div>
-        <h1 class="slide-h1">Peak flow at <span class="serif-italic">${fmtHour(R.peakHour)}.</span></h1>
-        <div class="rhythm-grid">
-          <div class="chart-panel">
-            <div class="bento-head" style="margin-bottom:2px;">
-              <span class="bento-title mono">24-HOUR SPECTRUM</span>
-              <span class="bento-tag mono">${R.nightSharePct}% NIGHT SHIFT</span>
-            </div>
-            <div class="full-spark">
-              ${hours
-                .map((v, i) => {
-                  const p = Math.max(6, Math.round((v / maxH) * 100));
-                  const cls = i === R.peakHour ? 'peak' : p >= 70 ? 'high' : 'mid';
-                  return `<div class="spark-bar ${cls}" style="height:${p}%" title="${fmtHour(i)}: ${v}"></div>`;
-                })
-                .join('')}
-            </div>
-            <div class="axis-row mono"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></div>
-          </div>
-          <div class="chart-panel">
-            <div class="bento-head" style="margin-bottom:2px;">
-              <span class="bento-title mono">LAST 12 WEEKS</span>
-              <span class="bento-tag mono">${R.busiestDayTokens ? `PEAK ${fmtCompact(R.busiestDayTokens)} / DAY` : `MAX ${fmtNum(R.busiestDayRuns)} / DAY`}</span>
-            </div>
-            <div class="heatmap-grid">${hmCells}</div>
-            <div class="axis-row mono"><span>Busiest: ${esc(R.busiestDay || 'n/a')}</span><span>${fmtNum(Math.round(R.totalAgentHours))}h compute</span></div>
-          </div>
-        </div>
-      `;
-    } else if (idx === 5) {
-      body.innerHTML = `
-        <div class="eyebrow mono">BEHAVIORAL TELEMETRY · LOCAL ONLY</div>
-        <h1 class="slide-h1"><span class="tabular">${D.yoloPct}%</span> Full-Access <span class="serif-italic">YOLO.</span></h1>
-        <p class="slide-lead">You wrote <strong>${fmtNum(D.humanMessages || D.userMessages)}</strong> human prompts (avg <strong>${fmtNum(D.avgPromptChars)} chars</strong>) and received <strong>${fmtNum(D.assistantMessages)}</strong> assistant responses.</p>
-        <div class="kpi-row-4">
-          <div class="kpi-card"><div class="kpi-num tabular">${D.politePct}%</div><div class="kpi-sub mono">Said Please/Ty</div></div>
-          <div class="kpi-card"><div class="kpi-num tabular">${D.urgentPct}%</div><div class="kpi-sub mono">Fix / Revert</div></div>
-          <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(D.maxThreadItems)}</div><div class="kpi-sub mono">Longest Thread</div></div>
-          <div class="kpi-card"><div class="kpi-num tabular">${Number(STATS.profile?.dbSizeGb || 0).toFixed(1)} GB</div><div class="kpi-sub mono">SQLite Brain</div></div>
-        </div>
-      `;
-    } else {
-      const topProjs = (STATS.topProjects || []).slice(0, 3);
-      const projLine = topProjs
-        .map((p) => `${state.privacySafe ? p.redactedName : p.name} (${p.sharePct}%)`)
-        .join(' · ');
-      body.innerHTML = `
-        <div class="eyebrow mono">${esc(AR.rarity)} · ARCHETYPE REVEAL</div>
-        <h1 class="slide-h1">${esc(AR.prefix)} <span class="serif-italic">${esc(AR.serifAccent)}.</span></h1>
-        <p class="slide-lead" style="margin-bottom:8px;">“${esc(currentRoast())}”</p>
-        <div class="traits-list">
-          ${(AR.traits || []).map((t) => `<div class="trait-item"><span class="trait-bullet"></span><span>${esc(t)}</span></div>`).join('')}
-        </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <span class="mono" style="font-size:10.5px;color:var(--ink-3);">Top Focus: ${esc(projLine || 'Multi-repo')}</span>
-          <button class="act-btn primary" id="btnJumpCard">Open X Share Card &rarr;</button>
-        </div>
-      `;
-      const jump = document.getElementById('btnJumpCard');
-      if (jump) jump.addEventListener('click', () => setView('card'));
-    }
-
-    prog.querySelectorAll('.prog-seg').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.slide = Number(b.dataset.go);
-        renderSlide();
-      });
-    });
-  }
-
-  /* =========================================================
-     SHARED CANVAS HELPERS
+     CANVAS EXPORTERS (2400x1350 X PNG · 1080x1920 RECEIPT · 10s WEBM)
      ========================================================= */
   function roundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   }
 
   function drawBackdrop(ctx, W, H, T, drift = 0) {
-    ctx.fillStyle = T.bg;
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H);
     const blobs = [
       [W * (0.90 + Math.sin(drift) * 0.05), H * (0.08 + Math.cos(drift) * 0.05), W * 0.62, T.g1],
       [W * (0.08 + Math.cos(drift) * 0.05), H * (0.94 + Math.sin(drift) * 0.05), W * 0.60, T.g2],
@@ -1758,10 +2241,7 @@
     ];
     for (const [cx, cy, rad, col] of blobs) {
       const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
-      g.addColorStop(0, col);
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
+      g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     }
     ctx.strokeStyle = T.light ? 'rgba(17,17,21,0.04)' : 'rgba(255,255,255,0.032)';
     ctx.lineWidth = 1.4;
@@ -1770,171 +2250,109 @@
     for (let y = 0; y <= H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
   }
 
-  /* =========================================================
-     EXPORT 16:9 RETINA PNG (2400x1350)
-     ========================================================= */
+  function downloadCanvas(canvas, filename) {
+    const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
   function exportXCardPng() {
-    const W = 2400, H = 1350;
-    const canvas = document.createElement('canvas');
+    const W = 2400, H = 1350, canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d');
     const T = THEME_CANVAS[state.theme] || THEME_CANVAS['obsidian-rose'];
     const HS = STATS.headline, F = STATS.fleet, A = STATS.arena, R = STATS.rhythm, D = STATS.dna, AR = STATS.archetype;
 
     drawBackdrop(ctx, W, H, T);
-
     const pad = 74;
-    roundRect(ctx, 28, 28, W - 56, H - 56, 44);
-    ctx.strokeStyle = T.border; ctx.lineWidth = 2.5; ctx.stroke();
-
+    roundRect(ctx, 28, 28, W - 56, H - 56, 44); ctx.strokeStyle = T.border; ctx.lineWidth = 2.5; ctx.stroke();
     const rimG = ctx.createLinearGradient(120, 28, W - 120, 28);
-    rimG.addColorStop(0, 'rgba(255,255,255,0)');
-    rimG.addColorStop(0.35, T.accent);
+    rimG.addColorStop(0, 'rgba(255,255,255,0)'); rimG.addColorStop(0.35, T.accent);
     rimG.addColorStop(0.55, T.light ? 'rgba(17,17,21,0.35)' : 'rgba(255,255,255,0.65)');
-    rimG.addColorStop(0.78, T.accent2);
-    rimG.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.strokeStyle = rimG; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(120, 28); ctx.lineTo(W - 120, 28); ctx.stroke();
+    rimG.addColorStop(0.78, T.accent2); rimG.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.strokeStyle = rimG; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(120, 28); ctx.lineTo(W - 120, 28); ctx.stroke();
 
-    const topY = 94;
-    roundRect(ctx, pad, topY, 64, 64, 16);
-    ctx.fillStyle = T.accent; ctx.fill();
-    ctx.fillStyle = '#ffffff'; ctx.font = '800 30px "JetBrains Mono", monospace'; ctx.textBaseline = 'middle';
-    ctx.fillText('T3', pad + 14, topY + 34);
-
-    ctx.fillStyle = T.ink; ctx.font = '700 30px "JetBrains Mono", monospace';
-    ctx.fillText('T3 CODE WRAPPED', pad + 88, topY + 33);
+    const topY = 94; ctx.textBaseline = 'middle';
+    roundRect(ctx, pad, topY, 64, 64, 16); ctx.fillStyle = T.accent; ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '800 30px "JetBrains Mono", monospace'; ctx.fillText('T3', pad + 14, topY + 34);
+    ctx.fillStyle = T.ink; ctx.font = '700 30px "JetBrains Mono", monospace'; ctx.fillText('T3 CODE WRAPPED', pad + 88, topY + 33);
 
     const yr = STATS.period?.label || '2026';
-    roundRect(ctx, pad + 408, topY + 12, 108, 42, 21);
-    ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = T.ink2; ctx.font = '600 24px "JetBrains Mono", monospace';
-    ctx.fillText(yr, pad + 432, topY + 34);
+    roundRect(ctx, pad + 408, topY + 12, 108, 42, 21); ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = T.ink2; ctx.font = '600 24px "JetBrains Mono", monospace'; ctx.fillText(yr, pad + 432, topY + 34);
 
     if (state.handle) {
       const hTxt = state.handle.startsWith('@') ? state.handle : '@' + state.handle;
-      ctx.font = '600 24px "JetBrains Mono", monospace';
       const hw = ctx.measureText(hTxt).width + 40;
-      roundRect(ctx, pad + 534, topY + 12, hw, 42, 21);
-      ctx.fillStyle = T.soft; ctx.fill();
-      ctx.fillStyle = T.ink2;
-      ctx.fillText(hTxt, pad + 554, topY + 34);
+      roundRect(ctx, pad + 534, topY + 12, hw, 42, 21); ctx.fillStyle = T.soft; ctx.fill(); ctx.fillStyle = T.ink2; ctx.fillText(hTxt, pad + 554, topY + 34);
     }
 
     const badgeTxt = AR.title.toUpperCase();
     ctx.font = '700 24px "JetBrains Mono", monospace';
     const bw = ctx.measureText(badgeTxt).width + 58;
-    roundRect(ctx, W - pad - bw, topY + 8, bw, 48, 24);
-    ctx.fillStyle = T.pillBg; ctx.fill(); ctx.strokeStyle = T.accent; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = T.pillInk;
-    ctx.fillText(badgeTxt, W - pad - bw + 29, topY + 33);
+    roundRect(ctx, W - pad - bw, topY + 8, bw, 48, 24); ctx.fillStyle = T.pillBg; ctx.fill(); ctx.strokeStyle = T.accent; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = T.pillInk; ctx.fillText(badgeTxt, W - pad - bw + 29, topY + 33);
 
     const leftX = pad, leftW = 1010;
-    ctx.fillStyle = T.ink3; ctx.font = '600 24px "JetBrains Mono", monospace';
-    ctx.fillText('TOTAL TOKENS ORCHESTRATED', leftX, 246);
-
-    const heroG = ctx.createLinearGradient(0, 275, 0, 470);
-    heroG.addColorStop(0, T.heroTop); heroG.addColorStop(1, T.heroBot);
-    ctx.fillStyle = heroG; ctx.font = '800 186px "Plus Jakarta Sans", -apple-system, sans-serif';
-    ctx.fillText(fmtCompact(HS.totalTokens), leftX - 6, 376);
-
+    ctx.fillStyle = T.ink3; ctx.font = '600 24px "JetBrains Mono", monospace'; ctx.fillText('TOTAL TOKENS ORCHESTRATED', leftX, 246);
+    const heroG = ctx.createLinearGradient(0, 275, 0, 470); heroG.addColorStop(0, T.heroTop); heroG.addColorStop(1, T.heroBot);
+    ctx.fillStyle = heroG; ctx.font = '800 186px "Plus Jakarta Sans", -apple-system, sans-serif'; ctx.fillText(fmtCompact(HS.totalTokens), leftX - 6, 376);
     ctx.fillStyle = T.ink2; ctx.font = '500 30px "Plus Jakarta Sans", -apple-system, sans-serif';
-    ctx.fillText(
-      `${HS.cacheHitRatePct}% cache hit  ·  ${fmtCompact(HS.outputTokens)} out  ·  ${fmtCompact(HS.reasoningTokens)} thinking`,
-      leftX, 504
-    );
+    ctx.fillText(`${HS.cacheHitRatePct}% cache hit  ·  ${fmtCompact(HS.outputTokens)} out  ·  ${fmtCompact(HS.reasoningTokens)} thinking`, leftX, 504);
 
-    const tiles = [
-      [fmtNum(HS.totalRuns), 'AGENT RUNS'],
-      [fmtNum(F.subagentsTotal), 'SUBAGENTS'],
-      [fmtNum(F.worktreeThreads), 'WORKTREES'],
-      [`${D.yoloPct}%`, 'YOLO FULL-ACCESS'],
-    ];
+    const tiles = [[fmtNum(HS.totalRuns), 'AGENT RUNS'], [fmtNum(F.subagentsTotal), 'SUBAGENTS'], [fmtNum(F.worktreeThreads), 'WORKTREES'], [`${D.yoloPct}%`, 'YOLO FULL-ACCESS']];
     const tileW = (leftW - 26) / 2, tileH = 192;
     tiles.forEach(([val, lbl], i) => {
-      const tx = leftX + (i % 2) * (tileW + 26);
-      const ty = 582 + Math.floor(i / 2) * (tileH + 26);
-      roundRect(ctx, tx, ty, tileW, tileH, 26);
-      ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = T.ink; ctx.font = '800 58px "Plus Jakarta Sans", -apple-system, sans-serif';
-      ctx.fillText(val, tx + 32, ty + 78);
-      ctx.fillStyle = T.ink3; ctx.font = '600 22px "JetBrains Mono", monospace';
-      ctx.fillText(lbl, tx + 32, ty + 144);
+      const tx = leftX + (i % 2) * (tileW + 26), ty = 582 + Math.floor(i / 2) * (tileH + 26);
+      roundRect(ctx, tx, ty, tileW, tileH, 26); ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = T.ink; ctx.font = '800 58px "Plus Jakarta Sans", -apple-system, sans-serif'; ctx.fillText(val, tx + 32, ty + 78);
+      ctx.fillStyle = T.ink3; ctx.font = '600 22px "JetBrains Mono", monospace'; ctx.fillText(lbl, tx + 32, ty + 144);
     });
 
     const rightX = leftX + leftW + 52, rightW = W - rightX - pad;
     const b1Y = 224, b1H = 372;
-    roundRect(ctx, rightX, b1Y, rightW, b1H, 30);
-    ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
-
-    ctx.fillStyle = T.ink3; ctx.font = '700 24px "JetBrains Mono", monospace';
-    ctx.fillText('MULTI-MODEL ARENA', rightX + 38, b1Y + 48);
+    roundRect(ctx, rightX, b1Y, rightW, b1H, 30); ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = T.ink3; ctx.font = '700 24px "JetBrains Mono", monospace'; ctx.fillText('MULTI-MODEL ARENA', rightX + 38, b1Y + 48);
     ctx.fillStyle = T.ink2; ctx.font = '500 24px "Plus Jakarta Sans", -apple-system, sans-serif';
-    const callsLabel = HS.totalApiCalls && HS.totalApiCalls > HS.totalRuns
-      ? `${fmtCompact(HS.totalApiCalls)} calls`
-      : `${HS.completionRatePct}% completed`;
-    ctx.fillText(
-      `${(A.providers || []).length} providers  ·  ${callsLabel}  ·  ${fmtNum(F.crossProviderHandoffs)} handoffs`,
-      rightX + 38, b1Y + 92
-    );
+    const callsLbl = HS.totalApiCalls && HS.totalApiCalls > HS.totalRuns ? `${fmtCompact(HS.totalApiCalls)} calls` : `${HS.completionRatePct}% completed`;
+    ctx.fillText(`${(A.providers || []).length} providers  ·  ${callsLbl}  ·  ${fmtNum(F.crossProviderHandoffs)} handoffs`, rightX + 38, b1Y + 92);
 
     const mvp = A.topModel || 'n/a';
     ctx.font = '600 24px "JetBrains Mono", monospace';
     const mw = Math.min(460, ctx.measureText(mvp).width + 44);
-    roundRect(ctx, rightX + rightW - 38 - mw, b1Y + 24, mw, 48, 14);
-    ctx.fillStyle = T.soft; ctx.fill(); ctx.fillStyle = T.ink;
-    ctx.fillText(mvp, rightX + rightW - 38 - mw + 22, b1Y + 49);
+    roundRect(ctx, rightX + rightW - 38 - mw, b1Y + 24, mw, 48, 14); ctx.fillStyle = T.soft; ctx.fill(); ctx.fillStyle = T.ink; ctx.fillText(mvp, rightX + rightW - 38 - mw + 22, b1Y + 49);
 
     const barX = rightX + 38, barY = b1Y + 138, barW = rightW - 76, barH = 28;
     const providers = (A.providers || []).slice(0, 4);
     let curX = barX;
     providers.forEach((p) => {
       const segW = Math.max(24, (p.sharePct / 100) * (barW - (providers.length - 1) * 8));
-      roundRect(ctx, curX, barY, Math.min(segW, barX + barW - curX), barH, 14);
-      ctx.fillStyle = pColor(p.name); ctx.fill();
+      roundRect(ctx, curX, barY, Math.min(segW, barX + barW - curX), barH, 14); ctx.fillStyle = pColor(p.name); ctx.fill();
       curX += segW + 8;
     });
-
     providers.forEach((p, idx) => {
-      const lx = barX + (idx % 2) * (barW / 2 + 12);
-      const ly = b1Y + 224 + Math.floor(idx / 2) * 68;
+      const lx = barX + (idx % 2) * (barW / 2 + 12), ly = b1Y + 224 + Math.floor(idx / 2) * 68;
       ctx.beginPath(); ctx.arc(lx + 11, ly, 10, 0, Math.PI * 2); ctx.fillStyle = pColor(p.name); ctx.fill();
-      ctx.fillStyle = T.ink2; ctx.font = '500 30px "Plus Jakarta Sans", -apple-system, sans-serif';
-      ctx.fillText(p.name, lx + 34, ly + 1);
+      ctx.fillStyle = T.ink2; ctx.font = '500 30px "Plus Jakarta Sans", -apple-system, sans-serif'; ctx.fillText(p.name, lx + 34, ly + 1);
       ctx.fillStyle = T.ink; ctx.font = '700 30px "JetBrains Mono", monospace';
-      const pctS = `${p.sharePct}%`;
-      ctx.fillText(pctS, lx + barW / 2 - 28 - ctx.measureText(pctS).width, ly + 1);
+      const pctS = `${p.sharePct}%`; ctx.fillText(pctS, lx + barW / 2 - 28 - ctx.measureText(pctS).width, ly + 1);
     });
 
     const b2Y = b1Y + b1H + 34, b2H = 362;
-    roundRect(ctx, rightX, b2Y, rightW, b2H, 30);
-    ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
-
-    ctx.fillStyle = T.ink3; ctx.font = '700 24px "JetBrains Mono", monospace';
-    ctx.fillText(`24H CADENCE · PEAK ${fmtHour(R.peakHour)}`, rightX + 38, b2Y + 52);
-
+    roundRect(ctx, rightX, b2Y, rightW, b2H, 30); ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = T.ink3; ctx.font = '700 24px "JetBrains Mono", monospace'; ctx.fillText(`24H CADENCE · PEAK ${fmtHour(R.peakHour)}`, rightX + 38, b2Y + 52);
     const levTxt = `${Number(F.leverageRatio || 1).toFixed(1)}× LEVERAGE`;
-    ctx.font = '600 24px "JetBrains Mono", monospace';
     const lw = ctx.measureText(levTxt).width + 44;
-    roundRect(ctx, rightX + rightW - 38 - lw, b2Y + 26, lw, 48, 14);
-    ctx.fillStyle = T.soft; ctx.fill(); ctx.fillStyle = T.ink;
-    ctx.fillText(levTxt, rightX + rightW - 38 - lw + 22, b2Y + 51);
+    roundRect(ctx, rightX + rightW - 38 - lw, b2Y + 26, lw, 48, 14); ctx.fillStyle = T.soft; ctx.fill(); ctx.fillStyle = T.ink; ctx.fillText(levTxt, rightX + rightW - 38 - lw + 22, b2Y + 51);
 
-    const hours = R.hourBuckets || new Array(24).fill(0);
-    const maxHr = Math.max(1, ...hours);
-    const spX = rightX + 38, spW = rightW - 76, spBase = b2Y + 252, spMaxH = 148, gap = 10;
-    const colW = (spW - gap * 23) / 24;
+    const hours = R.hourBuckets || new Array(24).fill(0), maxHr = Math.max(1, ...hours);
+    const spX = rightX + 38, spW = rightW - 76, spBase = b2Y + 252, spMaxH = 148, gap = 10, colW = (spW - gap * 23) / 24;
     hours.forEach((v, i) => {
-      const pct = Math.max(0.08, v / maxHr);
-      const ch = pct * spMaxH;
+      const pct = Math.max(0.08, v / maxHr), ch = pct * spMaxH;
       roundRect(ctx, spX + i * (colW + gap), spBase - ch, colW, ch, 8);
       ctx.fillStyle = i === R.peakHour ? T.accent : pct >= 0.72 ? T.accent2 : T.light ? 'rgba(17,17,21,0.22)' : 'rgba(255,255,255,0.20)';
       ctx.fill();
     });
-
-    ctx.strokeStyle = T.soft; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(spX, b2Y + 284); ctx.lineTo(spX + spW, b2Y + 284); ctx.stroke();
-
+    ctx.strokeStyle = T.soft; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(spX, b2Y + 284); ctx.lineTo(spX + spW, b2Y + 284); ctx.stroke();
     ctx.fillStyle = T.ink2; ctx.font = '600 24px "JetBrains Mono", monospace';
     ctx.fillText(`${fmtNum(F.checkpointsCount)} checkpoints`, spX, b2Y + 324);
     ctx.fillText(`${R.longestStreakDays}d streak`, spX + spW * 0.46, b2Y + 324);
@@ -1942,30 +2360,20 @@
     ctx.fillText(dbTxt, spX + spW - ctx.measureText(dbTxt).width, b2Y + 324);
 
     const footY = H - 156;
-    ctx.strokeStyle = T.soft; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(pad, footY); ctx.lineTo(W - pad, footY); ctx.stroke();
-
-    ctx.fillStyle = T.ink2; ctx.font = 'italic 42px "Instrument Serif", Georgia, serif';
-    ctx.fillText(`“${currentRoast()}”`, pad, footY + 62);
-
+    ctx.strokeStyle = T.soft; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad, footY); ctx.lineTo(W - pad, footY); ctx.stroke();
+    ctx.fillStyle = T.ink2; ctx.font = 'italic 42px "Instrument Serif", Georgia, serif'; ctx.fillText(`“${currentRoast()}”`, pad, footY + 62);
     const cmd = CONFIG.repoCommand || 'npx skills add V3sr/t3-code-wrapped';
     ctx.font = '600 23px "JetBrains Mono", monospace';
     const cw = ctx.measureText(cmd).width + 52;
-    roundRect(ctx, W - pad - cw, footY + 32, cw, 58, 16);
-    ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = T.ink;
-    ctx.fillText(cmd, W - pad - cw + 26, footY + 62);
+    roundRect(ctx, W - pad - cw, footY + 32, cw, 58, 16); ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = T.ink; ctx.fillText(cmd, W - pad - cw + 26, footY + 62);
 
     downloadCanvas(canvas, `t3-code-wrapped-${yr}-${state.theme}.png`);
     showToast(`Exported 2400×1350 PNG (${state.theme})`);
   }
 
-  /* =========================================================
-     EXPORT 9:16 RECEIPT RETINA PNG (1080x1920)
-     ========================================================= */
   function exportReceiptPng() {
-    const W = 1080, H = 1920;
-    const canvas = document.createElement('canvas');
+    const W = 1080, H = 1920, canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d');
     const T = THEME_CANVAS[state.theme] || THEME_CANVAS['obsidian-rose'];
@@ -1973,37 +2381,26 @@
 
     drawBackdrop(ctx, W, H, T);
     const pad = 82;
-    roundRect(ctx, 36, 36, W - 72, H - 72, 48);
-    ctx.strokeStyle = T.border; ctx.lineWidth = 2.5; ctx.stroke();
-
+    roundRect(ctx, 36, 36, W - 72, H - 72, 48); ctx.strokeStyle = T.border; ctx.lineWidth = 2.5; ctx.stroke();
     ctx.textBaseline = 'middle';
-    // Top Brand
-    roundRect(ctx, W / 2 - 210, 108, 60, 60, 14);
-    ctx.fillStyle = T.accent; ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = '800 28px "JetBrains Mono", monospace';
-    ctx.fillText('T3', W / 2 - 197, 139);
-    ctx.fillStyle = T.ink; ctx.font = '700 32px "JetBrains Mono", monospace';
-    ctx.fillText('T3 CODE RECEIPT', W / 2 - 130, 139);
+    roundRect(ctx, W / 2 - 210, 108, 60, 60, 14); ctx.fillStyle = T.accent; ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '800 28px "JetBrains Mono", monospace'; ctx.fillText('T3', W / 2 - 197, 139);
+    ctx.fillStyle = T.ink; ctx.font = '700 32px "JetBrains Mono", monospace'; ctx.fillText('T3 CODE RECEIPT', W / 2 - 130, 139);
 
-    // Archetype pill
     const badge = AR.title.toUpperCase();
     ctx.font = '700 24px "JetBrains Mono", monospace';
     const bw = ctx.measureText(badge).width + 64;
-    roundRect(ctx, (W - bw) / 2, 194, bw, 52, 26);
-    ctx.fillStyle = T.pillBg; ctx.fill(); ctx.strokeStyle = T.accent; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = T.pillInk;
-    ctx.fillText(badge, (W - bw) / 2 + 32, 221);
+    roundRect(ctx, (W - bw) / 2, 194, bw, 52, 26); ctx.fillStyle = T.pillBg; ctx.fill(); ctx.strokeStyle = T.accent; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = T.pillInk; ctx.fillText(badge, (W - bw) / 2 + 32, 221);
 
     function dashRule(y) {
       ctx.save(); ctx.setLineDash([10, 10]); ctx.strokeStyle = T.border; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke(); ctx.restore();
     }
-
     dashRule(284);
     const yr = STATS.period?.label || '2026';
     const hash = ((HS.totalRuns * 2654435761) >>> 0).toString(16).slice(0, 4).toUpperCase();
-    ctx.fillStyle = T.ink3; ctx.font = '600 22px "JetBrains Mono", monospace';
-    ctx.fillText(`ORD #T3-${yr}-${hash}`, pad, 322);
+    ctx.fillStyle = T.ink3; ctx.font = '600 22px "JetBrains Mono", monospace'; ctx.fillText(`ORD #T3-${yr}-${hash}`, pad, 322);
     const rightMeta = state.handle ? (state.handle.startsWith('@') ? state.handle : '@' + state.handle) : 'LOCAL · 0 UPLOAD';
     ctx.fillText(rightMeta, W - pad - ctx.measureText(rightMeta).width, 322);
     dashRule(360);
@@ -2012,7 +2409,7 @@
       ['TOKENS ORCHESTRATED', fmtCompact(HS.totalTokens)],
       ['PROMPT CACHE HIT', `${HS.cacheHitRatePct}%`],
       ['OUTPUT / THINKING', `${fmtCompact(HS.outputTokens)} / ${fmtCompact(HS.reasoningTokens)}`],
-      ['AGENT RUNS', fmtNum(HS.totalRuns)],
+      ['API CALLS / RUNS', `${fmtCompact(HS.totalApiCalls || HS.totalRuns)} / ${fmtNum(HS.totalRuns)}`],
       ['SUBAGENTS DEPLOYED', fmtNum(F.subagentsTotal)],
       ['GIT WORKTREES', fmtNum(F.worktreeThreads)],
       ['CHECKPOINTS SAVED', fmtNum(F.checkpointsCount)],
@@ -2023,244 +2420,132 @@
     ];
     let y = 422;
     rows.forEach(([k, v]) => {
-      ctx.fillStyle = T.ink2; ctx.font = '500 26px "JetBrains Mono", monospace';
-      ctx.fillText(k, pad, y);
-      ctx.fillStyle = T.ink; ctx.font = '700 28px "JetBrains Mono", monospace';
-      const vw = ctx.measureText(v).width;
-      ctx.fillText(v, W - pad - vw, y);
+      ctx.fillStyle = T.ink2; ctx.font = '500 26px "JetBrains Mono", monospace'; ctx.fillText(k, pad, y);
+      ctx.fillStyle = T.ink; ctx.font = '700 28px "JetBrains Mono", monospace'; ctx.fillText(v, W - pad - ctx.measureText(v).width, y);
       y += 66;
     });
-
-    dashRule(y + 12);
-    y += 58;
-    ctx.fillStyle = T.ink3; ctx.font = '600 22px "JetBrains Mono", monospace';
-    ctx.fillText('MULTI-MODEL SPLIT', pad, y);
-    const mvp = A.topModel || 'n/a';
-    ctx.fillStyle = T.ink;
-    ctx.fillText(mvp, W - pad - ctx.measureText(mvp).width, y);
+    dashRule(y + 12); y += 58;
+    ctx.fillStyle = T.ink3; ctx.font = '600 22px "JetBrains Mono", monospace'; ctx.fillText('MULTI-MODEL SPLIT', pad, y);
+    const mvp = A.topModel || 'n/a'; ctx.fillStyle = T.ink; ctx.fillText(mvp, W - pad - ctx.measureText(mvp).width, y);
 
     const providers = (A.providers || []).slice(0, 4);
     let curX = pad; const barW = W - pad * 2;
     providers.forEach((p) => {
       const segW = Math.max(24, (p.sharePct / 100) * (barW - (providers.length - 1) * 8));
-      roundRect(ctx, curX, y + 36, Math.min(segW, pad + barW - curX), 26, 13);
-      ctx.fillStyle = pColor(p.name); ctx.fill();
-      curX += segW + 8;
+      roundRect(ctx, curX, y + 36, Math.min(segW, pad + barW - curX), 26, 13); ctx.fillStyle = pColor(p.name); ctx.fill(); curX += segW + 8;
     });
-
     providers.forEach((p, i) => {
-      const lx = pad + (i % 2) * (barW / 2 + 18);
-      const ly = y + 104 + Math.floor(i / 2) * 52;
+      const lx = pad + (i % 2) * (barW / 2 + 18), ly = y + 104 + Math.floor(i / 2) * 52;
       ctx.beginPath(); ctx.arc(lx + 10, ly, 9, 0, Math.PI * 2); ctx.fillStyle = pColor(p.name); ctx.fill();
-      ctx.fillStyle = T.ink2; ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(p.name, lx + 30, ly);
+      ctx.fillStyle = T.ink2; ctx.font = '500 26px "Plus Jakarta Sans", sans-serif'; ctx.fillText(p.name, lx + 30, ly);
       ctx.fillStyle = T.ink; ctx.font = '700 26px "JetBrains Mono", monospace';
-      const ps = `${p.sharePct}%`;
-      ctx.fillText(ps, lx + barW / 2 - 30 - ctx.measureText(ps).width, ly);
+      const ps = `${p.sharePct}%`; ctx.fillText(ps, lx + barW / 2 - 30 - ctx.measureText(ps).width, ly);
     });
 
-    y += 224;
-    dashRule(y);
-    y += 56;
-    ctx.fillStyle = T.ink; ctx.font = '800 30px "JetBrains Mono", monospace';
-    ctx.fillText('EST. CACHE SAVINGS', pad, y);
+    y += 224; dashRule(y); y += 56;
+    ctx.fillStyle = T.ink; ctx.font = '800 30px "JetBrains Mono", monospace'; ctx.fillText('EST. CACHE SAVINGS', pad, y);
     const sav = `~$${fmtCompact(HS.estimatedCacheSavedUsd)}`;
-    ctx.fillStyle = T.accent; ctx.font = '800 38px "JetBrains Mono", monospace';
-    ctx.fillText(sav, W - pad - ctx.measureText(sav).width, y);
+    ctx.fillStyle = T.accent; ctx.font = '800 38px "JetBrains Mono", monospace'; ctx.fillText(sav, W - pad - ctx.measureText(sav).width, y);
 
-    // Quote wrapped nicely
     y += 88;
     ctx.fillStyle = T.ink2; ctx.font = 'italic 38px "Instrument Serif", Georgia, serif';
-    const q = `“${currentRoast()}”`;
-    const words = q.split(' ');
+    const words = (`“${currentRoast()}”`).split(' ');
     let line = ''; const lines = [];
     for (const w of words) {
       const test = line ? line + ' ' + w : w;
-      if (ctx.measureText(test).width > W - pad * 2) { lines.push(line); line = w; }
-      else line = test;
+      if (ctx.measureText(test).width > W - pad * 2) { lines.push(line); line = w; } else line = test;
     }
     if (line) lines.push(line);
-    lines.slice(0, 2).forEach((ln, idx) => {
-      ctx.fillText(ln, (W - ctx.measureText(ln).width) / 2, y + idx * 46);
-    });
+    lines.slice(0, 2).forEach((ln, idx) => ctx.fillText(ln, (W - ctx.measureText(ln).width) / 2, y + idx * 46));
 
-    // Barcode
-    const bcY = H - 252;
-    const seed = HS.totalRuns + F.subagentsTotal * 7;
-    let bx = pad + 80;
-    ctx.fillStyle = T.ink;
+    const bcY = H - 252, seed = HS.totalRuns + F.subagentsTotal * 7;
+    let bx = pad + 80; ctx.fillStyle = T.ink;
     for (let i = 0; i < 62 && bx < W - pad - 80; i++) {
       const w = ((seed * (i + 3) + i * 17) % 4 === 0) ? 10 : ((seed + i * 11) % 3 === 0 ? 6 : 3);
-      ctx.fillRect(bx, bcY, w, 74);
-      bx += w + 5;
+      ctx.fillRect(bx, bcY, w, 74); bx += w + 5;
     }
-
     const cmd = CONFIG.repoCommand || 'npx skills add V3sr/t3-code-wrapped';
     ctx.font = '600 24px "JetBrains Mono", monospace';
     const cw = ctx.measureText(cmd).width + 54;
-    roundRect(ctx, (W - cw) / 2, H - 144, cw, 56, 16);
-    ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = T.ink;
-    ctx.fillText(cmd, (W - cw) / 2 + 27, H - 116);
+    roundRect(ctx, (W - cw) / 2, H - 144, cw, 56, 16); ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = T.ink; ctx.fillText(cmd, (W - cw) / 2 + 27, H - 116);
 
     downloadCanvas(canvas, `t3-code-receipt-${yr}-${state.theme}.png`);
-    showToast(`Exported 1080×1920 Receipt PNG`);
+    showToast('Exported 1080×1920 Receipt PNG');
   }
 
-  function downloadCanvas(canvas, filename) {
-    const a = document.createElement('a');
-    a.href = canvas.toDataURL('image/png');
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  }
-
-  /* =========================================================
-     10-SECOND ANIMATED X REEL RECORDER (60fps 1280x720 WebM)
-     ========================================================= */
   function easeOutCubic(t) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3); }
 
   function drawReelFrame(ctx, W, H, elapsedMs) {
     const T = THEME_CANVAS[state.theme] || THEME_CANVAS['obsidian-rose'];
     const HS = STATS.headline, F = STATS.fleet, A = STATS.arena, D = STATS.dna, AR = STATS.archetype;
     const sec = elapsedMs / 1000;
-
     drawBackdrop(ctx, W, H, T, sec * 0.7);
-    roundRect(ctx, 18, 18, W - 36, H - 36, 26);
-    ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
-
-    // Progress bar at top
-    const pctTotal = Math.min(1, sec / 10);
-    roundRect(ctx, 48, 38, W - 96, 5, 3);
-    ctx.fillStyle = T.soft; ctx.fill();
-    roundRect(ctx, 48, 38, (W - 96) * pctTotal, 5, 3);
-    ctx.fillStyle = T.accent; ctx.fill();
-
+    roundRect(ctx, 18, 18, W - 36, H - 36, 26); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+    roundRect(ctx, 48, 38, W - 96, 5, 3); ctx.fillStyle = T.soft; ctx.fill();
+    roundRect(ctx, 48, 38, (W - 96) * Math.min(1, sec / 10), 5, 3); ctx.fillStyle = T.accent; ctx.fill();
     ctx.textBaseline = 'middle';
 
-    // Scene 1: 0.0 - 2.0s Cover
     if (sec < 2.0) {
-      const p = easeOutCubic(sec / 0.8);
-      ctx.globalAlpha = p;
-      roundRect(ctx, W / 2 - 42, 165 - (1 - p) * 18, 84, 84, 22);
-      ctx.fillStyle = T.accent; ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.font = '800 38px "JetBrains Mono", monospace';
-      ctx.fillText('T3', W / 2 - 22, 209 - (1 - p) * 18);
-
+      const p = easeOutCubic(sec / 0.8); ctx.globalAlpha = p;
+      roundRect(ctx, W / 2 - 42, 165 - (1 - p) * 18, 84, 84, 22); ctx.fillStyle = T.accent; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 38px "JetBrains Mono", monospace'; ctx.fillText('T3', W / 2 - 22, 209 - (1 - p) * 18);
       const t1 = `YOUR ${STATS.period?.label || '2026'} IN T3 CODE`;
-      ctx.fillStyle = T.ink3; ctx.font = '700 20px "JetBrains Mono", monospace';
-      ctx.fillText(t1, (W - ctx.measureText(t1).width) / 2, 300);
-
+      ctx.fillStyle = T.ink3; ctx.font = '700 20px "JetBrains Mono", monospace'; ctx.fillText(t1, (W - ctx.measureText(t1).width) / 2, 300);
       const h1 = 'T3 Code Wrapped.';
-      ctx.fillStyle = T.ink; ctx.font = '800 84px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(h1, (W - ctx.measureText(h1).width) / 2, 388 + (1 - p) * 20);
-
-      const sub = `${fmtNum(HS.totalThreads)} threads  ·  ${fmtNum(HS.totalRuns)} runs  ·  ${(A.providers || []).length} AI providers`;
-      ctx.fillStyle = T.ink2; ctx.font = '500 26px "JetBrains Mono", monospace';
-      ctx.fillText(sub, (W - ctx.measureText(sub).width) / 2, 474);
+      ctx.fillStyle = T.ink; ctx.font = '800 84px "Plus Jakarta Sans", sans-serif'; ctx.fillText(h1, (W - ctx.measureText(h1).width) / 2, 388 + (1 - p) * 20);
+      const sub = `${fmtNum(HS.totalThreads)} threads  ·  ${fmtCompact(HS.totalApiCalls || HS.totalRuns)} calls  ·  ${(A.providers || []).length} AI providers`;
+      ctx.fillStyle = T.ink2; ctx.font = '500 26px "JetBrains Mono", monospace'; ctx.fillText(sub, (W - ctx.measureText(sub).width) / 2, 474);
       ctx.globalAlpha = 1;
-    }
-    // Scene 2: 2.0 - 4.2s Token Furnace Odometer
-    else if (sec < 4.2) {
-      const local = sec - 2.0;
-      const p = easeOutCubic(local / 1.15);
-      const curTok = Math.round(HS.totalTokens * p);
+    } else if (sec < 4.2) {
+      const p = easeOutCubic((sec - 2.0) / 1.15);
       const eye = '01 / TOTAL TOKENS ORCHESTRATED';
-      ctx.fillStyle = T.accent; ctx.font = '700 18px "JetBrains Mono", monospace';
-      ctx.fillText(eye, (W - ctx.measureText(eye).width) / 2, 178);
-
-      const num = fmtCompact(curTok);
-      const g = ctx.createLinearGradient(0, 230, 0, 410);
-      g.addColorStop(0, T.heroTop); g.addColorStop(1, T.heroBot);
-      ctx.fillStyle = g; ctx.font = '800 168px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(num, (W - ctx.measureText(num).width) / 2, 336);
-
+      ctx.fillStyle = T.accent; ctx.font = '700 18px "JetBrains Mono", monospace'; ctx.fillText(eye, (W - ctx.measureText(eye).width) / 2, 178);
+      const num = fmtCompact(Math.round(HS.totalTokens * p));
+      const g = ctx.createLinearGradient(0, 230, 0, 410); g.addColorStop(0, T.heroTop); g.addColorStop(1, T.heroBot);
+      ctx.fillStyle = g; ctx.font = '800 168px "Plus Jakarta Sans", sans-serif'; ctx.fillText(num, (W - ctx.measureText(num).width) / 2, 336);
       const sub = `${HS.cacheHitRatePct}% prompt cache hit  ·  ${fmtCompact(HS.outputTokens)} output  ·  ${fmtCompact(HS.reasoningTokens)} thinking`;
-      ctx.fillStyle = T.ink2; ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(sub, (W - ctx.measureText(sub).width) / 2, 472);
-
+      ctx.fillStyle = T.ink2; ctx.font = '500 24px "Plus Jakarta Sans", sans-serif'; ctx.fillText(sub, (W - ctx.measureText(sub).width) / 2, 472);
       const sav = `~$${fmtCompact(HS.estimatedCacheSavedUsd)} estimated savings from prompt caching`;
-      ctx.fillStyle = T.ink3; ctx.font = '600 19px "JetBrains Mono", monospace';
-      ctx.fillText(sav, (W - ctx.measureText(sav).width) / 2, 534);
-    }
-    // Scene 3: 4.2 - 6.4s Multi-Model Arena Race
-    else if (sec < 6.4) {
-      const p = easeOutCubic((sec - 4.2) / 0.95);
-      const pad = 110;
-      ctx.fillStyle = T.accent; ctx.font = '700 18px "JetBrains Mono", monospace';
-      ctx.fillText('02 / MULTI-MODEL ARENA', pad, 130);
-      ctx.fillStyle = T.ink; ctx.font = '800 54px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`#1 MVP: ${A.topModel || 'n/a'}`, pad, 198);
-
-      const providers = (A.providers || []).slice(0, 4);
-      const maxP = Math.max(1, ...providers.map((x) => x.sharePct));
+      ctx.fillStyle = T.ink3; ctx.font = '600 19px "JetBrains Mono", monospace'; ctx.fillText(sav, (W - ctx.measureText(sav).width) / 2, 534);
+    } else if (sec < 6.4) {
+      const p = easeOutCubic((sec - 4.2) / 0.95), pad = 110;
+      ctx.fillStyle = T.accent; ctx.font = '700 18px "JetBrains Mono", monospace'; ctx.fillText('02 / MULTI-MODEL ARENA', pad, 130);
+      ctx.fillStyle = T.ink; ctx.font = '800 54px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`#1 MVP: ${A.topModel || 'n/a'}`, pad, 198);
+      const providers = (A.providers || []).slice(0, 4), maxP = Math.max(1, ...providers.map((x) => x.sharePct));
       providers.forEach((pr, idx) => {
         const y = 290 + idx * 88;
-        ctx.fillStyle = T.ink; ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(pr.name, pad, y);
+        ctx.fillStyle = T.ink; ctx.font = '700 24px "Plus Jakarta Sans", sans-serif'; ctx.fillText(pr.name, pad, y);
         const trackX = pad + 180, trackW = W - pad * 2 - 290;
-        roundRect(ctx, trackX, y - 16, trackW, 32, 16);
-        ctx.fillStyle = T.soft; ctx.fill();
-        const fillW = Math.max(24, (pr.sharePct / maxP) * trackW * p);
-        roundRect(ctx, trackX, y - 16, fillW, 32, 16);
-        ctx.fillStyle = pColor(pr.name); ctx.fill();
-        ctx.fillStyle = T.ink; ctx.font = '700 24px "JetBrains Mono", monospace';
-        ctx.fillText(`${(pr.sharePct * p).toFixed(1)}%`, trackX + trackW + 24, y);
+        roundRect(ctx, trackX, y - 16, trackW, 32, 16); ctx.fillStyle = T.soft; ctx.fill();
+        roundRect(ctx, trackX, y - 16, Math.max(24, (pr.sharePct / maxP) * trackW * p), 32, 16); ctx.fillStyle = pColor(pr.name); ctx.fill();
+        ctx.fillStyle = T.ink; ctx.font = '700 24px "JetBrains Mono", monospace'; ctx.fillText(`${(pr.sharePct * p).toFixed(1)}%`, trackX + trackW + 24, y);
       });
-    }
-    // Scene 4: 6.4 - 8.2s Agent Fleet Burst
-    else if (sec < 8.2) {
-      const p = easeOutCubic((sec - 6.4) / 0.75);
-      const pad = 96;
-      ctx.fillStyle = T.accent; ctx.font = '700 18px "JetBrains Mono", monospace';
-      ctx.fillText('03 / THE AGENT FLEET', pad, 126);
-      ctx.fillStyle = T.ink; ctx.font = '800 52px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`${Number(F.leverageRatio || 1).toFixed(1)}× Human-to-Agent Leverage`, pad, 192);
-
-      const cards = [
-        [fmtNum(Math.round(F.subagentsTotal * p)), 'SUBAGENTS DEPLOYED'],
-        [fmtNum(Math.round(F.worktreeThreads * p)), 'GIT WORKTREES'],
-        [fmtNum(Math.round(F.checkpointsCount * p)), 'CHECKPOINTS SAVED'],
-        [`${(D.yoloPct * p).toFixed(1)}%`, 'YOLO FULL-ACCESS'],
-      ];
+    } else if (sec < 8.2) {
+      const p = easeOutCubic((sec - 6.4) / 0.75), pad = 96;
+      ctx.fillStyle = T.accent; ctx.font = '700 18px "JetBrains Mono", monospace'; ctx.fillText('03 / THE AGENT FLEET', pad, 126);
+      ctx.fillStyle = T.ink; ctx.font = '800 52px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`${Number(F.leverageRatio || 1).toFixed(1)}× Human-to-Agent Leverage`, pad, 192);
+      const cards = [[fmtNum(Math.round(F.subagentsTotal * p)), 'SUBAGENTS DEPLOYED'], [fmtNum(Math.round(F.worktreeThreads * p)), 'GIT WORKTREES'], [fmtNum(Math.round(F.checkpointsCount * p)), 'CHECKPOINTS SAVED'], [`${(D.yoloPct * p).toFixed(1)}%`, 'YOLO FULL-ACCESS']];
       const cw = (W - pad * 2 - 28) / 2, ch = 172;
       cards.forEach(([v, l], i) => {
-        const cx = pad + (i % 2) * (cw + 28);
-        const cy = 264 + Math.floor(i / 2) * (ch + 24);
-        roundRect(ctx, cx, cy, cw, ch, 22);
-        ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = T.ink; ctx.font = '800 62px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(v, cx + 30, cy + 72);
-        ctx.fillStyle = T.ink3; ctx.font = '600 18px "JetBrains Mono", monospace';
-        ctx.fillText(l, cx + 30, cy + 132);
+        const cx = pad + (i % 2) * (cw + 28), cy = 264 + Math.floor(i / 2) * (ch + 24);
+        roundRect(ctx, cx, cy, cw, ch, 22); ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = T.ink; ctx.font = '800 62px "Plus Jakarta Sans", sans-serif'; ctx.fillText(v, cx + 30, cy + 72);
+        ctx.fillStyle = T.ink3; ctx.font = '600 18px "JetBrains Mono", monospace'; ctx.fillText(l, cx + 30, cy + 132);
       });
-    }
-    // Scene 5: 8.2 - 10.0s Archetype Finale + Viral Loop
-    else {
-      const p = easeOutCubic((sec - 8.2) / 0.65);
-      ctx.globalAlpha = p;
+    } else {
+      const p = easeOutCubic((sec - 8.2) / 0.65); ctx.globalAlpha = p;
       const rar = `${AR.rarity}  ·  ${STATS.period?.label || '2026'}`;
-      ctx.fillStyle = T.accent; ctx.font = '700 19px "JetBrains Mono", monospace';
-      ctx.fillText(rar, (W - ctx.measureText(rar).width) / 2, 184);
-
-      const title = AR.title;
-      const g = ctx.createLinearGradient(0, 230, 0, 360);
-      g.addColorStop(0, T.heroTop); g.addColorStop(1, T.heroBot);
-      ctx.fillStyle = g; ctx.font = '800 94px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(title, (W - ctx.measureText(title).width) / 2, 294);
-
+      ctx.fillStyle = T.accent; ctx.font = '700 19px "JetBrains Mono", monospace'; ctx.fillText(rar, (W - ctx.measureText(rar).width) / 2, 184);
+      const g = ctx.createLinearGradient(0, 230, 0, 360); g.addColorStop(0, T.heroTop); g.addColorStop(1, T.heroBot);
+      ctx.fillStyle = g; ctx.font = '800 94px "Plus Jakarta Sans", sans-serif'; ctx.fillText(AR.title, (W - ctx.measureText(AR.title).width) / 2, 294);
       const quote = `“${currentRoast()}”`;
-      ctx.fillStyle = T.ink2; ctx.font = 'italic 36px "Instrument Serif", Georgia, serif';
-      ctx.fillText(quote, (W - ctx.measureText(quote).width) / 2, 396);
-
+      ctx.fillStyle = T.ink2; ctx.font = 'italic 36px "Instrument Serif", Georgia, serif'; ctx.fillText(quote, (W - ctx.measureText(quote).width) / 2, 396);
       const cmd = CONFIG.repoCommand || 'npx skills add V3sr/t3-code-wrapped';
       ctx.font = '700 22px "JetBrains Mono", monospace';
       const cw = ctx.measureText(cmd).width + 64;
-      roundRect(ctx, (W - cw) / 2, 492, cw, 58, 16);
-      ctx.fillStyle = T.pillBg; ctx.fill(); ctx.strokeStyle = T.accent; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = T.pillInk;
-      ctx.fillText(cmd, (W - cw) / 2 + 32, 522);
+      roundRect(ctx, (W - cw) / 2, 492, cw, 58, 16); ctx.fillStyle = T.pillBg; ctx.fill(); ctx.strokeStyle = T.accent; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = T.pillInk; ctx.fillText(cmd, (W - cw) / 2 + 32, 522);
       ctx.globalAlpha = 1;
     }
   }
@@ -2268,51 +2553,32 @@
   function startReelExport() {
     if (state.view !== 'card') setView('card');
     if (state.reelAbort) state.reelAbort();
-
-    const overlay = document.getElementById('reelOverlay');
-    const canvas = document.getElementById('reelCanvas');
-    const statusEl = document.getElementById('reelStatus');
+    const overlay = document.getElementById('reelOverlay'), canvas = document.getElementById('reelCanvas'), statusEl = document.getElementById('reelStatus');
     const ctx = canvas.getContext('2d');
     overlay.classList.remove('hidden');
 
-    let recorder = null;
-    const chunks = [];
+    let recorder = null; const chunks = [];
     let canRecord = typeof MediaRecorder !== 'undefined' && typeof canvas.captureStream === 'function';
     if (canRecord) {
       try {
-        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-          ? 'video/webm;codecs=vp9'
-          : 'video/webm';
-        const stream = canvas.captureStream(60);
-        recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+        recorder = new MediaRecorder(canvas.captureStream(60), { mimeType: mime, videoBitsPerSecond: 6000000 });
         recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
         recorder.start();
-      } catch (_) {
-        canRecord = false;
-      }
+      } catch (_) { canRecord = false; }
     }
-
-    const startTs = performance.now();
-    const DURATION = 10000;
-    let rafId = 0;
-    let stopped = false;
+    const startTs = performance.now(), DURATION = 10000;
+    let rafId = 0, stopped = false;
 
     function finish(download) {
       if (stopped) return;
-      stopped = true;
-      cancelAnimationFrame(rafId);
-      state.reelAbort = null;
+      stopped = true; cancelAnimationFrame(rafId); state.reelAbort = null;
       if (recorder && recorder.state !== 'inactive') {
         recorder.onstop = () => {
           if (download && chunks.length) {
-            const blob = new Blob(chunks, { type: 'video/webm' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `t3-code-wrapped-${STATS.period?.label || '2026'}-${state.theme}.webm`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
+            const url = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+            const a = document.createElement('a'); a.href = url; a.download = `t3-code-wrapped-${STATS.period?.label || '2026'}-${state.theme}.webm`;
+            document.body.appendChild(a); a.click(); a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 4000);
             showToast('Exported 10s 60fps X Reel (.webm)');
           }
@@ -2324,69 +2590,59 @@
         if (download) showToast('Previewed 10s Reel (open in Chrome/Edge to save WebM)');
       }
     }
-
     state.reelAbort = () => finish(false);
-
     function tick(now) {
       if (stopped) return;
       const elapsed = now - startTs;
       drawReelFrame(ctx, canvas.width, canvas.height, Math.min(elapsed, DURATION));
       statusEl.textContent = `${canRecord ? 'REC' : 'PLAY'} ${(Math.min(elapsed, DURATION) / 1000).toFixed(1)}s / 10.0s`;
-      if (elapsed >= DURATION) {
-        finish(true);
-      } else {
-        rafId = requestAnimationFrame(tick);
-      }
+      if (elapsed >= DURATION) finish(true); else rafId = requestAnimationFrame(tick);
     }
     rafId = requestAnimationFrame(tick);
   }
 
-  /* =========================================================
-     COPY X POST
-     ========================================================= */
   function copyTweet() {
-    const H = STATS.headline, F = STATS.fleet, A = STATS.arena, D = STATS.dna, AR = STATS.archetype;
+    const H = STATS.headline, F = STATS.fleet, A = STATS.arena, R = STATS.rhythm, D = STATS.dna, AR = STATS.archetype;
     const split = (A.providers || []).slice(0, 4).map((p) => `${p.name} ${p.sharePct}%`).join(' · ');
     const tweet = [
       `My ${STATS.period?.label || '2026'} T3 Code Wrapped — "${AR.title}"`,
       `“${currentRoast()}”`,
       ``,
-      `• ${fmtCompact(H.totalTokens)} tokens (${H.cacheHitRatePct}% cache hit)`,
-      `• ${fmtNum(H.totalRuns)} runs · ${fmtNum(F.subagentsTotal)} subagents · ${fmtNum(F.worktreeThreads)} worktrees`,
+      `• ${fmtCompact(H.totalTokens)} tokens (${H.cacheHitRatePct}% cache hit · ~$${fmtCompact(H.estimatedCacheSavedUsd)} saved)`,
+      `• ${fmtCompact(H.totalApiCalls || H.totalRuns)} calls · ${fmtNum(F.subagentsTotal)} subagents · ${R.longestStreakDays}-day streak`,
       `• Model split: ${split}`,
-      `• ${D.yoloPct}% full-access YOLO · ${Number(F.leverageRatio || 1).toFixed(1)}× agent leverage`,
+      `• ${D.yoloPct}% YOLO full-access · ${Number(F.leverageRatio || 1).toFixed(1)}× agent leverage`,
       ``,
-      `100% local, zero data uploaded. Generate yours:`,
+      `100% local, zero deps, runs in ~1s:`,
       CONFIG.repoCommand || 'npx skills add V3sr/t3-code-wrapped',
     ].join('\n');
-
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(tweet).then(
         () => showToast('Copied X post to clipboard!'),
         () => showToast('Clipboard blocked in preview — open HTML locally')
       );
-    } else {
-      showToast('Open HTML locally to copy');
-    }
+    } else showToast('Open HTML locally to copy');
   }
 
   /* =========================================================
-     CONTROLS & BINDING
+     VIEW SWITCHER & GLOBAL BINDINGS
      ========================================================= */
   function setView(v) {
     if (state.reelAbort) state.reelAbort();
     state.view = v;
+    document.getElementById('viewStory').classList.toggle('hidden', v !== 'story');
     document.getElementById('viewCard').classList.toggle('hidden', v !== 'card');
     document.getElementById('viewReceipt').classList.toggle('hidden', v !== 'receipt');
-    document.getElementById('viewDeck').classList.toggle('hidden', v !== 'deck');
+    document.getElementById('btnViewStory').classList.toggle('active', v === 'story');
     document.getElementById('btnViewCard').classList.toggle('active', v === 'card');
     document.getElementById('btnViewReceipt').classList.toggle('active', v === 'receipt');
-    document.getElementById('btnViewDeck').classList.toggle('active', v === 'deck');
+    document.getElementById('themeStrip').classList.toggle('hidden', v === 'story');
+    document.getElementById('storyBarHint').classList.toggle('hidden', v !== 'story');
 
     const pngBtn = document.getElementById('btnExportPng');
     pngBtn.textContent = v === 'receipt' ? 'Export 1080×1920 PNG' : 'Export 2400×1350 PNG';
 
-    if (v === 'deck') renderSlide();
+    if (v === 'story') renderChapter();
     else if (v === 'receipt') renderReceipt();
     else renderXCard();
   }
@@ -2394,79 +2650,73 @@
   function setTheme(t) {
     state.theme = t;
     document.getElementById('surface').setAttribute('data-theme', t);
-    document.querySelectorAll('.theme-pill').forEach((p) => {
-      p.classList.toggle('active', p.dataset.theme === t);
-    });
-    renderXCard();
-    renderReceipt();
-    if (state.view === 'deck') renderSlide();
+    document.querySelectorAll('.theme-pill').forEach((p) => p.classList.toggle('active', p.dataset.theme === t));
+    renderXCard(); renderReceipt();
   }
 
+  document.getElementById('btnViewStory').addEventListener('click', () => setView('story'));
   document.getElementById('btnViewCard').addEventListener('click', () => setView('card'));
   document.getElementById('btnViewReceipt').addEventListener('click', () => setView('receipt'));
-  document.getElementById('btnViewDeck').addEventListener('click', () => setView('deck'));
   document.querySelectorAll('.theme-pill').forEach((p) => p.addEventListener('click', () => setTheme(p.dataset.theme)));
 
+  document.getElementById('btnSound').addEventListener('click', (e) => { e.stopPropagation(); StoryAudio.toggle(); });
+  document.getElementById('btnPlayPause').addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.playing = !state.playing;
+    if (state.playing && state.chapter === CHAPTERS.length - 1) goToChapter(0, -1);
+    else document.getElementById('btnPlayPause').innerHTML = state.playing ? '&#10074;&#10074;' : '&#9654;';
+  });
+  document.getElementById('btnStoryPrev').addEventListener('click', (e) => { e.stopPropagation(); goToChapter(state.chapter - 1, -1); });
+  document.getElementById('btnStoryNext').addEventListener('click', (e) => { e.stopPropagation(); goToChapter(state.chapter + 1, 1); });
+
   document.getElementById('btnExportPng').addEventListener('click', () => {
-    if (state.view === 'receipt') exportReceiptPng();
-    else exportXCardPng();
+    if (state.view === 'receipt') exportReceiptPng(); else exportXCardPng();
   });
   document.getElementById('btnExportReel').addEventListener('click', startReelExport);
   document.getElementById('btnStopReel').addEventListener('click', () => { if (state.reelAbort) state.reelAbort(); });
-
   document.getElementById('btnShuffleRoast').addEventListener('click', () => {
     state.roastIdx = (state.roastIdx + 1) % ROASTS.length;
-    renderXCard();
-    renderReceipt();
-    if (state.view === 'deck') renderSlide();
+    renderXCard(); renderReceipt();
+    const el = document.getElementById('storyRoastText');
+    if (el) el.textContent = `“${currentRoast()}”`;
     showToast(`Roast ${state.roastIdx + 1}/${ROASTS.length}`);
   });
-
   document.getElementById('btnCopyTweet').addEventListener('click', copyTweet);
 
   const handleInput = document.getElementById('inputHandle');
   handleInput.value = state.handle;
   handleInput.addEventListener('input', (e) => {
     state.handle = e.target.value.trim();
-    renderXCard();
-    renderReceipt();
+    renderXCard(); renderReceipt();
+    if (state.view === 'story' && state.chapter === 0) renderChapter();
   });
 
   document.getElementById('btnPrivacy').addEventListener('click', () => {
     state.privacySafe = !state.privacySafe;
     document.getElementById('btnPrivacy').textContent = state.privacySafe ? 'Safe for X' : 'Projects Shown';
     showToast(state.privacySafe ? 'Project names redacted' : 'Showing project names locally');
-    if (state.view === 'deck') renderSlide();
-  });
-
-  document.getElementById('btnPrev').addEventListener('click', () => {
-    state.slide = (state.slide + SLIDE_META.length - 1) % SLIDE_META.length;
-    renderSlide();
-  });
-  document.getElementById('btnNext').addEventListener('click', () => {
-    state.slide = (state.slide + 1) % SLIDE_META.length;
-    renderSlide();
   });
 
   document.addEventListener('keydown', (e) => {
     if (document.activeElement === handleInput) return;
-    if (state.view !== 'deck') return;
-    if (e.key === 'ArrowRight' || e.key === ' ') {
+    if (state.view !== 'story') return;
+    if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); goToChapter(state.chapter + 1, 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goToChapter(state.chapter - 1, -1); }
+    else if (e.key === ' ') {
       e.preventDefault();
-      state.slide = (state.slide + 1) % SLIDE_META.length;
-      renderSlide();
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      state.slide = (state.slide + SLIDE_META.length - 1) % SLIDE_META.length;
-      renderSlide();
+      state.playing = !state.playing;
+      document.getElementById('btnPlayPause').innerHTML = state.playing ? '&#10074;&#10074;' : '&#9654;';
+    } else if (e.key === 'm' || e.key === 'M') {
+      StoryAudio.toggle();
     }
   });
 
-  // Expose deterministic helper for headless asset generation if needed
-  window.__t3w = { setView, setTheme, drawReelFrame };
+  window.__t3w = { setView, setTheme, goToChapter, toggleAudio: StoryAudio.toggle };
 
+  buildPips();
   setTheme(state.theme);
   setView(state.view);
+  requestAnimationFrame(mainLoop);
 })();
 </script>
 </body>
