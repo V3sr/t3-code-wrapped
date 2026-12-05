@@ -8,7 +8,7 @@
     "latestDate": "2026-12-04"
   },
   "profile": {
-    "handle": "@t3-builder",
+    "handle": "@dev_builder",
     "dbSizeGb": 6.42
   },
   "headline": {
@@ -125,5 +125,14 @@
       "4 model providers orchestrated under one roof",
       "94.2% full-access autonomy — zero hand-holding"
     ]
-  }
+  },
+  "roasts": [
+    "More parallel subagents than most engineering orgs.",
+    "4 providers under one roof. Zero lab loyalty, maximum shipping speed.",
+    "94.2% full-access — trusting git checkpoints more than your own eyes.",
+    "3,184 subagents spawned. Basically a Fortune 500 middle manager now.",
+    "95.9% prompt cache hit rate. The KV cache owes you a holiday card.",
+    "6.4 GB of local agent lore sitting quietly in ~/.t3.",
+    "30.8% of runs fired after 10 PM. Sleep is apparently optional."
+  ]
 }

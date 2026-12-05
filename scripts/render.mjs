@@ -17,10 +17,11 @@ export function renderHtml(stats, options = {}) {
   const templatePath = path.join(ROOT, 'templates', 'wrapped.html');
   const template = fs.readFileSync(templatePath, 'utf8');
   const config = {
-    defaultView: options.view || 'card', // 'card' | 'deck'
+    defaultView: options.view || 'card', // 'card' | 'receipt' | 'deck'
     defaultTheme: options.theme || 'obsidian-rose', // 'obsidian-rose' | 'solar-eclipse' | 'editorial-zine' | 'chromatic-glass'
     privacySafe: options.showProjects ? false : true,
-    repoCommand: options.repoCommand || 'npx skills add t3-code-wrapped',
+    repoCommand: options.repoCommand || 'npx skills add V3sr/t3-code-wrapped',
+    chromeFree: Boolean(options.chromeFree),
   };
 
   // Safe JSON serialization preventing </script> breakouts
@@ -40,7 +41,8 @@ if (isMain) {
   let theme = 'obsidian-rose';
   let view = 'card';
   let showProjects = false;
-  let repoCommand = 'npx skills add t3-code-wrapped';
+  let chromeFree = false;
+  let repoCommand = 'npx skills add V3sr/t3-code-wrapped';
 
   for (let i = 0; i < args.length; i++) {
     if ((args[i] === '--in' || args[i] === '-i') && args[i + 1]) input = args[++i];
@@ -48,11 +50,12 @@ if (isMain) {
     else if (args[i] === '--theme' && args[i + 1]) theme = args[++i];
     else if (args[i] === '--view' && args[i + 1]) view = args[++i];
     else if (args[i] === '--show-projects') showProjects = true;
+    else if (args[i] === '--chrome-free') chromeFree = true;
     else if (args[i] === '--repo-cmd' && args[i + 1]) repoCommand = args[++i];
   }
 
   const stats = JSON.parse(fs.readFileSync(input, 'utf8'));
-  const html = renderHtml(stats, { theme, view, showProjects, repoCommand });
+  const html = renderHtml(stats, { theme, view, showProjects, chromeFree, repoCommand });
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
   fs.writeFileSync(out, html, 'utf8');
   console.log(path.resolve(out));

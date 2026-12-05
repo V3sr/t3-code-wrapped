@@ -20,12 +20,22 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Standalone browser fallback when opened outside T3 Code */
   body.t3w-standalone {
     background: #09090d !important;
     padding: 28px 18px 40px;
     display: flex;
     justify-content: center;
+  }
+
+  body.t3w-chrome-free {
+    background: transparent !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  body.t3w-chrome-free .studio-bar,
+  body.t3w-chrome-free .action-bar {
+    display: none !important;
   }
 
   .t3w-root {
@@ -35,6 +45,10 @@
     background: transparent !important;
     border: none;
     padding: 0;
+  }
+
+  body.t3w-chrome-free .t3w-root {
+    max-width: none;
   }
 
   /* =========================================================
@@ -53,8 +67,8 @@
     --accent-2: #8b5cf6;
     --accent-3: #38bdf8;
     --accent-soft: rgba(244, 63, 142, 0.16);
-    --accent-border: rgba(244, 63, 142, 0.36);
-    --rim: linear-gradient(90deg, transparent 5%, rgba(244, 63, 142, 0.7) 36%, rgba(255, 255, 255, 0.45) 52%, rgba(139, 92, 246, 0.55) 72%, transparent 95%);
+    --accent-border: rgba(244, 63, 142, 0.38);
+    --rim: linear-gradient(90deg, transparent 5%, rgba(244, 63, 142, 0.75) 36%, rgba(255, 255, 255, 0.48) 52%, rgba(139, 92, 246, 0.58) 72%, transparent 95%);
     --hero-grad: linear-gradient(180deg, #ffffff 18%, #f8c6df 98%);
     --mesh:
       radial-gradient(64% 72% at 92% 6%, rgba(244, 63, 142, 0.36) 0%, rgba(244, 63, 142, 0.08) 46%, transparent 74%),
@@ -160,7 +174,7 @@
   }
 
   /* =========================================================
-     TOP STUDIO BAR (Adapts seamlessly to T3 Code host theme)
+     TOP STUDIO BAR (Single-row crisp at 728px)
      ========================================================= */
   .studio-bar {
     display: flex;
@@ -189,7 +203,7 @@
     font-family: inherit;
     font-size: 11px;
     font-weight: 600;
-    padding: 5px 10px;
+    padding: 5px 9px;
     border-radius: 7px;
     cursor: pointer;
     white-space: nowrap;
@@ -199,9 +213,7 @@
     gap: 5px;
   }
 
-  .seg-btn:hover {
-    color: var(--foreground, #fff);
-  }
+  .seg-btn:hover { color: var(--foreground, #fff); }
 
   .seg-btn.active {
     background: var(--card, rgba(255, 255, 255, 0.12));
@@ -246,8 +258,8 @@
   }
 
   .swatch {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     flex-shrink: 0;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
@@ -284,9 +296,7 @@
   .stage-frame::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: 0; left: 0; right: 0;
     height: 1px;
     background: var(--rim);
     pointer-events: none;
@@ -303,24 +313,10 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  .stage-inner {
-    position: relative;
-    z-index: 2;
-  }
-
-  .mono {
-    font-family: 'JetBrains Mono', var(--font-mono, ui-monospace, SFMono-Regular, monospace);
-  }
-
-  .serif-italic {
-    font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-    font-style: italic;
-    font-weight: 400;
-  }
-
-  .tabular {
-    font-variant-numeric: tabular-nums;
-  }
+  .stage-inner { position: relative; z-index: 2; }
+  .mono { font-family: 'JetBrains Mono', var(--font-mono, ui-monospace, SFMono-Regular, monospace); }
+  .serif-italic { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; }
+  .tabular { font-variant-numeric: tabular-nums; }
 
   /* =========================================================
      VIEW 1: VIRAL 16:9 X / TWITTER SHARE CARD
@@ -346,6 +342,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    min-width: 0;
   }
 
   .brand-mark {
@@ -370,6 +367,7 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink);
+    white-space: nowrap;
   }
 
   .year-chip {
@@ -382,10 +380,21 @@
     color: var(--ink-2);
   }
 
+  .handle-chip {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-2);
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--bg-panel-strong);
+    border: 1px solid var(--border-soft);
+  }
+
   .top-badges {
     display: inline-flex;
     align-items: center;
     gap: 7px;
+    flex-shrink: 0;
   }
 
   .arch-pill {
@@ -398,11 +407,10 @@
     background: var(--accent-soft);
     border: 1px solid var(--accent-border);
     color: var(--accent);
+    white-space: nowrap;
   }
 
-  .t3w-surface:not([data-theme="editorial-zine"]) .arch-pill {
-    color: #fff;
-  }
+  .t3w-surface:not([data-theme="editorial-zine"]) .arch-pill { color: #fff; }
 
   .local-pill {
     display: inline-flex;
@@ -412,6 +420,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-3);
+    white-space: nowrap;
   }
 
   .local-dot {
@@ -438,9 +447,7 @@
     min-width: 0;
   }
 
-  .hero-block {
-    padding-top: 2px;
-  }
+  .hero-block { padding-top: 2px; }
 
   .eyebrow {
     font-size: 9.5px;
@@ -470,10 +477,7 @@
     line-height: 1.35;
   }
 
-  .hero-sub strong {
-    color: var(--ink);
-    font-weight: 600;
-  }
+  .hero-sub strong { color: var(--ink); font-weight: 600; }
 
   .mini-grid {
     display: grid;
@@ -530,7 +534,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .bento-title {
@@ -558,14 +562,11 @@
   .arena-sub {
     font-size: 10px;
     color: var(--ink-3);
-    margin: -2px 0 8px;
+    margin: -1px 0 8px;
     letter-spacing: 0.02em;
   }
 
-  .arena-sub strong {
-    color: var(--ink-2);
-    font-weight: 600;
-  }
+  .arena-sub strong { color: var(--ink-2); font-weight: 600; }
 
   .arena-bar {
     display: flex;
@@ -577,11 +578,7 @@
     margin-bottom: 9px;
   }
 
-  .arena-seg {
-    height: 100%;
-    border-radius: 999px;
-    min-width: 4px;
-  }
+  .arena-seg { height: 100%; border-radius: 999px; min-width: 4px; }
 
   .arena-legend {
     display: grid;
@@ -598,25 +595,9 @@
     gap: 6px;
   }
 
-  .legend-left {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-  }
-
-  .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .legend-pct {
-    font-weight: 700;
-    color: var(--ink);
-    font-size: 11px;
-  }
+  .legend-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .legend-pct { font-weight: 700; color: var(--ink); font-size: 11px; }
 
   .spark-wrap {
     display: flex;
@@ -632,23 +613,11 @@
     border-radius: 3px 3px 1.5px 1.5px;
     background: var(--border-hair);
     min-height: 3px;
-    transition: height 0.25s ease;
   }
 
-  .spark-bar.peak {
-    background: var(--accent);
-    box-shadow: 0 0 12px var(--accent-soft);
-  }
-
-  .spark-bar.high {
-    background: var(--accent-2);
-    opacity: 0.85;
-  }
-
-  .spark-bar.mid {
-    background: var(--ink-2);
-    opacity: 0.42;
-  }
+  .spark-bar.peak { background: var(--accent); box-shadow: 0 0 12px var(--accent-soft); }
+  .spark-bar.high { background: var(--accent-2); opacity: 0.85; }
+  .spark-bar.mid { background: var(--ink-2); opacity: 0.42; }
 
   .vel-strip {
     display: flex;
@@ -662,10 +631,7 @@
     color: var(--ink-2);
   }
 
-  .vel-strip strong {
-    color: var(--ink);
-    font-weight: 700;
-  }
+  .vel-strip strong { color: var(--ink); font-weight: 700; }
 
   .xcard-foot {
     display: flex;
@@ -677,8 +643,8 @@
   }
 
   .foot-quote {
-    font-size: 15.5px;
-    line-height: 1.15;
+    font-size: 15px;
+    line-height: 1.18;
     color: var(--ink-2);
     white-space: nowrap;
     overflow: hidden;
@@ -686,7 +652,7 @@
   }
 
   .foot-cmd {
-    font-size: 10px;
+    font-size: 9.8px;
     font-weight: 600;
     padding: 4px 9px;
     border-radius: 7px;
@@ -698,68 +664,164 @@
   }
 
   /* =========================================================
-     ACTION BAR BELOW X CARD
+     LIVE 10-SECOND REEL OVERLAY
      ========================================================= */
-  .action-bar {
+  .reel-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: #07070b;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 10px;
+    justify-content: center;
   }
 
-  .action-left, .action-right {
+  .reel-overlay canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+
+  .reel-hud {
+    position: absolute;
+    top: 12px;
+    right: 12px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .act-btn {
-    appearance: none;
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
-    background: var(--secondary, rgba(255, 255, 255, 0.06));
-    color: var(--foreground, #f4f4f6);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 7px 12px;
-    border-radius: 9px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.15s ease;
-  }
-
-  .act-btn:hover {
-    border-color: var(--ring, rgba(255, 255, 255, 0.3));
-    background: var(--card, rgba(255, 255, 255, 0.11));
-  }
-
-  .act-btn.primary {
-    background: #f43f8e;
-    border-color: #f43f8e;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(7, 7, 11, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     color: #fff;
+    font-size: 10.5px;
+    backdrop-filter: blur(8px);
   }
 
-  .act-btn.primary:hover {
-    background: #e11d74;
-    border-color: #e11d74;
+  .rec-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ef4444;
+    animation: recPulse 0.9s infinite ease-in-out;
   }
 
-  .toast {
-    font-size: 11px;
-    color: var(--muted-foreground, #a1a1aa);
-    opacity: 0;
-    transition: opacity 0.2s ease;
+  @keyframes recPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
   }
 
-  .toast.show { opacity: 1; }
+  .reel-stop {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
 
   /* =========================================================
-     VIEW 2: INTERACTIVE 7-SLIDE WRAPPED STORY DECK
+     VIEW 2: COLLECTIBLE 9:16 RECEIPT CARD
+     ========================================================= */
+  .receipt-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 2px 0;
+  }
+
+  .receipt-card {
+    width: 100%;
+    max-width: 396px;
+    padding: 20px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .rc-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .rc-rule {
+    border: none;
+    border-top: 1px dashed var(--border-hair);
+    margin: 2px 0;
+    width: 100%;
+  }
+
+  .rc-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .rc-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rc-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+
+  .rc-dots {
+    flex: 1;
+    border-bottom: 1px dotted var(--border-hair);
+    transform: translateY(-3px);
+  }
+
+  .rc-val {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .rc-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .rc-total .rc-accent {
+    color: var(--accent);
+    font-size: 15px;
+  }
+
+  .rc-barcode {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 1.5px;
+    height: 30px;
+    opacity: 0.78;
+    margin-top: 2px;
+  }
+
+  .rc-bar { background: var(--ink); border-radius: 1px; }
+
+  /* =========================================================
+     VIEW 3: INTERACTIVE 7-SLIDE WRAPPED STORY DECK
      ========================================================= */
   .deck-stage {
     padding: 18px 22px 20px;
@@ -781,8 +843,6 @@
     border-radius: 999px;
     background: var(--border-hair);
     cursor: pointer;
-    overflow: hidden;
-    position: relative;
     border: none;
     padding: 0;
   }
@@ -805,11 +865,7 @@
     color: var(--accent);
   }
 
-  .deck-nav-pills {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
+  .deck-nav-pills { display: inline-flex; align-items: center; gap: 6px; }
 
   .nav-circle {
     appearance: none;
@@ -827,10 +883,7 @@
     transition: all 0.15s ease;
   }
 
-  .nav-circle:hover {
-    background: var(--bg-panel-strong);
-    border-color: var(--accent-border);
-  }
+  .nav-circle:hover { background: var(--bg-panel-strong); border-color: var(--accent-border); }
 
   .slide-content {
     flex: 1;
@@ -869,17 +922,8 @@
     margin: 0 0 18px;
   }
 
-  .kpi-row-4 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 9px;
-  }
-
-  .kpi-row-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
+  .kpi-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .kpi-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
   .kpi-card {
     background: var(--bg-panel);
@@ -888,142 +932,27 @@
     padding: 12px 13px;
   }
 
-  .kpi-num {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    color: var(--ink);
-    line-height: 1.08;
-  }
+  .kpi-num { font-size: 24px; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); line-height: 1.08; }
+  .kpi-sub { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-top: 5px; }
+  .kpi-note { font-size: 11px; color: var(--ink-2); margin-top: 3px; }
 
-  .kpi-sub {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-top: 5px;
-  }
+  .model-list { display: flex; flex-direction: column; gap: 8px; }
+  .model-row { display: grid; grid-template-columns: 168px 1fr 82px; align-items: center; gap: 10px; font-size: 12px; }
+  .model-name { color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { height: 10px; border-radius: 999px; background: var(--bg-panel-strong); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .model-stat { text-align: right; color: var(--ink-2); font-size: 11px; }
 
-  .kpi-note {
-    font-size: 11px;
-    color: var(--ink-2);
-    margin-top: 3px;
-  }
+  .rhythm-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; margin-top: 4px; }
+  .chart-panel { background: var(--bg-panel); border: 1px solid var(--border-hair); border-radius: 12px; padding: 12px 13px; }
+  .full-spark { display: flex; align-items: flex-end; gap: 3px; height: 78px; margin-top: 8px; }
+  .axis-row { display: flex; justify-content: space-between; font-size: 9px; color: var(--ink-3); margin-top: 5px; }
+  .heatmap-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; gap: 3px; height: 82px; margin-top: 8px; }
+  .hm-cell { border-radius: 2.5px; background: var(--bg-panel-strong); }
 
-  .model-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .model-row {
-    display: grid;
-    grid-template-columns: 168px 1fr 78px;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-  }
-
-  .model-name {
-    color: var(--ink);
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .bar-track {
-    height: 10px;
-    border-radius: 999px;
-    background: var(--bg-panel-strong);
-    overflow: hidden;
-  }
-
-  .bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .model-stat {
-    text-align: right;
-    color: var(--ink-2);
-    font-size: 11px;
-  }
-
-  /* Heatmap & 24h full chart on Slide 5 */
-  .rhythm-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 12px;
-    margin-top: 4px;
-  }
-
-  .chart-panel {
-    background: var(--bg-panel);
-    border: 1px solid var(--border-hair);
-    border-radius: 12px;
-    padding: 12px 13px;
-  }
-
-  .full-spark {
-    display: flex;
-    align-items: flex-end;
-    gap: 3px;
-    height: 78px;
-    margin-top: 8px;
-  }
-
-  .axis-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 9px;
-    color: var(--ink-3);
-    margin-top: 5px;
-  }
-
-  .heatmap-grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: repeat(7, 1fr);
-    grid-auto-flow: column;
-    gap: 3px;
-    height: 82px;
-    margin-top: 8px;
-  }
-
-  .hm-cell {
-    border-radius: 2.5px;
-    background: var(--bg-panel-strong);
-  }
-
-  .traits-list {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    margin: 12px 0 16px;
-  }
-
-  .trait-item {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 12.5px;
-    color: var(--ink-2);
-    background: var(--bg-panel);
-    border: 1px solid var(--border-soft);
-    border-radius: 9px;
-    padding: 8px 11px;
-  }
-
-  .trait-bullet {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
+  .traits-list { display: flex; flex-direction: column; gap: 7px; margin: 12px 0 16px; }
+  .trait-item { display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--ink-2); background: var(--bg-panel); border: 1px solid var(--border-soft); border-radius: 9px; padding: 8px 11px; }
+  .trait-bullet { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
   .deck-foot {
     display: flex;
@@ -1036,34 +965,95 @@
     color: var(--ink-3);
   }
 
+  /* =========================================================
+     ACTION BAR BELOW STAGE
+     ========================================================= */
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .action-left, .action-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .act-btn {
+    appearance: none;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+    background: var(--secondary, rgba(255, 255, 255, 0.06));
+    color: var(--foreground, #f4f4f6);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .act-btn:hover {
+    border-color: var(--ring, rgba(255, 255, 255, 0.3));
+    background: var(--card, rgba(255, 255, 255, 0.11));
+  }
+
+  .act-btn.primary {
+    background: #f43f8e;
+    border-color: #f43f8e;
+    color: #fff;
+  }
+
+  .act-btn.primary:hover {
+    background: #e11d74;
+    border-color: #e11d74;
+  }
+
+  .handle-input {
+    width: 106px;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+    background: var(--secondary, rgba(255, 255, 255, 0.05));
+    color: var(--foreground, #f4f4f6);
+    font-family: 'JetBrains Mono', var(--font-mono, ui-monospace, monospace);
+    font-size: 11px;
+    padding: 5.5px 8px;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  .handle-input:focus {
+    border-color: #f43f8e;
+  }
+
+  .toast {
+    font-size: 10.5px;
+    color: var(--muted-foreground, #a1a1aa);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .toast.show { opacity: 1; }
   .hidden { display: none !important; }
 
   /* =========================================================
-     MOBILE RESPONSIVE (360px - 560px)
+     MOBILE RESPONSIVE (360px - 580px)
      ========================================================= */
   @media (max-width: 580px) {
-    .xcard {
-      aspect-ratio: auto;
-      padding: 15px;
-    }
-    .xcard-top {
-      flex-wrap: nowrap;
-    }
-    .local-pill {
-      display: none;
-    }
-    .brand-title {
-      font-size: 10px;
-      white-space: nowrap;
-    }
-    .arch-pill {
-      font-size: 9px;
-      padding: 3px 8px;
-      white-space: nowrap;
-    }
-    .xcard-body {
-      grid-template-columns: 1fr;
-    }
+    .xcard { aspect-ratio: auto; padding: 15px; }
+    .xcard-top { flex-wrap: nowrap; }
+    .local-pill, .handle-chip { display: none; }
+    .brand-title { font-size: 10px; }
+    .arch-pill { font-size: 9px; padding: 3px 8px; }
+    .xcard-body { grid-template-columns: 1fr; }
     .hero-num { font-size: 46px; }
     .kpi-row-4 { grid-template-columns: 1fr 1fr; }
     .kpi-row-3 { grid-template-columns: 1fr; }
@@ -1081,14 +1071,15 @@
   <!-- Studio Switcher Bar -->
   <div class="studio-bar">
     <div class="seg-group" role="tablist" aria-label="View mode">
-      <button class="seg-btn active" id="btnViewCard" data-view="card" role="tab" aria-selected="true">X Card (16:9)</button>
-      <button class="seg-btn" id="btnViewDeck" data-view="deck" role="tab" aria-selected="false">Deck (7 Slides)</button>
+      <button class="seg-btn active" id="btnViewCard" data-view="card" role="tab">X Card</button>
+      <button class="seg-btn" id="btnViewReceipt" data-view="receipt" role="tab">Receipt</button>
+      <button class="seg-btn" id="btnViewDeck" data-view="deck" role="tab">Deck (7)</button>
     </div>
 
     <div class="theme-strip" aria-label="Visual themes">
-      <button class="theme-pill active" data-theme="obsidian-rose"><span class="swatch" style="background:linear-gradient(135deg,#f43f8e,#7c3aed)"></span>Obsidian Rose</button>
+      <button class="theme-pill active" data-theme="obsidian-rose"><span class="swatch" style="background:linear-gradient(135deg,#f43f8e,#7c3aed)"></span>Obsidian</button>
       <button class="theme-pill" data-theme="solar-eclipse"><span class="swatch" style="background:linear-gradient(135deg,#ff5d22,#fbbf24)"></span>Solar</button>
-      <button class="theme-pill" data-theme="editorial-zine"><span class="swatch" style="background:linear-gradient(135deg,#f4efe6,#e11d48)"></span>Editorial Zine</button>
+      <button class="theme-pill" data-theme="editorial-zine"><span class="swatch" style="background:linear-gradient(135deg,#f4efe6,#e11d48)"></span>Zine</button>
       <button class="theme-pill" data-theme="chromatic-glass"><span class="swatch" style="background:linear-gradient(135deg,#06b6d4,#818cf8)"></span>Prism</button>
     </div>
   </div>
@@ -1096,17 +1087,28 @@
   <!-- Main Theme Surface -->
   <div class="t3w-surface" id="surface" data-theme="obsidian-rose">
 
-    <!-- ==================== VIEW 1: VIRAL X SHARE CARD ==================== -->
+    <!-- ==================== VIEW 1: VIRAL 16:9 X SHARE CARD ==================== -->
     <div id="viewCard">
       <div class="stage-frame">
         <div class="grain-overlay"></div>
+
+        <!-- Live 10s Video Reel Overlay (shown while playing/recording) -->
+        <div class="reel-overlay hidden" id="reelOverlay">
+          <canvas id="reelCanvas" width="1280" height="720"></canvas>
+          <div class="reel-hud mono">
+            <span class="rec-dot"></span>
+            <span id="reelStatus">REC 0.0s / 10.0s</span>
+            <button class="reel-stop" id="btnStopReel">Close</button>
+          </div>
+        </div>
+
         <div class="stage-inner xcard" id="xcardStage">
-          <!-- Header -->
           <div class="xcard-top">
             <div class="brand-lockup">
               <div class="brand-mark mono">T3</div>
               <span class="brand-title mono">T3 CODE WRAPPED</span>
               <span class="year-chip mono" id="xcPeriod">2026</span>
+              <span class="handle-chip mono hidden" id="xcHandle"></span>
             </div>
             <div class="top-badges">
               <span class="local-pill mono"><span class="local-dot"></span>LOCAL ONLY</span>
@@ -1114,32 +1116,29 @@
             </div>
           </div>
 
-          <!-- Split Body -->
           <div class="xcard-body">
             <div class="xcard-left">
               <div class="hero-block">
                 <div class="eyebrow mono">TOTAL TOKENS ORCHESTRATED</div>
                 <div class="hero-num tabular" id="xcHeroTokens">57.2B</div>
-                <div class="hero-sub tabular" id="xcHeroSub">
-                  <strong>97.5%</strong> cache hit · <strong>198M</strong> output · <strong>64M</strong> thinking
-                </div>
+                <div class="hero-sub tabular" id="xcHeroSub"></div>
               </div>
 
               <div class="mini-grid">
                 <div class="mini-tile">
-                  <div class="mini-val tabular" id="xcRuns">16,603</div>
+                  <div class="mini-val tabular" id="xcRuns">0</div>
                   <div class="mini-lbl mono">Agent Runs</div>
                 </div>
                 <div class="mini-tile">
-                  <div class="mini-val tabular" id="xcSubagents">7,266</div>
+                  <div class="mini-val tabular" id="xcSubagents">0</div>
                   <div class="mini-lbl mono">Subagents</div>
                 </div>
                 <div class="mini-tile">
-                  <div class="mini-val tabular" id="xcWorktrees">2,477</div>
+                  <div class="mini-val tabular" id="xcWorktrees">0</div>
                   <div class="mini-lbl mono">Worktrees</div>
                 </div>
                 <div class="mini-tile">
-                  <div class="mini-val tabular" id="xcYolo">98.6%</div>
+                  <div class="mini-val tabular" id="xcYolo">0%</div>
                   <div class="mini-lbl mono">YOLO Full-Access</div>
                 </div>
               </div>
@@ -1148,11 +1147,11 @@
             <div class="xcard-right">
               <div class="bento-box">
                 <div>
-                  <div class="bento-head" style="margin-bottom:6px;">
+                  <div class="bento-head">
                     <span class="bento-title mono">MULTI-MODEL ARENA</span>
-                    <span class="bento-tag mono" id="xcTopModel">claude-opus-5-5</span>
+                    <span class="bento-tag mono" id="xcTopModel">n/a</span>
                   </div>
-                  <div class="arena-sub tabular" id="xcArenaSub">4 providers · 51 handoffs · 95.3% run completion</div>
+                  <div class="arena-sub tabular" id="xcArenaSub"></div>
                 </div>
                 <div>
                   <div class="arena-bar" id="xcArenaBar"></div>
@@ -1162,8 +1161,8 @@
 
               <div class="bento-box">
                 <div class="bento-head">
-                  <span class="bento-title mono" id="xcCadenceTitle">24H CADENCE · PEAK 4 PM</span>
-                  <span class="bento-tag mono" id="xcLeverage">8.0× LEVERAGE</span>
+                  <span class="bento-title mono" id="xcCadenceTitle">24H CADENCE</span>
+                  <span class="bento-tag mono" id="xcLeverage">1.0× LEVERAGE</span>
                 </div>
                 <div class="spark-wrap" id="xcSpark"></div>
                 <div class="vel-strip tabular" id="xcVelStrip"></div>
@@ -1171,28 +1170,64 @@
             </div>
           </div>
 
-          <!-- Footer -->
           <div class="xcard-foot">
-            <div class="foot-quote serif-italic" id="xcQuote">“More parallel subagents than most engineering orgs.”</div>
-            <div class="foot-cmd mono" id="xcCmd">npx skills add t3-code-wrapped</div>
+            <div class="foot-quote serif-italic" id="xcQuote"></div>
+            <div class="foot-cmd mono" id="xcCmd">npx skills add V3sr/t3-code-wrapped</div>
           </div>
-        </div>
-      </div>
-
-      <!-- Studio Action Bar -->
-      <div class="action-bar">
-        <div class="action-left">
-          <button class="act-btn primary" id="btnExportPng">Export 2400×1350 PNG</button>
-          <button class="act-btn" id="btnCopyTweet">Copy X Post</button>
-          <button class="act-btn" id="btnPrivacy">Privacy: Safe for X</button>
-        </div>
-        <div class="action-right">
-          <span class="toast mono" id="toastMsg"></span>
         </div>
       </div>
     </div>
 
-    <!-- ==================== VIEW 2: 7-SLIDE WRAPPED DECK ==================== -->
+    <!-- ==================== VIEW 2: 9:16 AGENT RECEIPT ==================== -->
+    <div id="viewReceipt" class="hidden">
+      <div class="receipt-wrap">
+        <div class="stage-frame receipt-card" id="receiptStage">
+          <div class="grain-overlay"></div>
+          <div class="stage-inner" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="rc-center">
+              <div class="brand-lockup" style="justify-content:center;">
+                <div class="brand-mark mono">T3</div>
+                <span class="brand-title mono">T3 CODE RECEIPT</span>
+              </div>
+              <span class="arch-pill mono" id="rcArchBadge" style="margin-top:3px;">THE FLEET ADMIRAL</span>
+            </div>
+
+            <hr class="rc-rule" />
+            <div class="rc-meta mono">
+              <span id="rcSerial">ORD #T3-2026</span>
+              <span id="rcHandle">LOCAL · 0 UPLOAD</span>
+            </div>
+            <hr class="rc-rule" />
+
+            <div class="rc-lines mono tabular" id="rcLines"></div>
+
+            <hr class="rc-rule" />
+            <div>
+              <div class="rc-meta mono" style="margin-bottom:6px;">
+                <span>MODEL SPLIT</span>
+                <span id="rcTopModel">claude-opus-5-5</span>
+              </div>
+              <div class="arena-bar" id="rcArenaBar" style="height:8px;margin-bottom:6px;"></div>
+              <div class="arena-legend" id="rcArenaLegend"></div>
+            </div>
+
+            <hr class="rc-rule" />
+            <div class="rc-total mono tabular">
+              <span>EST. CACHE SAVINGS</span>
+              <span class="rc-accent" id="rcSaved">~$0</span>
+            </div>
+            <div class="foot-quote serif-italic" id="rcQuote" style="white-space:normal;text-align:center;font-size:14.5px;margin-top:2px;"></div>
+
+            <div class="rc-barcode" id="rcBarcode"></div>
+            <div class="rc-center">
+              <div class="foot-cmd mono" id="rcCmd" style="font-size:9.5px;">npx skills add V3sr/t3-code-wrapped</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: 7-SLIDE WRAPPED DECK ==================== -->
     <div id="viewDeck" class="hidden">
       <div class="stage-frame">
         <div class="grain-overlay"></div>
@@ -1211,10 +1246,25 @@
           <div class="slide-content" id="slideBody"></div>
 
           <div class="deck-foot mono">
-            <span id="deckFootLeft">T3 CODE WRAPPED · 100% LOCAL</span>
-            <span id="deckFootRight">Use &#8592; / &#8594; keys or click segments</span>
+            <span>T3 CODE WRAPPED · 100% LOCAL</span>
+            <span>Use &#8592; / &#8594; keys or click segments</span>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Shared Action Bar -->
+    <div class="action-bar">
+      <div class="action-left">
+        <button class="act-btn primary" id="btnExportPng">Export 2400×1350 PNG</button>
+        <button class="act-btn" id="btnExportReel">10s X Reel (WebM)</button>
+        <button class="act-btn" id="btnShuffleRoast">Shuffle Roast</button>
+        <button class="act-btn" id="btnCopyTweet">Copy X Post</button>
+      </div>
+      <div class="action-right">
+        <input class="handle-input" id="inputHandle" type="text" maxlength="24" placeholder="@handle" aria-label="X handle" />
+        <button class="act-btn" id="btnPrivacy">Safe for X</button>
+        <span class="toast mono" id="toastMsg"></span>
       </div>
     </div>
   </div>
@@ -1230,17 +1280,28 @@
     return;
   }
 
-  // Detect standalone browser vs T3 Code inline iframe
-  try {
-    const bgVar = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
-    if (!bgVar) document.body.classList.add('t3w-standalone');
-  } catch (_) {}
+  if (CONFIG.chromeFree) {
+    document.body.classList.add('t3w-chrome-free');
+  } else {
+    try {
+      const bgVar = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
+      if (!bgVar) document.body.classList.add('t3w-standalone');
+    } catch (_) {}
+  }
+
+  const ROASTS =
+    Array.isArray(STATS.roasts) && STATS.roasts.length > 0
+      ? STATS.roasts
+      : [STATS.archetype?.tagline || 'Shipped at multi-agent speed.'];
 
   let state = {
     view: CONFIG.defaultView || 'card',
     theme: CONFIG.defaultTheme || 'obsidian-rose',
     privacySafe: CONFIG.privacySafe !== false,
     slide: 0,
+    roastIdx: 0,
+    handle: (STATS.profile?.handle || '').trim(),
+    reelAbort: null,
   };
 
   const PROVIDER_COLORS = {
@@ -1286,6 +1347,10 @@
     return map[name] || map.Other;
   }
 
+  function currentRoast() {
+    return ROASTS[state.roastIdx % ROASTS.length] || STATS.archetype.tagline;
+  }
+
   function fmtCompact(n) {
     if (n == null || Number.isNaN(n)) return '0';
     const abs = Math.abs(n);
@@ -1296,9 +1361,7 @@
     return String(Math.round(n));
   }
 
-  function fmtNum(n) {
-    return Number(n || 0).toLocaleString('en-US');
-  }
+  function fmtNum(n) { return Number(n || 0).toLocaleString('en-US'); }
 
   function fmtHour(h) {
     const hr = ((h % 24) + 24) % 24;
@@ -1325,7 +1388,7 @@
   }
 
   /* =========================================================
-     RENDER X SHARE CARD
+     RENDER X SHARE CARD (16:9)
      ========================================================= */
   function renderXCard() {
     const H = STATS.headline;
@@ -1336,6 +1399,14 @@
     const AR = STATS.archetype;
 
     document.getElementById('xcPeriod').textContent = STATS.period?.label || '2026';
+    const hEl = document.getElementById('xcHandle');
+    if (state.handle) {
+      hEl.textContent = state.handle.startsWith('@') ? state.handle : '@' + state.handle;
+      hEl.classList.remove('hidden');
+    } else {
+      hEl.classList.add('hidden');
+    }
+
     document.getElementById('xcArchBadge').textContent = AR.title.toUpperCase();
     document.getElementById('xcHeroTokens').textContent = fmtCompact(H.totalTokens);
     document.getElementById('xcHeroSub').innerHTML =
@@ -1350,17 +1421,14 @@
       `<strong>${(A.providers || []).length}</strong> providers &middot; <strong>${fmtNum(F.crossProviderHandoffs)}</strong> handoffs &middot; <strong>${H.completionRatePct}%</strong> completed`;
     document.getElementById('xcCadenceTitle').textContent = `24H CADENCE · PEAK ${fmtHour(R.peakHour)}`;
     document.getElementById('xcLeverage').textContent = `${Number(F.leverageRatio || 1).toFixed(1)}× LEVERAGE`;
-    document.getElementById('xcQuote').textContent = `“${AR.tagline}”`;
-    document.getElementById('xcCmd').textContent = CONFIG.repoCommand || 'npx skills add t3-code-wrapped';
+    document.getElementById('xcQuote').textContent = `“${currentRoast()}”`;
+    document.getElementById('xcCmd').textContent = CONFIG.repoCommand || 'npx skills add V3sr/t3-code-wrapped';
 
-    // Model Arena stacked bar + legend
     const providers = (A.providers || []).slice(0, 4);
-    const barEl = document.getElementById('xcArenaBar');
-    const legEl = document.getElementById('xcArenaLegend');
-    barEl.innerHTML = providers
+    document.getElementById('xcArenaBar').innerHTML = providers
       .map((p) => `<div class="arena-seg" style="width:${Math.max(3, p.sharePct)}%;background:${pColor(p.name)}"></div>`)
       .join('');
-    legEl.innerHTML = providers
+    document.getElementById('xcArenaLegend').innerHTML = providers
       .map(
         (p) => `
         <div class="legend-item">
@@ -1370,11 +1438,9 @@
       )
       .join('');
 
-    // 24h Sparkline
     const hours = R.hourBuckets || new Array(24).fill(0);
     const maxH = Math.max(1, ...hours);
-    const sparkEl = document.getElementById('xcSpark');
-    sparkEl.innerHTML = hours
+    document.getElementById('xcSpark').innerHTML = hours
       .map((v, idx) => {
         const pct = Math.max(7, Math.round((v / maxH) * 100));
         const cls = idx === R.peakHour ? 'peak' : pct >= 72 ? 'high' : pct >= 38 ? 'mid' : '';
@@ -1382,13 +1448,77 @@
       })
       .join('');
 
-    // Bottom velocity strip
     const dbGb = Number(STATS.profile?.dbSizeGb || 0).toFixed(1);
     document.getElementById('xcVelStrip').innerHTML = `
       <span><strong>${fmtNum(F.checkpointsCount)}</strong> checkpoints</span>
       <span><strong>${R.longestStreakDays}d</strong> streak</span>
       <span><strong>${dbGb} GB</strong> brain</span>
     `;
+  }
+
+  /* =========================================================
+     RENDER RECEIPT CARD (9:16)
+     ========================================================= */
+  function renderReceipt() {
+    const H = STATS.headline;
+    const F = STATS.fleet;
+    const A = STATS.arena;
+    const R = STATS.rhythm;
+    const D = STATS.dna;
+    const AR = STATS.archetype;
+
+    const serialHash = ((H.totalRuns * 2654435761) >>> 0).toString(16).slice(0, 4).toUpperCase();
+    document.getElementById('rcArchBadge').textContent = AR.title.toUpperCase();
+    document.getElementById('rcSerial').textContent = `ORD #T3-${STATS.period?.label || '2026'}-${serialHash}`;
+    document.getElementById('rcHandle').textContent = state.handle
+      ? (state.handle.startsWith('@') ? state.handle : '@' + state.handle)
+      : 'LOCAL · 0 UPLOAD';
+
+    const rows = [
+      ['TOKENS ORCHESTRATED', fmtCompact(H.totalTokens)],
+      ['PROMPT CACHE HIT', `${H.cacheHitRatePct}%`],
+      ['OUTPUT / THINKING', `${fmtCompact(H.outputTokens)} / ${fmtCompact(H.reasoningTokens)}`],
+      ['AGENT RUNS', fmtNum(H.totalRuns)],
+      ['SUBAGENTS DEPLOYED', fmtNum(F.subagentsTotal)],
+      ['GIT WORKTREES', fmtNum(F.worktreeThreads)],
+      ['CHECKPOINTS SAVED', fmtNum(F.checkpointsCount)],
+      ['YOLO FULL-ACCESS', `${D.yoloPct}%`],
+      ['HUMAN LEVERAGE', `${Number(F.leverageRatio || 1).toFixed(1)}×`],
+      ['PEAK HOUR / STREAK', `${fmtHour(R.peakHour)} · ${R.longestStreakDays}d`],
+      ['LOCAL SQLITE BRAIN', `${Number(STATS.profile?.dbSizeGb || 0).toFixed(1)} GB`],
+    ];
+
+    document.getElementById('rcLines').innerHTML = rows
+      .map(([k, v]) => `<div class="rc-row"><span>${esc(k)}</span><span class="rc-dots"></span><span class="rc-val">${esc(v)}</span></div>`)
+      .join('');
+
+    const providers = (A.providers || []).slice(0, 4);
+    document.getElementById('rcTopModel').textContent = A.topModel || 'n/a';
+    document.getElementById('rcArenaBar').innerHTML = providers
+      .map((p) => `<div class="arena-seg" style="width:${Math.max(3, p.sharePct)}%;background:${pColor(p.name)}"></div>`)
+      .join('');
+    document.getElementById('rcArenaLegend').innerHTML = providers
+      .map(
+        (p) => `
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:${pColor(p.name)}"></span>${esc(p.name)}</span>
+          <span class="legend-pct tabular">${p.sharePct}%</span>
+        </div>`
+      )
+      .join('');
+
+    document.getElementById('rcSaved').textContent = `~$${fmtCompact(H.estimatedCacheSavedUsd)}`;
+    document.getElementById('rcQuote').textContent = `“${currentRoast()}”`;
+    document.getElementById('rcCmd').textContent = CONFIG.repoCommand || 'npx skills add V3sr/t3-code-wrapped';
+
+    // Deterministic visual barcode
+    const seed = H.totalRuns + F.subagentsTotal * 7;
+    const bars = [];
+    for (let i = 0; i < 46; i++) {
+      const w = ((seed * (i + 3) + i * 17) % 4 === 0) ? 3.5 : ((seed + i * 11) % 3 === 0 ? 2.2 : 1.2);
+      bars.push(`<div class="rc-bar" style="width:${w}px"></div>`);
+    }
+    document.getElementById('rcBarcode').innerHTML = bars.join('');
   }
 
   /* =========================================================
@@ -1420,7 +1550,6 @@
     ).join('');
 
     const body = document.getElementById('slideBody');
-    // Re-trigger entrance animation cleanly
     body.style.animation = 'none';
     void body.offsetWidth;
     body.style.animation = '';
@@ -1447,7 +1576,7 @@
       const freshW = Math.max(2, 100 - cachedW - outW);
       body.innerHTML = `
         <div class="eyebrow mono">HONEST NON-DOUBLE-COUNTED TOKEN ACCOUNTING</div>
-        <h1 class="slide-h1"><span class="tabular">${fmtCompact(H.totalTokens)}</span> tokens <span class="serif-italic">processed</span>.</h1>
+        <h1 class="slide-h1"><span class="tabular">${fmtCompact(H.totalTokens)}</span> tokens <span class="serif-italic">processed.</span></h1>
         <p class="slide-lead">Roughly <strong>${fmtNum(novels)} full-length novels</strong> of context — with prompt caching absorbing <strong>${H.cacheHitRatePct}%</strong> of your input load.</p>
         <div class="arena-bar" style="height:12px;margin-bottom:14px;">
           <div class="arena-seg" style="width:${cachedW}%;background:var(--accent)"></div>
@@ -1478,7 +1607,7 @@
       const maxM = Math.max(1, ...models.map((m) => m.runs));
       body.innerHTML = `
         <div class="eyebrow mono">${providers.length} PROVIDERS · ${F.crossProviderHandoffs} CROSS-PROVIDER HANDOFFS</div>
-        <h1 class="slide-h1">Your Multi-Model <span class="serif-italic">Arena</span>.</h1>
+        <h1 class="slide-h1">Your Multi-Model <span class="serif-italic">Arena.</span></h1>
         <div class="arena-bar" style="height:11px;margin:6px 0 14px;">
           ${providers.map((p) => `<div class="arena-seg" style="width:${Math.max(3, p.sharePct)}%;background:${pColor(p.name)}"></div>`).join('')}
         </div>
@@ -1500,8 +1629,8 @@
       const delPct = 100 - natPct;
       body.innerHTML = `
         <div class="eyebrow mono">PARALLEL ORCHESTRATION · T3 CODE EXCLUSIVE</div>
-        <h1 class="slide-h1"><span class="tabular">${fmtNum(F.subagentsTotal)}</span> subagents <span class="serif-italic">deployed</span>.</h1>
-        <p class="slide-lead">Every human prompt triggered <strong>${F.leverageRatio}×</strong> agent runs &amp; subagents — splitting <strong>${fmtNum(F.subagentsNative)} native</strong> and <strong>${fmtNum(F.subagentsDelegated)} cross-provider</strong> delegates.</p>
+        <h1 class="slide-h1"><span class="tabular">${fmtNum(F.subagentsTotal)}</span> subagents <span class="serif-italic">deployed.</span></h1>
+        <p class="slide-lead">Every human prompt triggered <strong>${Number(F.leverageRatio || 1).toFixed(1)}×</strong> agent runs &amp; subagents — splitting <strong>${fmtNum(F.subagentsNative)} native</strong> and <strong>${fmtNum(F.subagentsDelegated)} cross-provider</strong> delegates.</p>
         <div class="arena-bar" style="height:10px;margin-bottom:14px;">
           <div class="arena-seg" style="width:${Math.max(4, natPct)}%;background:var(--accent)"></div>
           <div class="arena-seg" style="width:${Math.max(4, delPct)}%;background:var(--accent-3)"></div>
@@ -1529,7 +1658,7 @@
       const parallelMult = R.activeDays ? (R.totalAgentHours / (R.activeDays * 24)).toFixed(1) : '1.0';
       body.innerHTML = `
         <div class="eyebrow mono">${R.activeDays} ACTIVE DAYS · ${R.longestStreakDays}-DAY STREAK · ${parallelMult}× REAL-TIME PARALLELISM</div>
-        <h1 class="slide-h1">Peak flow at <span class="serif-italic">${fmtHour(R.peakHour)}</span>.</h1>
+        <h1 class="slide-h1">Peak flow at <span class="serif-italic">${fmtHour(R.peakHour)}.</span></h1>
         <div class="rhythm-grid">
           <div class="chart-panel">
             <div class="bento-head" style="margin-bottom:2px;">
@@ -1560,13 +1689,13 @@
     } else if (idx === 5) {
       body.innerHTML = `
         <div class="eyebrow mono">BEHAVIORAL TELEMETRY · LOCAL ONLY</div>
-        <h1 class="slide-h1"><span class="tabular">${D.yoloPct}%</span> Full-Access <span class="serif-italic">YOLO</span>.</h1>
+        <h1 class="slide-h1"><span class="tabular">${D.yoloPct}%</span> Full-Access <span class="serif-italic">YOLO.</span></h1>
         <p class="slide-lead">You wrote <strong>${fmtNum(D.humanMessages || D.userMessages)}</strong> human prompts (avg <strong>${fmtNum(D.avgPromptChars)} chars</strong>) and received <strong>${fmtNum(D.assistantMessages)}</strong> assistant responses.</p>
         <div class="kpi-row-4">
           <div class="kpi-card"><div class="kpi-num tabular">${D.politePct}%</div><div class="kpi-sub mono">Said Please/Ty</div></div>
           <div class="kpi-card"><div class="kpi-num tabular">${D.urgentPct}%</div><div class="kpi-sub mono">Fix / Revert</div></div>
           <div class="kpi-card"><div class="kpi-num tabular">${fmtNum(D.maxThreadItems)}</div><div class="kpi-sub mono">Longest Thread</div></div>
-          <div class="kpi-card"><div class="kpi-num tabular">${STATS.profile?.dbSizeGb || 0} GB</div><div class="kpi-sub mono">SQLite Brain</div></div>
+          <div class="kpi-card"><div class="kpi-num tabular">${Number(STATS.profile?.dbSizeGb || 0).toFixed(1)} GB</div><div class="kpi-sub mono">SQLite Brain</div></div>
         </div>
       `;
     } else {
@@ -1576,8 +1705,8 @@
         .join(' · ');
       body.innerHTML = `
         <div class="eyebrow mono">${esc(AR.rarity)} · ARCHETYPE REVEAL</div>
-        <h1 class="slide-h1">${esc(AR.prefix)} <span class="serif-italic">${esc(AR.serifAccent)}</span>.</h1>
-        <p class="slide-lead" style="margin-bottom:8px;">“${esc(AR.tagline)}”</p>
+        <h1 class="slide-h1">${esc(AR.prefix)} <span class="serif-italic">${esc(AR.serifAccent)}.</span></h1>
+        <p class="slide-lead" style="margin-bottom:8px;">“${esc(currentRoast())}”</p>
         <div class="traits-list">
           ${(AR.traits || []).map((t) => `<div class="trait-item"><span class="trait-bullet"></span><span>${esc(t)}</span></div>`).join('')}
         </div>
@@ -1590,7 +1719,6 @@
       if (jump) jump.addEventListener('click', () => setView('card'));
     }
 
-    // Bind progress clicks
     prog.querySelectorAll('.prog-seg').forEach((b) => {
       b.addEventListener('click', () => {
         state.slide = Number(b.dataset.go);
@@ -1600,7 +1728,7 @@
   }
 
   /* =========================================================
-     PURE RETINA CANVAS2D PNG EXPORTER (2400x1350 · ZERO DEPS)
+     SHARED CANVAS HELPERS
      ========================================================= */
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
@@ -1612,29 +1740,13 @@
     ctx.closePath();
   }
 
-  function exportRetinaPng() {
-    const W = 2400, H = 1350;
-    const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-    const T = THEME_CANVAS[state.theme] || THEME_CANVAS['obsidian-rose'];
-    const HS = STATS.headline;
-    const F = STATS.fleet;
-    const A = STATS.arena;
-    const R = STATS.rhythm;
-    const D = STATS.dna;
-    const AR = STATS.archetype;
-
-    // 1. Base background
+  function drawBackdrop(ctx, W, H, T, drift = 0) {
     ctx.fillStyle = T.bg;
     ctx.fillRect(0, 0, W, H);
-
-    // 2. Layered atmospheric mesh gradients
     const blobs = [
-      [W * 0.90, H * 0.08, W * 0.62, T.g1],
-      [W * 0.08, H * 0.94, W * 0.60, T.g2],
-      [W * 0.58, H * 0.54, W * 0.44, T.g3],
+      [W * (0.90 + Math.sin(drift) * 0.05), H * (0.08 + Math.cos(drift) * 0.05), W * 0.62, T.g1],
+      [W * (0.08 + Math.cos(drift) * 0.05), H * (0.94 + Math.sin(drift) * 0.05), W * 0.60, T.g2],
+      [W * (0.58 + Math.sin(drift * 1.3) * 0.04), H * 0.54, W * 0.44, T.g3],
     ];
     for (const [cx, cy, rad, col] of blobs) {
       const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
@@ -1643,217 +1755,163 @@
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
     }
-
-    // 3. Subtle architectural grid
     ctx.strokeStyle = T.light ? 'rgba(17,17,21,0.04)' : 'rgba(255,255,255,0.032)';
-    ctx.lineWidth = 1.5;
-    for (let x = 0; x <= W; x += 84) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 0; y <= H; y += 84) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    ctx.lineWidth = 1.4;
+    const step = Math.round(W / 28);
+    for (let x = 0; x <= W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y <= H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  }
 
-    // 4. Outer framing card glow + hairline
+  /* =========================================================
+     EXPORT 16:9 RETINA PNG (2400x1350)
+     ========================================================= */
+  function exportXCardPng() {
+    const W = 2400, H = 1350;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const T = THEME_CANVAS[state.theme] || THEME_CANVAS['obsidian-rose'];
+    const HS = STATS.headline, F = STATS.fleet, A = STATS.arena, R = STATS.rhythm, D = STATS.dna, AR = STATS.archetype;
+
+    drawBackdrop(ctx, W, H, T);
+
     const pad = 74;
     roundRect(ctx, 28, 28, W - 56, H - 56, 44);
-    ctx.strokeStyle = T.border;
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
+    ctx.strokeStyle = T.border; ctx.lineWidth = 2.5; ctx.stroke();
 
-    // Top specular rim line
     const rimG = ctx.createLinearGradient(120, 28, W - 120, 28);
     rimG.addColorStop(0, 'rgba(255,255,255,0)');
     rimG.addColorStop(0.35, T.accent);
     rimG.addColorStop(0.55, T.light ? 'rgba(17,17,21,0.35)' : 'rgba(255,255,255,0.65)');
     rimG.addColorStop(0.78, T.accent2);
     rimG.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.strokeStyle = rimG;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(120, 28);
-    ctx.lineTo(W - 120, 28);
-    ctx.stroke();
+    ctx.strokeStyle = rimG; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(120, 28); ctx.lineTo(W - 120, 28); ctx.stroke();
 
-    // 5. Header row
     const topY = 94;
     roundRect(ctx, pad, topY, 64, 64, 16);
-    ctx.fillStyle = T.accent;
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '800 30px "JetBrains Mono", monospace';
-    ctx.textBaseline = 'middle';
+    ctx.fillStyle = T.accent; ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 30px "JetBrains Mono", monospace'; ctx.textBaseline = 'middle';
     ctx.fillText('T3', pad + 14, topY + 34);
 
-    ctx.fillStyle = T.ink;
-    ctx.font = '700 30px "JetBrains Mono", monospace';
+    ctx.fillStyle = T.ink; ctx.font = '700 30px "JetBrains Mono", monospace';
     ctx.fillText('T3 CODE WRAPPED', pad + 88, topY + 33);
 
     const yr = STATS.period?.label || '2026';
     roundRect(ctx, pad + 408, topY + 12, 108, 42, 21);
-    ctx.fillStyle = T.panel;
-    ctx.fill();
-    ctx.strokeStyle = T.border;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.fillStyle = T.ink2;
-    ctx.font = '600 24px "JetBrains Mono", monospace';
+    ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = T.ink2; ctx.font = '600 24px "JetBrains Mono", monospace';
     ctx.fillText(yr, pad + 432, topY + 34);
 
-    // Archetype pill top-right
+    if (state.handle) {
+      const hTxt = state.handle.startsWith('@') ? state.handle : '@' + state.handle;
+      ctx.font = '600 24px "JetBrains Mono", monospace';
+      const hw = ctx.measureText(hTxt).width + 40;
+      roundRect(ctx, pad + 534, topY + 12, hw, 42, 21);
+      ctx.fillStyle = T.soft; ctx.fill();
+      ctx.fillStyle = T.ink2;
+      ctx.fillText(hTxt, pad + 554, topY + 34);
+    }
+
     const badgeTxt = AR.title.toUpperCase();
     ctx.font = '700 24px "JetBrains Mono", monospace';
     const bw = ctx.measureText(badgeTxt).width + 58;
     roundRect(ctx, W - pad - bw, topY + 8, bw, 48, 24);
-    ctx.fillStyle = T.pillBg;
-    ctx.fill();
-    ctx.strokeStyle = T.accent;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.fillStyle = T.pillBg; ctx.fill(); ctx.strokeStyle = T.accent; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = T.pillInk;
     ctx.fillText(badgeTxt, W - pad - bw + 29, topY + 33);
 
-    // 6. Left Hero Column
-    const leftX = pad;
-    const leftW = 1010;
-    ctx.fillStyle = T.ink3;
-    ctx.font = '600 24px "JetBrains Mono", monospace';
+    const leftX = pad, leftW = 1010;
+    ctx.fillStyle = T.ink3; ctx.font = '600 24px "JetBrains Mono", monospace';
     ctx.fillText('TOTAL TOKENS ORCHESTRATED', leftX, 246);
 
-    const heroStr = fmtCompact(HS.totalTokens);
     const heroG = ctx.createLinearGradient(0, 275, 0, 470);
-    heroG.addColorStop(0, T.heroTop);
-    heroG.addColorStop(1, T.heroBot);
-    ctx.fillStyle = heroG;
-    ctx.font = '800 186px "Plus Jakarta Sans", -apple-system, sans-serif';
-    ctx.fillText(heroStr, leftX - 6, 376);
+    heroG.addColorStop(0, T.heroTop); heroG.addColorStop(1, T.heroBot);
+    ctx.fillStyle = heroG; ctx.font = '800 186px "Plus Jakarta Sans", -apple-system, sans-serif';
+    ctx.fillText(fmtCompact(HS.totalTokens), leftX - 6, 376);
 
-    ctx.fillStyle = T.ink2;
-    ctx.font = '500 30px "Plus Jakarta Sans", -apple-system, sans-serif';
+    ctx.fillStyle = T.ink2; ctx.font = '500 30px "Plus Jakarta Sans", -apple-system, sans-serif';
     ctx.fillText(
-      `${HS.cacheHitRatePct}% cache hit  ·  ${fmtCompact(HS.outputTokens)} output  ·  ${fmtCompact(HS.reasoningTokens)} thinking`,
-      leftX,
-      504
+      `${HS.cacheHitRatePct}% cache hit  ·  ${fmtCompact(HS.outputTokens)} out  ·  ${fmtCompact(HS.reasoningTokens)} thinking`,
+      leftX, 504
     );
 
-    // 2x2 Stat tiles
     const tiles = [
       [fmtNum(HS.totalRuns), 'AGENT RUNS'],
       [fmtNum(F.subagentsTotal), 'SUBAGENTS'],
       [fmtNum(F.worktreeThreads), 'WORKTREES'],
       [`${D.yoloPct}%`, 'YOLO FULL-ACCESS'],
     ];
-    const tileW = (leftW - 26) / 2;
-    const tileH = 192;
+    const tileW = (leftW - 26) / 2, tileH = 192;
     tiles.forEach(([val, lbl], i) => {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const tx = leftX + col * (tileW + 26);
-      const ty = 582 + row * (tileH + 26);
+      const tx = leftX + (i % 2) * (tileW + 26);
+      const ty = 582 + Math.floor(i / 2) * (tileH + 26);
       roundRect(ctx, tx, ty, tileW, tileH, 26);
-      ctx.fillStyle = T.panel;
-      ctx.fill();
-      ctx.strokeStyle = T.border;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      ctx.fillStyle = T.ink;
-      ctx.font = '800 58px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = T.ink; ctx.font = '800 58px "Plus Jakarta Sans", -apple-system, sans-serif';
       ctx.fillText(val, tx + 32, ty + 78);
-
-      ctx.fillStyle = T.ink3;
-      ctx.font = '600 22px "JetBrains Mono", monospace';
+      ctx.fillStyle = T.ink3; ctx.font = '600 22px "JetBrains Mono", monospace';
       ctx.fillText(lbl, tx + 32, ty + 144);
     });
 
-    // 7. Right Bento Column
-    const rightX = leftX + leftW + 52;
-    const rightW = W - rightX - pad;
-
-    // Bento 1: Multi-Model Arena
+    const rightX = leftX + leftW + 52, rightW = W - rightX - pad;
     const b1Y = 224, b1H = 372;
     roundRect(ctx, rightX, b1Y, rightW, b1H, 30);
-    ctx.fillStyle = T.panel;
-    ctx.fill();
-    ctx.strokeStyle = T.border;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
 
-    ctx.fillStyle = T.ink3;
-    ctx.font = '700 24px "JetBrains Mono", monospace';
+    ctx.fillStyle = T.ink3; ctx.font = '700 24px "JetBrains Mono", monospace';
     ctx.fillText('MULTI-MODEL ARENA', rightX + 38, b1Y + 48);
-
-    ctx.fillStyle = T.ink2;
-    ctx.font = '500 24px "Plus Jakarta Sans", -apple-system, sans-serif';
+    ctx.fillStyle = T.ink2; ctx.font = '500 24px "Plus Jakarta Sans", -apple-system, sans-serif';
     ctx.fillText(
       `${(A.providers || []).length} providers  ·  ${fmtNum(F.crossProviderHandoffs)} handoffs  ·  ${HS.completionRatePct}% completed`,
-      rightX + 38,
-      b1Y + 92
+      rightX + 38, b1Y + 92
     );
 
     const mvp = A.topModel || 'n/a';
     ctx.font = '600 24px "JetBrains Mono", monospace';
     const mw = Math.min(460, ctx.measureText(mvp).width + 44);
     roundRect(ctx, rightX + rightW - 38 - mw, b1Y + 24, mw, 48, 14);
-    ctx.fillStyle = T.soft;
-    ctx.fill();
-    ctx.fillStyle = T.ink;
+    ctx.fillStyle = T.soft; ctx.fill(); ctx.fillStyle = T.ink;
     ctx.fillText(mvp, rightX + rightW - 38 - mw + 22, b1Y + 49);
 
-    // Stacked bar
     const barX = rightX + 38, barY = b1Y + 138, barW = rightW - 76, barH = 28;
     const providers = (A.providers || []).slice(0, 4);
     let curX = barX;
-    providers.forEach((p, idx) => {
+    providers.forEach((p) => {
       const segW = Math.max(24, (p.sharePct / 100) * (barW - (providers.length - 1) * 8));
       roundRect(ctx, curX, barY, Math.min(segW, barX + barW - curX), barH, 14);
-      ctx.fillStyle = pColor(p.name);
-      ctx.fill();
+      ctx.fillStyle = pColor(p.name); ctx.fill();
       curX += segW + 8;
     });
 
-    // 2x2 Provider Legend
     providers.forEach((p, idx) => {
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const lx = barX + col * (barW / 2 + 12);
-      const ly = b1Y + 224 + row * 68;
-      ctx.beginPath();
-      ctx.arc(lx + 11, ly, 10, 0, Math.PI * 2);
-      ctx.fillStyle = pColor(p.name);
-      ctx.fill();
-      ctx.fillStyle = T.ink2;
-      ctx.font = '500 30px "Plus Jakarta Sans", -apple-system, sans-serif';
+      const lx = barX + (idx % 2) * (barW / 2 + 12);
+      const ly = b1Y + 224 + Math.floor(idx / 2) * 68;
+      ctx.beginPath(); ctx.arc(lx + 11, ly, 10, 0, Math.PI * 2); ctx.fillStyle = pColor(p.name); ctx.fill();
+      ctx.fillStyle = T.ink2; ctx.font = '500 30px "Plus Jakarta Sans", -apple-system, sans-serif';
       ctx.fillText(p.name, lx + 34, ly + 1);
-      ctx.fillStyle = T.ink;
-      ctx.font = '700 30px "JetBrains Mono", monospace';
+      ctx.fillStyle = T.ink; ctx.font = '700 30px "JetBrains Mono", monospace';
       const pctS = `${p.sharePct}%`;
-      const pw = ctx.measureText(pctS).width;
-      ctx.fillText(pctS, lx + barW / 2 - 28 - pw, ly + 1);
+      ctx.fillText(pctS, lx + barW / 2 - 28 - ctx.measureText(pctS).width, ly + 1);
     });
 
-    // Bento 2: 24h Cadence
     const b2Y = b1Y + b1H + 34, b2H = 362;
     roundRect(ctx, rightX, b2Y, rightW, b2H, 30);
-    ctx.fillStyle = T.panel;
-    ctx.fill();
-    ctx.strokeStyle = T.border;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
 
-    ctx.fillStyle = T.ink3;
-    ctx.font = '700 24px "JetBrains Mono", monospace';
+    ctx.fillStyle = T.ink3; ctx.font = '700 24px "JetBrains Mono", monospace';
     ctx.fillText(`24H CADENCE · PEAK ${fmtHour(R.peakHour)}`, rightX + 38, b2Y + 52);
 
     const levTxt = `${Number(F.leverageRatio || 1).toFixed(1)}× LEVERAGE`;
     ctx.font = '600 24px "JetBrains Mono", monospace';
     const lw = ctx.measureText(levTxt).width + 44;
     roundRect(ctx, rightX + rightW - 38 - lw, b2Y + 26, lw, 48, 14);
-    ctx.fillStyle = T.soft;
-    ctx.fill();
-    ctx.fillStyle = T.ink;
+    ctx.fillStyle = T.soft; ctx.fill(); ctx.fillStyle = T.ink;
     ctx.fillText(levTxt, rightX + rightW - 38 - lw + 22, b2Y + 51);
 
     const hours = R.hourBuckets || new Array(24).fill(0);
     const maxHr = Math.max(1, ...hours);
-    const spX = rightX + 38, spW = rightW - 76, spBase = b2Y + 252, spMaxH = 148;
-    const gap = 10;
+    const spX = rightX + 38, spW = rightW - 76, spBase = b2Y + 252, spMaxH = 148, gap = 10;
     const colW = (spW - gap * 23) / 24;
     hours.forEach((v, i) => {
       const pct = Math.max(0.08, v / maxHr);
@@ -1863,100 +1921,462 @@
       ctx.fill();
     });
 
-    ctx.strokeStyle = T.soft;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(spX, b2Y + 284);
-    ctx.lineTo(spX + spW, b2Y + 284);
-    ctx.stroke();
+    ctx.strokeStyle = T.soft; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(spX, b2Y + 284); ctx.lineTo(spX + spW, b2Y + 284); ctx.stroke();
 
-    ctx.fillStyle = T.ink2;
-    ctx.font = '600 24px "JetBrains Mono", monospace';
+    ctx.fillStyle = T.ink2; ctx.font = '600 24px "JetBrains Mono", monospace';
     ctx.fillText(`${fmtNum(F.checkpointsCount)} checkpoints`, spX, b2Y + 324);
-    const streakTxt = `${R.longestStreakDays}d streak`;
-    ctx.fillText(streakTxt, spX + spW * 0.45, b2Y + 324);
+    ctx.fillText(`${R.longestStreakDays}d streak`, spX + spW * 0.46, b2Y + 324);
     const dbTxt = `${Number(STATS.profile?.dbSizeGb || 0).toFixed(1)} GB brain`;
-    const dbW = ctx.measureText(dbTxt).width;
-    ctx.fillText(dbTxt, spX + spW - dbW, b2Y + 324);
+    ctx.fillText(dbTxt, spX + spW - ctx.measureText(dbTxt).width, b2Y + 324);
 
-    // 8. Footer Strip
     const footY = H - 156;
-    ctx.strokeStyle = T.soft;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(pad, footY);
-    ctx.lineTo(W - pad, footY);
-    ctx.stroke();
+    ctx.strokeStyle = T.soft; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(pad, footY); ctx.lineTo(W - pad, footY); ctx.stroke();
 
-    ctx.fillStyle = T.ink2;
-    ctx.font = 'italic 44px "Instrument Serif", Georgia, serif';
-    ctx.fillText(`“${AR.tagline}”`, pad, footY + 62);
+    ctx.fillStyle = T.ink2; ctx.font = 'italic 42px "Instrument Serif", Georgia, serif';
+    ctx.fillText(`“${currentRoast()}”`, pad, footY + 62);
 
-    const cmd = CONFIG.repoCommand || 'npx skills add t3-code-wrapped';
-    ctx.font = '600 24px "JetBrains Mono", monospace';
+    const cmd = CONFIG.repoCommand || 'npx skills add V3sr/t3-code-wrapped';
+    ctx.font = '600 23px "JetBrains Mono", monospace';
     const cw = ctx.measureText(cmd).width + 52;
     roundRect(ctx, W - pad - cw, footY + 32, cw, 58, 16);
-    ctx.fillStyle = T.panel;
-    ctx.fill();
-    ctx.strokeStyle = T.border;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = T.ink;
     ctx.fillText(cmd, W - pad - cw + 26, footY + 62);
 
-    // Trigger PNG download
-    const url = canvas.toDataURL('image/png');
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `t3-code-wrapped-${yr}-${state.theme}.png`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    downloadCanvas(canvas, `t3-code-wrapped-${yr}-${state.theme}.png`);
     showToast(`Exported 2400×1350 PNG (${state.theme})`);
   }
 
+  /* =========================================================
+     EXPORT 9:16 RECEIPT RETINA PNG (1080x1920)
+     ========================================================= */
+  function exportReceiptPng() {
+    const W = 1080, H = 1920;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const T = THEME_CANVAS[state.theme] || THEME_CANVAS['obsidian-rose'];
+    const HS = STATS.headline, F = STATS.fleet, A = STATS.arena, R = STATS.rhythm, D = STATS.dna, AR = STATS.archetype;
+
+    drawBackdrop(ctx, W, H, T);
+    const pad = 82;
+    roundRect(ctx, 36, 36, W - 72, H - 72, 48);
+    ctx.strokeStyle = T.border; ctx.lineWidth = 2.5; ctx.stroke();
+
+    ctx.textBaseline = 'middle';
+    // Top Brand
+    roundRect(ctx, W / 2 - 210, 108, 60, 60, 14);
+    ctx.fillStyle = T.accent; ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '800 28px "JetBrains Mono", monospace';
+    ctx.fillText('T3', W / 2 - 197, 139);
+    ctx.fillStyle = T.ink; ctx.font = '700 32px "JetBrains Mono", monospace';
+    ctx.fillText('T3 CODE RECEIPT', W / 2 - 130, 139);
+
+    // Archetype pill
+    const badge = AR.title.toUpperCase();
+    ctx.font = '700 24px "JetBrains Mono", monospace';
+    const bw = ctx.measureText(badge).width + 64;
+    roundRect(ctx, (W - bw) / 2, 194, bw, 52, 26);
+    ctx.fillStyle = T.pillBg; ctx.fill(); ctx.strokeStyle = T.accent; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = T.pillInk;
+    ctx.fillText(badge, (W - bw) / 2 + 32, 221);
+
+    function dashRule(y) {
+      ctx.save(); ctx.setLineDash([10, 10]); ctx.strokeStyle = T.border; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke(); ctx.restore();
+    }
+
+    dashRule(284);
+    const yr = STATS.period?.label || '2026';
+    const hash = ((HS.totalRuns * 2654435761) >>> 0).toString(16).slice(0, 4).toUpperCase();
+    ctx.fillStyle = T.ink3; ctx.font = '600 22px "JetBrains Mono", monospace';
+    ctx.fillText(`ORD #T3-${yr}-${hash}`, pad, 322);
+    const rightMeta = state.handle ? (state.handle.startsWith('@') ? state.handle : '@' + state.handle) : 'LOCAL · 0 UPLOAD';
+    ctx.fillText(rightMeta, W - pad - ctx.measureText(rightMeta).width, 322);
+    dashRule(360);
+
+    const rows = [
+      ['TOKENS ORCHESTRATED', fmtCompact(HS.totalTokens)],
+      ['PROMPT CACHE HIT', `${HS.cacheHitRatePct}%`],
+      ['OUTPUT / THINKING', `${fmtCompact(HS.outputTokens)} / ${fmtCompact(HS.reasoningTokens)}`],
+      ['AGENT RUNS', fmtNum(HS.totalRuns)],
+      ['SUBAGENTS DEPLOYED', fmtNum(F.subagentsTotal)],
+      ['GIT WORKTREES', fmtNum(F.worktreeThreads)],
+      ['CHECKPOINTS SAVED', fmtNum(F.checkpointsCount)],
+      ['YOLO FULL-ACCESS', `${D.yoloPct}%`],
+      ['HUMAN LEVERAGE', `${Number(F.leverageRatio || 1).toFixed(1)}×`],
+      ['PEAK HOUR / STREAK', `${fmtHour(R.peakHour)} · ${R.longestStreakDays}d`],
+      ['LOCAL SQLITE BRAIN', `${Number(STATS.profile?.dbSizeGb || 0).toFixed(1)} GB`],
+    ];
+    let y = 422;
+    rows.forEach(([k, v]) => {
+      ctx.fillStyle = T.ink2; ctx.font = '500 26px "JetBrains Mono", monospace';
+      ctx.fillText(k, pad, y);
+      ctx.fillStyle = T.ink; ctx.font = '700 28px "JetBrains Mono", monospace';
+      const vw = ctx.measureText(v).width;
+      ctx.fillText(v, W - pad - vw, y);
+      y += 66;
+    });
+
+    dashRule(y + 12);
+    y += 58;
+    ctx.fillStyle = T.ink3; ctx.font = '600 22px "JetBrains Mono", monospace';
+    ctx.fillText('MULTI-MODEL SPLIT', pad, y);
+    const mvp = A.topModel || 'n/a';
+    ctx.fillStyle = T.ink;
+    ctx.fillText(mvp, W - pad - ctx.measureText(mvp).width, y);
+
+    const providers = (A.providers || []).slice(0, 4);
+    let curX = pad; const barW = W - pad * 2;
+    providers.forEach((p) => {
+      const segW = Math.max(24, (p.sharePct / 100) * (barW - (providers.length - 1) * 8));
+      roundRect(ctx, curX, y + 36, Math.min(segW, pad + barW - curX), 26, 13);
+      ctx.fillStyle = pColor(p.name); ctx.fill();
+      curX += segW + 8;
+    });
+
+    providers.forEach((p, i) => {
+      const lx = pad + (i % 2) * (barW / 2 + 18);
+      const ly = y + 104 + Math.floor(i / 2) * 52;
+      ctx.beginPath(); ctx.arc(lx + 10, ly, 9, 0, Math.PI * 2); ctx.fillStyle = pColor(p.name); ctx.fill();
+      ctx.fillStyle = T.ink2; ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(p.name, lx + 30, ly);
+      ctx.fillStyle = T.ink; ctx.font = '700 26px "JetBrains Mono", monospace';
+      const ps = `${p.sharePct}%`;
+      ctx.fillText(ps, lx + barW / 2 - 30 - ctx.measureText(ps).width, ly);
+    });
+
+    y += 224;
+    dashRule(y);
+    y += 56;
+    ctx.fillStyle = T.ink; ctx.font = '800 30px "JetBrains Mono", monospace';
+    ctx.fillText('EST. CACHE SAVINGS', pad, y);
+    const sav = `~$${fmtCompact(HS.estimatedCacheSavedUsd)}`;
+    ctx.fillStyle = T.accent; ctx.font = '800 38px "JetBrains Mono", monospace';
+    ctx.fillText(sav, W - pad - ctx.measureText(sav).width, y);
+
+    // Quote wrapped nicely
+    y += 88;
+    ctx.fillStyle = T.ink2; ctx.font = 'italic 38px "Instrument Serif", Georgia, serif';
+    const q = `“${currentRoast()}”`;
+    const words = q.split(' ');
+    let line = ''; const lines = [];
+    for (const w of words) {
+      const test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > W - pad * 2) { lines.push(line); line = w; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    lines.slice(0, 2).forEach((ln, idx) => {
+      ctx.fillText(ln, (W - ctx.measureText(ln).width) / 2, y + idx * 46);
+    });
+
+    // Barcode
+    const bcY = H - 252;
+    const seed = HS.totalRuns + F.subagentsTotal * 7;
+    let bx = pad + 80;
+    ctx.fillStyle = T.ink;
+    for (let i = 0; i < 62 && bx < W - pad - 80; i++) {
+      const w = ((seed * (i + 3) + i * 17) % 4 === 0) ? 10 : ((seed + i * 11) % 3 === 0 ? 6 : 3);
+      ctx.fillRect(bx, bcY, w, 74);
+      bx += w + 5;
+    }
+
+    const cmd = CONFIG.repoCommand || 'npx skills add V3sr/t3-code-wrapped';
+    ctx.font = '600 24px "JetBrains Mono", monospace';
+    const cw = ctx.measureText(cmd).width + 54;
+    roundRect(ctx, (W - cw) / 2, H - 144, cw, 56, 16);
+    ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = T.ink;
+    ctx.fillText(cmd, (W - cw) / 2 + 27, H - 116);
+
+    downloadCanvas(canvas, `t3-code-receipt-${yr}-${state.theme}.png`);
+    showToast(`Exported 1080×1920 Receipt PNG`);
+  }
+
+  function downloadCanvas(canvas, filename) {
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  /* =========================================================
+     10-SECOND ANIMATED X REEL RECORDER (60fps 1280x720 WebM)
+     ========================================================= */
+  function easeOutCubic(t) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3); }
+
+  function drawReelFrame(ctx, W, H, elapsedMs) {
+    const T = THEME_CANVAS[state.theme] || THEME_CANVAS['obsidian-rose'];
+    const HS = STATS.headline, F = STATS.fleet, A = STATS.arena, D = STATS.dna, AR = STATS.archetype;
+    const sec = elapsedMs / 1000;
+
+    drawBackdrop(ctx, W, H, T, sec * 0.7);
+    roundRect(ctx, 18, 18, W - 36, H - 36, 26);
+    ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+
+    // Progress bar at top
+    const pctTotal = Math.min(1, sec / 10);
+    roundRect(ctx, 48, 38, W - 96, 5, 3);
+    ctx.fillStyle = T.soft; ctx.fill();
+    roundRect(ctx, 48, 38, (W - 96) * pctTotal, 5, 3);
+    ctx.fillStyle = T.accent; ctx.fill();
+
+    ctx.textBaseline = 'middle';
+
+    // Scene 1: 0.0 - 2.0s Cover
+    if (sec < 2.0) {
+      const p = easeOutCubic(sec / 0.8);
+      ctx.globalAlpha = p;
+      roundRect(ctx, W / 2 - 42, 165 - (1 - p) * 18, 84, 84, 22);
+      ctx.fillStyle = T.accent; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 38px "JetBrains Mono", monospace';
+      ctx.fillText('T3', W / 2 - 22, 209 - (1 - p) * 18);
+
+      const t1 = `YOUR ${STATS.period?.label || '2026'} IN T3 CODE`;
+      ctx.fillStyle = T.ink3; ctx.font = '700 20px "JetBrains Mono", monospace';
+      ctx.fillText(t1, (W - ctx.measureText(t1).width) / 2, 300);
+
+      const h1 = 'T3 Code Wrapped.';
+      ctx.fillStyle = T.ink; ctx.font = '800 84px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(h1, (W - ctx.measureText(h1).width) / 2, 388 + (1 - p) * 20);
+
+      const sub = `${fmtNum(HS.totalThreads)} threads  ·  ${fmtNum(HS.totalRuns)} runs  ·  ${(A.providers || []).length} AI providers`;
+      ctx.fillStyle = T.ink2; ctx.font = '500 26px "JetBrains Mono", monospace';
+      ctx.fillText(sub, (W - ctx.measureText(sub).width) / 2, 474);
+      ctx.globalAlpha = 1;
+    }
+    // Scene 2: 2.0 - 4.2s Token Furnace Odometer
+    else if (sec < 4.2) {
+      const local = sec - 2.0;
+      const p = easeOutCubic(local / 1.15);
+      const curTok = Math.round(HS.totalTokens * p);
+      const eye = '01 / TOTAL TOKENS ORCHESTRATED';
+      ctx.fillStyle = T.accent; ctx.font = '700 18px "JetBrains Mono", monospace';
+      ctx.fillText(eye, (W - ctx.measureText(eye).width) / 2, 178);
+
+      const num = fmtCompact(curTok);
+      const g = ctx.createLinearGradient(0, 230, 0, 410);
+      g.addColorStop(0, T.heroTop); g.addColorStop(1, T.heroBot);
+      ctx.fillStyle = g; ctx.font = '800 168px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(num, (W - ctx.measureText(num).width) / 2, 336);
+
+      const sub = `${HS.cacheHitRatePct}% prompt cache hit  ·  ${fmtCompact(HS.outputTokens)} output  ·  ${fmtCompact(HS.reasoningTokens)} thinking`;
+      ctx.fillStyle = T.ink2; ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(sub, (W - ctx.measureText(sub).width) / 2, 472);
+
+      const sav = `~$${fmtCompact(HS.estimatedCacheSavedUsd)} estimated savings from prompt caching`;
+      ctx.fillStyle = T.ink3; ctx.font = '600 19px "JetBrains Mono", monospace';
+      ctx.fillText(sav, (W - ctx.measureText(sav).width) / 2, 534);
+    }
+    // Scene 3: 4.2 - 6.4s Multi-Model Arena Race
+    else if (sec < 6.4) {
+      const p = easeOutCubic((sec - 4.2) / 0.95);
+      const pad = 110;
+      ctx.fillStyle = T.accent; ctx.font = '700 18px "JetBrains Mono", monospace';
+      ctx.fillText('02 / MULTI-MODEL ARENA', pad, 130);
+      ctx.fillStyle = T.ink; ctx.font = '800 54px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`#1 MVP: ${A.topModel || 'n/a'}`, pad, 198);
+
+      const providers = (A.providers || []).slice(0, 4);
+      const maxP = Math.max(1, ...providers.map((x) => x.sharePct));
+      providers.forEach((pr, idx) => {
+        const y = 290 + idx * 88;
+        ctx.fillStyle = T.ink; ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(pr.name, pad, y);
+        const trackX = pad + 180, trackW = W - pad * 2 - 290;
+        roundRect(ctx, trackX, y - 16, trackW, 32, 16);
+        ctx.fillStyle = T.soft; ctx.fill();
+        const fillW = Math.max(24, (pr.sharePct / maxP) * trackW * p);
+        roundRect(ctx, trackX, y - 16, fillW, 32, 16);
+        ctx.fillStyle = pColor(pr.name); ctx.fill();
+        ctx.fillStyle = T.ink; ctx.font = '700 24px "JetBrains Mono", monospace';
+        ctx.fillText(`${(pr.sharePct * p).toFixed(1)}%`, trackX + trackW + 24, y);
+      });
+    }
+    // Scene 4: 6.4 - 8.2s Agent Fleet Burst
+    else if (sec < 8.2) {
+      const p = easeOutCubic((sec - 6.4) / 0.75);
+      const pad = 96;
+      ctx.fillStyle = T.accent; ctx.font = '700 18px "JetBrains Mono", monospace';
+      ctx.fillText('03 / THE AGENT FLEET', pad, 126);
+      ctx.fillStyle = T.ink; ctx.font = '800 52px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`${Number(F.leverageRatio || 1).toFixed(1)}× Human-to-Agent Leverage`, pad, 192);
+
+      const cards = [
+        [fmtNum(Math.round(F.subagentsTotal * p)), 'SUBAGENTS DEPLOYED'],
+        [fmtNum(Math.round(F.worktreeThreads * p)), 'GIT WORKTREES'],
+        [fmtNum(Math.round(F.checkpointsCount * p)), 'CHECKPOINTS SAVED'],
+        [`${(D.yoloPct * p).toFixed(1)}%`, 'YOLO FULL-ACCESS'],
+      ];
+      const cw = (W - pad * 2 - 28) / 2, ch = 172;
+      cards.forEach(([v, l], i) => {
+        const cx = pad + (i % 2) * (cw + 28);
+        const cy = 264 + Math.floor(i / 2) * (ch + 24);
+        roundRect(ctx, cx, cy, cw, ch, 22);
+        ctx.fillStyle = T.panel; ctx.fill(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = T.ink; ctx.font = '800 62px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(v, cx + 30, cy + 72);
+        ctx.fillStyle = T.ink3; ctx.font = '600 18px "JetBrains Mono", monospace';
+        ctx.fillText(l, cx + 30, cy + 132);
+      });
+    }
+    // Scene 5: 8.2 - 10.0s Archetype Finale + Viral Loop
+    else {
+      const p = easeOutCubic((sec - 8.2) / 0.65);
+      ctx.globalAlpha = p;
+      const rar = `${AR.rarity}  ·  ${STATS.period?.label || '2026'}`;
+      ctx.fillStyle = T.accent; ctx.font = '700 19px "JetBrains Mono", monospace';
+      ctx.fillText(rar, (W - ctx.measureText(rar).width) / 2, 184);
+
+      const title = AR.title;
+      const g = ctx.createLinearGradient(0, 230, 0, 360);
+      g.addColorStop(0, T.heroTop); g.addColorStop(1, T.heroBot);
+      ctx.fillStyle = g; ctx.font = '800 94px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(title, (W - ctx.measureText(title).width) / 2, 294);
+
+      const quote = `“${currentRoast()}”`;
+      ctx.fillStyle = T.ink2; ctx.font = 'italic 36px "Instrument Serif", Georgia, serif';
+      ctx.fillText(quote, (W - ctx.measureText(quote).width) / 2, 396);
+
+      const cmd = CONFIG.repoCommand || 'npx skills add V3sr/t3-code-wrapped';
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      const cw = ctx.measureText(cmd).width + 64;
+      roundRect(ctx, (W - cw) / 2, 492, cw, 58, 16);
+      ctx.fillStyle = T.pillBg; ctx.fill(); ctx.strokeStyle = T.accent; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = T.pillInk;
+      ctx.fillText(cmd, (W - cw) / 2 + 32, 522);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function startReelExport() {
+    if (state.view !== 'card') setView('card');
+    if (state.reelAbort) state.reelAbort();
+
+    const overlay = document.getElementById('reelOverlay');
+    const canvas = document.getElementById('reelCanvas');
+    const statusEl = document.getElementById('reelStatus');
+    const ctx = canvas.getContext('2d');
+    overlay.classList.remove('hidden');
+
+    let recorder = null;
+    const chunks = [];
+    let canRecord = typeof MediaRecorder !== 'undefined' && typeof canvas.captureStream === 'function';
+    if (canRecord) {
+      try {
+        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+          ? 'video/webm;codecs=vp9'
+          : 'video/webm';
+        const stream = canvas.captureStream(60);
+        recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+        recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        recorder.start();
+      } catch (_) {
+        canRecord = false;
+      }
+    }
+
+    const startTs = performance.now();
+    const DURATION = 10000;
+    let rafId = 0;
+    let stopped = false;
+
+    function finish(download) {
+      if (stopped) return;
+      stopped = true;
+      cancelAnimationFrame(rafId);
+      state.reelAbort = null;
+      if (recorder && recorder.state !== 'inactive') {
+        recorder.onstop = () => {
+          if (download && chunks.length) {
+            const blob = new Blob(chunks, { type: 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `t3-code-wrapped-${STATS.period?.label || '2026'}-${state.theme}.webm`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            showToast('Exported 10s 60fps X Reel (.webm)');
+          }
+          overlay.classList.add('hidden');
+        };
+        recorder.stop();
+      } else {
+        overlay.classList.add('hidden');
+        if (download) showToast('Previewed 10s Reel (open in Chrome/Edge to save WebM)');
+      }
+    }
+
+    state.reelAbort = () => finish(false);
+
+    function tick(now) {
+      if (stopped) return;
+      const elapsed = now - startTs;
+      drawReelFrame(ctx, canvas.width, canvas.height, Math.min(elapsed, DURATION));
+      statusEl.textContent = `${canRecord ? 'REC' : 'PLAY'} ${(Math.min(elapsed, DURATION) / 1000).toFixed(1)}s / 10.0s`;
+      if (elapsed >= DURATION) {
+        finish(true);
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* =========================================================
+     COPY X POST
+     ========================================================= */
   function copyTweet() {
-    const H = STATS.headline;
-    const F = STATS.fleet;
-    const A = STATS.arena;
-    const D = STATS.dna;
-    const AR = STATS.archetype;
-    const split = (A.providers || [])
-      .slice(0, 4)
-      .map((p) => `${p.name} ${p.sharePct}%`)
-      .join(' · ');
+    const H = STATS.headline, F = STATS.fleet, A = STATS.arena, D = STATS.dna, AR = STATS.archetype;
+    const split = (A.providers || []).slice(0, 4).map((p) => `${p.name} ${p.sharePct}%`).join(' · ');
     const tweet = [
       `My ${STATS.period?.label || '2026'} T3 Code Wrapped — "${AR.title}"`,
+      `“${currentRoast()}”`,
       ``,
       `• ${fmtCompact(H.totalTokens)} tokens (${H.cacheHitRatePct}% cache hit)`,
       `• ${fmtNum(H.totalRuns)} runs · ${fmtNum(F.subagentsTotal)} subagents · ${fmtNum(F.worktreeThreads)} worktrees`,
       `• Model split: ${split}`,
-      `• ${D.yoloPct}% full-access YOLO mode`,
+      `• ${D.yoloPct}% full-access YOLO · ${Number(F.leverageRatio || 1).toFixed(1)}× agent leverage`,
       ``,
       `100% local, zero data uploaded. Generate yours:`,
-      CONFIG.repoCommand || 'npx skills add t3-code-wrapped',
+      CONFIG.repoCommand || 'npx skills add V3sr/t3-code-wrapped',
     ].join('\n');
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(tweet).then(
         () => showToast('Copied X post to clipboard!'),
-        () => showToast('Clipboard blocked in preview — open HTML locally to copy')
+        () => showToast('Clipboard blocked in preview — open HTML locally')
       );
     } else {
-      showToast('Open HTML locally to copy to clipboard');
+      showToast('Open HTML locally to copy');
     }
   }
 
   /* =========================================================
-     CONTROLS & EVENT BINDING
+     CONTROLS & BINDING
      ========================================================= */
   function setView(v) {
+    if (state.reelAbort) state.reelAbort();
     state.view = v;
     document.getElementById('viewCard').classList.toggle('hidden', v !== 'card');
+    document.getElementById('viewReceipt').classList.toggle('hidden', v !== 'receipt');
     document.getElementById('viewDeck').classList.toggle('hidden', v !== 'deck');
     document.getElementById('btnViewCard').classList.toggle('active', v === 'card');
+    document.getElementById('btnViewReceipt').classList.toggle('active', v === 'receipt');
     document.getElementById('btnViewDeck').classList.toggle('active', v === 'deck');
+
+    const pngBtn = document.getElementById('btnExportPng');
+    pngBtn.textContent = v === 'receipt' ? 'Export 1080×1920 PNG' : 'Export 2400×1350 PNG';
+
     if (v === 'deck') renderSlide();
+    else if (v === 'receipt') renderReceipt();
     else renderXCard();
   }
 
@@ -1967,20 +2387,44 @@
       p.classList.toggle('active', p.dataset.theme === t);
     });
     renderXCard();
+    renderReceipt();
     if (state.view === 'deck') renderSlide();
   }
 
   document.getElementById('btnViewCard').addEventListener('click', () => setView('card'));
+  document.getElementById('btnViewReceipt').addEventListener('click', () => setView('receipt'));
   document.getElementById('btnViewDeck').addEventListener('click', () => setView('deck'));
-  document.querySelectorAll('.theme-pill').forEach((p) => {
-    p.addEventListener('click', () => setTheme(p.dataset.theme));
+  document.querySelectorAll('.theme-pill').forEach((p) => p.addEventListener('click', () => setTheme(p.dataset.theme)));
+
+  document.getElementById('btnExportPng').addEventListener('click', () => {
+    if (state.view === 'receipt') exportReceiptPng();
+    else exportXCardPng();
   });
-  document.getElementById('btnExportPng').addEventListener('click', exportRetinaPng);
+  document.getElementById('btnExportReel').addEventListener('click', startReelExport);
+  document.getElementById('btnStopReel').addEventListener('click', () => { if (state.reelAbort) state.reelAbort(); });
+
+  document.getElementById('btnShuffleRoast').addEventListener('click', () => {
+    state.roastIdx = (state.roastIdx + 1) % ROASTS.length;
+    renderXCard();
+    renderReceipt();
+    if (state.view === 'deck') renderSlide();
+    showToast(`Roast ${state.roastIdx + 1}/${ROASTS.length}`);
+  });
+
   document.getElementById('btnCopyTweet').addEventListener('click', copyTweet);
+
+  const handleInput = document.getElementById('inputHandle');
+  handleInput.value = state.handle;
+  handleInput.addEventListener('input', (e) => {
+    state.handle = e.target.value.trim();
+    renderXCard();
+    renderReceipt();
+  });
+
   document.getElementById('btnPrivacy').addEventListener('click', () => {
     state.privacySafe = !state.privacySafe;
-    document.getElementById('btnPrivacy').textContent = state.privacySafe ? 'Privacy: Safe for X' : 'Privacy: Showing Projects';
-    showToast(state.privacySafe ? 'Project names redacted for X' : 'Showing project names locally');
+    document.getElementById('btnPrivacy').textContent = state.privacySafe ? 'Safe for X' : 'Projects Shown';
+    showToast(state.privacySafe ? 'Project names redacted' : 'Showing project names locally');
     if (state.view === 'deck') renderSlide();
   });
 
@@ -1994,6 +2438,7 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    if (document.activeElement === handleInput) return;
     if (state.view !== 'deck') return;
     if (e.key === 'ArrowRight' || e.key === ' ') {
       e.preventDefault();
@@ -2006,7 +2451,9 @@
     }
   });
 
-  // Initial mount
+  // Expose deterministic helper for headless asset generation if needed
+  window.__t3w = { setView, setTheme, drawReelFrame };
+
   setTheme(state.theme);
   setView(state.view);
 })();

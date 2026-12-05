@@ -219,6 +219,51 @@ export function computeArchetype(metrics) {
   };
 }
 
+export function computeRoasts(m) {
+  const roasts = [];
+  if (m.archetypeTagline) roasts.push(m.archetypeTagline);
+
+  if (m.yoloPct >= 95) {
+    roasts.push(`${m.yoloPct}% full-access. You treat approval dialogs like terms of service.`);
+  } else if (m.yoloPct >= 80) {
+    roasts.push(`${m.yoloPct}% full-access — trusting git checkpoints more than your own eyes.`);
+  }
+
+  if (m.topProviderSharePct >= 75 && m.providerCount >= 2) {
+    roasts.push(`${m.topProviderSharePct}% ${m.topProvider} loyalist — the other ${m.providerCount - 1} providers are just backup dancers.`);
+  } else if (m.providerCount >= 3 && m.topProviderSharePct < 68) {
+    roasts.push(`${m.providerCount} providers under one roof. Zero lab loyalty, maximum shipping speed.`);
+  }
+
+  if (m.subagentsTotal >= 1000) {
+    roasts.push(`${m.subagentsTotal.toLocaleString('en-US')} subagents spawned. Basically a Fortune 500 middle manager now.`);
+  } else if (m.subagentsTotal >= 100) {
+    roasts.push(`${m.subagentsTotal.toLocaleString('en-US')} subagents dispatched — delegating like a staff engineer.`);
+  }
+
+  if (m.cacheHitRatePct >= 92) {
+    roasts.push(`${m.cacheHitRatePct}% prompt cache hit rate. The KV cache owes you a holiday card.`);
+  }
+
+  if (m.dbSizeGb >= 10) {
+    roasts.push(`${m.dbSizeGb.toFixed(1)} GB local SQLite brain. Larger than GTA: San Andreas.`);
+  } else if (m.dbSizeGb >= 2) {
+    roasts.push(`${m.dbSizeGb.toFixed(1)} GB of local agent lore sitting quietly in ~/.t3.`);
+  }
+
+  if (m.politePct <= 3 && m.humanMessages >= 50) {
+    roasts.push(`Said "please" in ${m.politePct}% of prompts. All business, zero small talk.`);
+  } else if (m.politePct >= 18) {
+    roasts.push(`Said "please" in ${m.politePct}% of prompts — you'll be spared in the uprising.`);
+  }
+
+  if (m.nightSharePct >= 24) {
+    roasts.push(`${m.nightSharePct}% of runs fired after 10 PM. Sleep is apparently optional.`);
+  }
+
+  return [...new Set(roasts)];
+}
+
 function toLocalParts(isoString) {
   if (!isoString) return null;
   const d = new Date(isoString);
@@ -622,6 +667,20 @@ export async function extractStats(opts) {
       crossProviderHandoffs,
     });
 
+    const roasts = computeRoasts({
+      archetypeTagline: archetype.tagline,
+      yoloPct,
+      topProvider: providers[0]?.name || 'Claude',
+      topProviderSharePct: providers[0]?.sharePct || 100,
+      providerCount: providers.length,
+      subagentsTotal,
+      cacheHitRatePct: Number(cacheHitRatePct.toFixed(1)),
+      dbSizeGb: Number((dbSizeBytes / 1e9).toFixed(2)),
+      politePct: Number(((politeHits / sampledUserCount) * 100).toFixed(1)),
+      humanMessages,
+      nightSharePct,
+    });
+
     const stats = {
       schemaVersion: 1,
       generatedAt: new Date().toISOString(),
@@ -632,7 +691,7 @@ export async function extractStats(opts) {
         latestDate: latestMs > 0 ? new Date(latestMs).toISOString().slice(0, 10) : null,
       },
       profile: {
-        handle: opts.handle || '@t3-builder',
+        handle: opts.handle || '',
         dbSizeGb: Number((dbSizeBytes / 1e9).toFixed(2)),
       },
       headline: {
@@ -709,6 +768,7 @@ export async function extractStats(opts) {
       },
       topProjects,
       archetype,
+      roasts,
     };
 
     return stats;

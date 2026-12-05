@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax check Node scripts
+        run: |
+          node --check scripts/cli.mjs
+          node --check scripts/extract.mjs
+          node --check scripts/render.mjs
+
+      - name: Syntax check Python fallback extractor
+        run: python3 -m py_compile scripts/extract.py
+
+      - name: Verify demo pipeline & rendered HTML
+        run: |
+          node scripts/cli.mjs --demo --out-dir .t3-wrapped/ci
+          test -s .t3-wrapped/ci/stats.json
+          test -s .t3-wrapped/ci/wrapped.html
+          grep -q "T3 CODE WRAPPED" .t3-wrapped/ci/wrapped.html
+          grep -q "V3sr/t3-code-wrapped" .t3-wrapped/ci/wrapped.html
+
+      - name: Verify CLI help output
+        run: node scripts/cli.mjs --help

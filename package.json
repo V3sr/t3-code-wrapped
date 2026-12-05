@@ -1,9 +1,18 @@
 {
   "name": "t3-code-wrapped",
-  "version": "0.1.0",
-  "description": "Spotify Wrapped-style local analytics deck & viral 1200x675 X share card for T3 Code — zero dependencies, 100% local & privacy-first.",
+  "version": "1.0.0",
+  "description": "Spotify Wrapped for T3 Code — interactive 7-slide deck, viral 16:9 X share card, 9:16 receipt & 10s animated reel. Zero dependencies, 100% local & read-only.",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://github.com/V3sr/t3-code-wrapped#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/V3sr/t3-code-wrapped.git"
+  },
+  "bugs": {
+    "url": "https://github.com/V3sr/t3-code-wrapped/issues"
+  },
+  "author": "Andy Li (@V3sr)",
   "bin": {
     "t3-code-wrapped": "./scripts/cli.mjs"
   },
@@ -11,7 +20,8 @@
     "start": "node scripts/cli.mjs",
     "demo": "node scripts/cli.mjs --demo",
     "extract": "node scripts/extract.mjs",
-    "render": "node scripts/render.mjs"
+    "render": "node scripts/render.mjs",
+    "test": "node scripts/cli.mjs --demo --out-dir .t3-wrapped/test-demo"
   },
   "keywords": [
     "t3-code",

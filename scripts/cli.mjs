@@ -24,11 +24,11 @@ function parseArgs(argv) {
     baseDir: process.env.T3_BASE_DIR || path.join(os.homedir(), '.t3'),
     dbPath: null,
     year: null,
-    handle: '@t3-builder',
+    handle: '',
     theme: 'obsidian-rose',
     view: 'card',
     showProjects: false,
-    repoCommand: 'npx skills add t3-code-wrapped',
+    repoCommand: 'npx skills add V3sr/t3-code-wrapped',
     outDir: path.join(process.cwd(), '.t3-wrapped'),
     jsonOnly: false,
   };
@@ -58,9 +58,9 @@ Options:
   --all-time             Include all recorded T3 Code history (default)
   --base-dir <path>      Custom T3 Code base directory (default: ~/.t3)
   --db <path>            Explicit path to statev2.sqlite
-  --handle <@handle>     Display handle on X Share Card (default: @t3-builder)
+  --handle <@handle>     Display handle on X Card, Receipt & Reel
   --theme <id>           obsidian-rose | solar-eclipse | editorial-zine | chromatic-glass
-  --view <id>            card | deck (default: card)
+  --view <id>            card | receipt | deck (default: card)
   --show-projects        Show project names instead of redacted labels
   --out-dir <path>       Output folder (default: ./.t3-wrapped)
   --json-only            Only write stats.json without rendering HTML

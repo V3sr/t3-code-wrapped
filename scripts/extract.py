@@ -178,6 +178,43 @@ def compute_archetype(subagents_total, user_messages, provider_count, top_provid
     }
 
 
+def compute_roasts(tagline, yolo_pct, top_provider, top_provider_pct, provider_count, subagents_total, cache_hit_pct, db_gb, polite_pct, human_msgs, night_pct):
+    roasts = []
+    if tagline:
+        roasts.append(tagline)
+    if yolo_pct >= 95:
+        roasts.append(f"{yolo_pct}% full-access. You treat approval dialogs like terms of service.")
+    elif yolo_pct >= 80:
+        roasts.append(f"{yolo_pct}% full-access — trusting git checkpoints more than your own eyes.")
+    if top_provider_pct >= 75 and provider_count >= 2:
+        roasts.append(f"{top_provider_pct}% {top_provider} loyalist — the other {provider_count - 1} providers are just backup dancers.")
+    elif provider_count >= 3 and top_provider_pct < 68:
+        roasts.append(f"{provider_count} providers under one roof. Zero lab loyalty, maximum shipping speed.")
+    if subagents_total >= 1000:
+        roasts.append(f"{subagents_total:,} subagents spawned. Basically a Fortune 500 middle manager now.")
+    elif subagents_total >= 100:
+        roasts.append(f"{subagents_total:,} subagents dispatched — delegating like a staff engineer.")
+    if cache_hit_pct >= 92:
+        roasts.append(f"{cache_hit_pct}% prompt cache hit rate. The KV cache owes you a holiday card.")
+    if db_gb >= 10:
+        roasts.append(f"{db_gb:.1f} GB local SQLite brain. Larger than GTA: San Andreas.")
+    elif db_gb >= 2:
+        roasts.append(f"{db_gb:.1f} GB of local agent lore sitting quietly in ~/.t3.")
+    if polite_pct <= 3 and human_msgs >= 50:
+        roasts.append(f'Said "please" in {polite_pct}% of prompts. All business, zero small talk.')
+    elif polite_pct >= 18:
+        roasts.append(f'Said "please" in {polite_pct}% of prompts — you\'ll be spared in the uprising.')
+    if night_pct >= 24:
+        roasts.append(f"{night_pct}% of runs fired after 10 PM. Sleep is apparently optional.")
+    seen = set()
+    out = []
+    for r in roasts:
+        if r not in seen:
+            seen.add(r)
+            out.append(r)
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description="Extract T3 Code Wrapped telemetry read-only.")
     parser.add_argument("--base-dir", default=os.environ.get("T3_BASE_DIR", os.path.expanduser("~/.t3")))
@@ -185,7 +222,7 @@ def main():
     parser.add_argument("--year", default=None)
     parser.add_argument("--all-time", action="store_true")
     parser.add_argument("--out", default=None)
-    parser.add_argument("--handle", default="@t3-builder")
+    parser.add_argument("--handle", default="")
     args = parser.parse_args()
 
     filter_year = None if (args.all_time or not args.year or args.year == "all") else int(args.year)
@@ -432,6 +469,20 @@ def main():
         sub_total, user_msgs, len(providers), providers[0]["sharePct"] if providers else 100, yolo_pct, night_pct, max_items, plans, handoffs
     )
 
+    roasts = compute_roasts(
+        archetype["tagline"],
+        yolo_pct,
+        providers[0]["name"] if providers else "Claude",
+        providers[0]["sharePct"] if providers else 100,
+        len(providers),
+        sub_total,
+        round(cache_hit_pct, 1),
+        round(db_size_bytes / 1e9, 2),
+        round((polite / sample_n) * 100, 1),
+        human_msgs,
+        night_pct,
+    )
+
     stats = {
         "schemaVersion": 1,
         "generatedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
@@ -519,6 +570,7 @@ def main():
         },
         "topProjects": top_projects,
         "archetype": archetype,
+        "roasts": roasts,
     }
 
     payload = json.dumps(stats, indent=2)
