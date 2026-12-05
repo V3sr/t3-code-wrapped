@@ -1,10 +1,17 @@
 #!/usr/bin/env node
 /**
- * T3 Code Wrapped — Local Read-Only SQLite Extractor (Zero Dependencies)
+ * T3 Code Wrapped — Local Read-Only Telemetry Extractor (Zero Dependencies)
  *
- * Uses Node's built-in `node:sqlite` (Node >= 22.5) to read `~/.t3/userdata/statev2.sqlite`
- * (or legacy `state.sqlite`) strictly in read-only mode. Zero network calls. Zero writes.
- * Raw prompts and file paths are never exported.
+ * Combines two strictly read-only local T3 Code data sources:
+ *   1. `~/.t3/userdata/usage-scan-cache-v*.json` + `usage-model-rates.json`
+ *      (full-year, cross-provider token telemetry, exact per-model USD pricing,
+ *       deduped API calls, full daily streaks & circadian rhythm)
+ *   2. `~/.t3/userdata/statev2.sqlite` (via Node built-in `node:sqlite`, readOnly)
+ *      (T3-exclusive orchestration stats: subagents, worktrees, checkpoints, plans,
+ *       YOLO full-access %, cross-provider handoffs, prompt DNA, plus tokens for
+ *       providers not yet covered in usage-scan-cache such as Antigravity/Gemini)
+ *
+ * Zero network calls. Zero writes. Zero raw prompts or file paths exported.
  */
 
 import fs from 'node:fs';
@@ -16,9 +23,9 @@ function parseArgs(argv) {
   const opts = {
     baseDir: process.env.T3_BASE_DIR || path.join(os.homedir(), '.t3'),
     dbPath: null,
-    year: null, // e.g. 2026 or 'all'
+    year: null,
     out: null,
-    handle: null,
+    handle: '',
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -50,6 +57,47 @@ export function resolveDbPath(opts) {
   }
   throw new Error(
     `Could not locate T3 Code SQLite database under ${opts.baseDir}. Pass --db <path> or --demo.`
+  );
+}
+
+function findLatestUsageCache(userdataDir) {
+  if (!fs.existsSync(userdataDir)) return null;
+  const entries = fs.readdirSync(userdataDir);
+  let best = null;
+  let bestVer = -1;
+  for (const name of entries) {
+    const m = /^usage-scan-cache-v(\d+)\.json$/i.exec(name);
+    if (m) {
+      const ver = Number(m[1]);
+      if (ver > bestVer) {
+        bestVer = ver;
+        best = path.join(userdataDir, name);
+      }
+    }
+  }
+  return best;
+}
+
+function loadModelRates(userdataDir) {
+  const ratesPath = path.join(userdataDir, 'usage-model-rates.json');
+  if (!fs.existsSync(ratesPath)) return null;
+  try {
+    const raw = JSON.parse(fs.readFileSync(ratesPath, 'utf8'));
+    return raw && typeof raw === 'object' ? raw.document || raw : null;
+  } catch {
+    return null;
+  }
+}
+
+function lookupRate(ratesDoc, modelName) {
+  if (!ratesDoc || !modelName) return null;
+  return (
+    ratesDoc[modelName] ||
+    ratesDoc[`anthropic/${modelName}`] ||
+    ratesDoc[`openai/${modelName}`] ||
+    ratesDoc[`google/${modelName}`] ||
+    ratesDoc[`xai/${modelName}`] ||
+    null
   );
 }
 
@@ -138,7 +186,7 @@ export function computeArchetype(metrics) {
       rarity: 'TOP 1% ORCHESTRATOR',
       tagline: 'More parallel subagents than most engineering orgs.',
       traits: [
-        `${subagentsTotal.toLocaleString()} subagents dispatched across your fleet`,
+        `${subagentsTotal.toLocaleString('en-US')} subagents dispatched across your fleet`,
         `${providerCount} model providers orchestrated under one roof`,
         `${yoloPct.toFixed(1)}% full-access autonomy — zero hand-holding`,
       ],
@@ -169,7 +217,7 @@ export function computeArchetype(metrics) {
       tagline: 'While production sleeps, your worktrees compile.',
       traits: [
         `${nightSharePct.toFixed(0)}% of your activity fired between 10 PM and 5 AM`,
-        `${plansCount.toLocaleString()} structured plans drafted in the quiet hours`,
+        `${plansCount.toLocaleString('en-US')} structured plans drafted in the quiet hours`,
         `Peak velocity hits long after standup ends`,
       ],
     };
@@ -198,7 +246,7 @@ export function computeArchetype(metrics) {
       rarity: 'DEEP SESSION LEGEND',
       tagline: 'Why start a new thread when the current one has lore?',
       traits: [
-        `Longest marathon thread hit ${maxThreadItems.toLocaleString()} items`,
+        `Longest marathon thread hit ${maxThreadItems.toLocaleString('en-US')} items`,
         `Prompt caching works overtime keeping your sessions warm`,
         `Deep stateful iteration over throwaway one-shots`,
       ],
@@ -245,6 +293,10 @@ export function computeRoasts(m) {
     roasts.push(`${m.cacheHitRatePct}% prompt cache hit rate. The KV cache owes you a holiday card.`);
   }
 
+  if (m.longestStreakDays >= 45) {
+    roasts.push(`${m.longestStreakDays}-day streak. Your agents have better attendance than most offices.`);
+  }
+
   if (m.dbSizeGb >= 10) {
     roasts.push(`${m.dbSizeGb.toFixed(1)} GB local SQLite brain. Larger than GTA: San Andreas.`);
   } else if (m.dbSizeGb >= 2) {
@@ -264,9 +316,9 @@ export function computeRoasts(m) {
   return [...new Set(roasts)];
 }
 
-function toLocalParts(isoString) {
-  if (!isoString) return null;
-  const d = new Date(isoString);
+function toLocalPartsFromMs(ms) {
+  if (!Number.isFinite(ms) || ms <= 0) return null;
+  const d = new Date(ms);
   if (Number.isNaN(d.getTime())) return null;
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -275,15 +327,172 @@ function toLocalParts(isoString) {
     year: y,
     dateKey: `${y}-${m}-${day}`,
     hour: d.getHours(),
-    dow: d.getDay(), // 0 = Sun
+    dow: d.getDay(),
     ms: d.getTime(),
+  };
+}
+
+function toLocalParts(isoString) {
+  if (!isoString) return null;
+  const ms = Date.parse(isoString);
+  return toLocalPartsFromMs(ms);
+}
+
+/**
+ * Parse T3 Code's official `usage-scan-cache-v*.json` (strictly read-only).
+ * Compact row format:
+ *   [tsMs, modelIdx, sessionIdx, uncachedInput, cacheRead, cacheCreate, output, reasoning, dedupeKey, directCostUsd, ...]
+ */
+function parseUsageScanCache(cachePath, ratesDoc, filterYear) {
+  if (!cachePath) return null;
+  const data = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+  if (!data || typeof data !== 'object' || !data.files) return null;
+
+  const models = Array.isArray(data.models) ? data.models : [];
+  const byDedupeKey = new Map();
+  const noKeyRows = [];
+
+  for (const fv of Object.values(data.files)) {
+    if (!fv || !Array.isArray(fv.r)) continue;
+    const provRaw = fv.p || '';
+    for (const row of fv.r) {
+      if (!Array.isArray(row) || row.length < 8) continue;
+      const ts = Number(row[0] || 0);
+      const lp = toLocalPartsFromMs(ts);
+      if (filterYear && lp && lp.year !== filterYear) continue;
+
+      const dk = row.length > 8 ? row[8] : null;
+      const tot = (Number(row[3]) || 0) + (Number(row[4]) || 0) + (Number(row[5]) || 0) + (Number(row[6]) || 0);
+      if (dk) {
+        const prev = byDedupeKey.get(dk);
+        if (!prev || tot > prev.tot) {
+          byDedupeKey.set(dk, { row, provRaw, lp, tot });
+        }
+      } else {
+        noKeyRows.push({ row, provRaw, lp, tot });
+      }
+    }
+  }
+
+  let freshInputTokens = 0;
+  let cachedInputTokens = 0;
+  let cacheCreationTokens = 0;
+  let outputTokens = 0;
+  let reasoningTokens = 0;
+  let totalCalls = 0;
+  let exactApiUsd = 0;
+  let exactCacheSavedUsd = 0;
+  let earliestMs = Infinity;
+  let latestMs = 0;
+
+  const coveredFamilies = new Set();
+  const providerTokens = new Map();
+  const providerCalls = new Map();
+  const modelTokens = new Map();
+  const modelCalls = new Map();
+  const hourBuckets = new Array(24).fill(0);
+  const dowBuckets = new Array(7).fill(0);
+  const dailyCalls = new Map();
+  const dailyTokens = new Map();
+
+  function ingest(item) {
+    const { row, provRaw, lp } = item;
+    const mi = row[1];
+    const modelName = typeof mi === 'number' && mi >= 0 && mi < models.length ? models[mi] : '';
+    const family = normalizeProviderFamily(provRaw, modelName);
+    coveredFamilies.add(family);
+
+    const inp = Number(row[3]) || 0;
+    const cr = Number(row[4]) || 0;
+    const cc = Number(row[5]) || 0;
+    const out = Number(row[6]) || 0;
+    const reas = Number(row[7]) || 0;
+    const rowTok = inp + cr + cc + out;
+
+    freshInputTokens += inp;
+    cachedInputTokens += cr;
+    cacheCreationTokens += cc;
+    outputTokens += out;
+    reasoningTokens += reas;
+    totalCalls += 1;
+
+    providerTokens.set(family, (providerTokens.get(family) || 0) + rowTok);
+    providerCalls.set(family, (providerCalls.get(family) || 0) + 1);
+    if (modelName) {
+      modelTokens.set(modelName, (modelTokens.get(modelName) || 0) + rowTok);
+      modelCalls.set(modelName, (modelCalls.get(modelName) || 0) + 1);
+    }
+
+    const directCost = row.length > 9 && typeof row[9] === 'number' && row[9] > 0 ? row[9] : 0;
+    const rate = lookupRate(ratesDoc, modelName);
+    if (directCost > 0) {
+      exactApiUsd += directCost;
+      if (rate && (rate.input_cost_per_token || 0) > (rate.cache_read_input_token_cost || 0)) {
+        exactCacheSavedUsd += cr * ((rate.input_cost_per_token || 0) - (rate.cache_read_input_token_cost || 0));
+      } else {
+        exactCacheSavedUsd += (cr / 1e6) * 2.7;
+      }
+    } else if (rate) {
+      const ic = Number(rate.input_cost_per_token || 0);
+      const oc = Number(rate.output_cost_per_token || 0);
+      const crc = Number(rate.cache_read_input_token_cost || 0);
+      const ccc = Number(rate.cache_creation_input_token_cost || ic);
+      exactApiUsd += inp * ic + cr * crc + cc * ccc + out * oc;
+      if (ic > crc) exactCacheSavedUsd += cr * (ic - crc);
+    } else {
+      exactApiUsd += (inp / 1e6) * 3.0 + (cc / 1e6) * 3.75 + (cr / 1e6) * 0.3 + (out / 1e6) * 15.0;
+      exactCacheSavedUsd += (cr / 1e6) * 2.7;
+    }
+
+    if (lp) {
+      hourBuckets[lp.hour] += 1;
+      dowBuckets[lp.dow] += 1;
+      dailyCalls.set(lp.dateKey, (dailyCalls.get(lp.dateKey) || 0) + 1);
+      dailyTokens.set(lp.dateKey, (dailyTokens.get(lp.dateKey) || 0) + rowTok);
+      if (lp.ms < earliestMs) earliestMs = lp.ms;
+      if (lp.ms > latestMs) latestMs = lp.ms;
+    }
+  }
+
+  for (const item of byDedupeKey.values()) ingest(item);
+  for (const item of noKeyRows) ingest(item);
+
+  return {
+    version: data.version || 0,
+    totalCalls,
+    freshInputTokens,
+    cachedInputTokens,
+    cacheCreationTokens,
+    outputTokens,
+    reasoningTokens,
+    exactApiUsd,
+    exactCacheSavedUsd,
+    coveredFamilies,
+    providerTokens,
+    providerCalls,
+    modelTokens,
+    modelCalls,
+    hourBuckets,
+    dowBuckets,
+    dailyCalls,
+    dailyTokens,
+    earliestMs,
+    latestMs,
   };
 }
 
 export async function extractStats(opts) {
   const { DatabaseSync } = await import('node:sqlite');
   const dbPath = resolveDbPath(opts);
+  const userdataDir = path.dirname(dbPath);
   const dbSizeBytes = fs.statSync(dbPath).size;
+  const filterYear = opts.year && opts.year !== 'all' ? Number(opts.year) : null;
+
+  // 0. Official T3 usage-scan-cache + model rates (if present)
+  const ratesDoc = loadModelRates(userdataDir);
+  const usageCachePath = findLatestUsageCache(userdataDir);
+  const usageCache = parseUsageScanCache(usageCachePath, ratesDoc, filterYear);
+
   const db = new DatabaseSync(dbPath, { readOnly: true });
 
   try {
@@ -294,22 +503,17 @@ export async function extractStats(opts) {
         .map((r) => r.name)
     );
 
-    const isV2 = tables.has('orchestration_v2_projection_threads');
-    if (!isV2) {
+    if (!tables.has('orchestration_v2_projection_threads')) {
       throw new Error(
         'Legacy V1 state.sqlite detected without V2 projections. Please update T3 Code or run scripts/extract.py.'
       );
     }
 
-    const filterYear = opts.year && opts.year !== 'all' ? Number(opts.year) : null;
-
     // 1. Projects
     const projectMap = new Map();
     if (tables.has('projection_projects')) {
       const projRows = db
-        .prepare(
-          `SELECT project_id, title, created_at FROM projection_projects WHERE deleted_at IS NULL`
-        )
+        .prepare(`SELECT project_id, title FROM projection_projects WHERE deleted_at IS NULL`)
         .all();
       for (const p of projRows) {
         projectMap.set(p.project_id, { id: p.project_id, name: p.title || 'Untitled Project', threads: 0, runs: 0 });
@@ -321,8 +525,7 @@ export async function extractStats(opts) {
       .prepare(
         `SELECT
            thread_id, project_id, default_provider, runtime_mode, interaction_mode,
-           created_at, updated_at, archived_at,
-           json_extract(payload_json, '$.modelSelection.model') AS model,
+           created_at, updated_at,
            json_extract(payload_json, '$.worktreePath') AS worktree_path,
            json_extract(payload_json, '$.linkedPullRequest') AS linked_pr,
            json_extract(payload_json, '$.settledAt') AS settled_at,
@@ -341,16 +544,14 @@ export async function extractStats(opts) {
     let planModeThreads = 0;
     let agentCreatedThreads = 0;
     let userCreatedThreads = 0;
-    let earliestMs = Infinity;
-    let latestMs = 0;
+    let earliestMs = usageCache ? usageCache.earliestMs : Infinity;
+    let latestMs = usageCache ? usageCache.latestMs : 0;
     const threadProjectLookup = new Map();
-    const validThreadIds = new Set();
 
     for (const t of threadRows) {
       const p = toLocalParts(t.created_at || t.updated_at);
       if (filterYear && p && p.year !== filterYear) continue;
       totalThreads += 1;
-      validThreadIds.add(t.thread_id);
       threadProjectLookup.set(t.thread_id, t.project_id);
       if (p) {
         if (p.ms < earliestMs) earliestMs = p.ms;
@@ -370,7 +571,7 @@ export async function extractStats(opts) {
       }
     }
 
-    // 3. Runs (provider + model breakdown + status + circadian rhythm + duration)
+    // 3. Runs (status, duration, projects, and fallback model/rhythm stats)
     const runRows = db
       .prepare(
         `SELECT
@@ -380,12 +581,12 @@ export async function extractStats(opts) {
       )
       .all();
 
-    const providerCounts = new Map();
-    const modelCounts = new Map();
+    const runProviderCounts = new Map();
+    const runModelCounts = new Map();
     const statusCounts = new Map();
-    const hourBuckets = new Array(24).fill(0);
-    const dowBuckets = new Array(7).fill(0);
-    const dailyCounts = new Map();
+    const runHourBuckets = new Array(24).fill(0);
+    const runDowBuckets = new Array(7).fill(0);
+    const runDailyCounts = new Map();
     let totalRuns = 0;
     let totalRunDurationMs = 0;
     let longestRunMs = 0;
@@ -397,10 +598,8 @@ export async function extractStats(opts) {
       totalRuns += 1;
 
       const family = normalizeProviderFamily(r.provider, r.model);
-      providerCounts.set(family, (providerCounts.get(family) || 0) + 1);
-      if (r.model) {
-        modelCounts.set(r.model, (modelCounts.get(r.model) || 0) + 1);
-      }
+      runProviderCounts.set(family, (runProviderCounts.get(family) || 0) + 1);
+      if (r.model) runModelCounts.set(r.model, (runModelCounts.get(r.model) || 0) + 1);
       const st = r.status || 'unknown';
       statusCounts.set(st, (statusCounts.get(st) || 0) + 1);
 
@@ -410,9 +609,9 @@ export async function extractStats(opts) {
       }
 
       if (lp) {
-        hourBuckets[lp.hour] += 1;
-        dowBuckets[lp.dow] += 1;
-        dailyCounts.set(lp.dateKey, (dailyCounts.get(lp.dateKey) || 0) + 1);
+        runHourBuckets[lp.hour] += 1;
+        runDowBuckets[lp.dow] += 1;
+        runDailyCounts.set(lp.dateKey, (runDailyCounts.get(lp.dateKey) || 0) + 1);
         if (lp.ms < earliestMs) earliestMs = lp.ms;
         if (lp.ms > latestMs) latestMs = lp.ms;
       }
@@ -426,15 +625,123 @@ export async function extractStats(opts) {
       }
     }
 
-    // 4. Token usage from provider_turns (honest non-double-counted accounting)
-    let inputTokens = 0;
-    let outputTokens = 0;
+    // 4. Token Accounting:
+    //    If usage-scan-cache exists, use its full-year deduped token ledger AND merge
+    //    only provider families NOT covered by usage-scan-cache (e.g., Antigravity/Gemini)
+    //    from `orchestration_v2_projection_provider_turns` via `run_attempts` (zero double-counting).
+    let freshInputTokens = 0;
     let cachedInputTokens = 0;
     let cacheCreationTokens = 0;
+    let outputTokens = 0;
     let reasoningTokens = 0;
     let providerTurns = 0;
+    let estimatedApiUsd = 0;
+    let estimatedCacheSavedUsd = 0;
+    let totalApiCalls = 0;
 
-    if (tables.has('orchestration_v2_projection_provider_turns')) {
+    const arenaProviderWeight = new Map();
+    const arenaModelWeight = new Map();
+    const arenaModelMeta = new Map();
+    const hourBuckets = usageCache ? [...usageCache.hourBuckets] : [...runHourBuckets];
+    const dowBuckets = usageCache ? [...usageCache.dowBuckets] : [...runDowBuckets];
+    const dailyActivity = usageCache ? new Map(usageCache.dailyCalls) : new Map(runDailyCounts);
+    const dailyTokens = usageCache ? new Map(usageCache.dailyTokens) : new Map();
+    let arenaMetric = usageCache ? 'tokens' : 'runs';
+
+    if (usageCache) {
+      freshInputTokens = usageCache.freshInputTokens;
+      cachedInputTokens = usageCache.cachedInputTokens;
+      cacheCreationTokens = usageCache.cacheCreationTokens;
+      outputTokens = usageCache.outputTokens;
+      reasoningTokens = usageCache.reasoningTokens;
+      estimatedApiUsd = usageCache.exactApiUsd;
+      estimatedCacheSavedUsd = usageCache.exactCacheSavedUsd;
+      totalApiCalls = usageCache.totalCalls;
+
+      for (const [fam, tok] of usageCache.providerTokens.entries()) {
+        arenaProviderWeight.set(fam, tok);
+      }
+      for (const [m, tok] of usageCache.modelTokens.entries()) {
+        arenaModelWeight.set(m, tok);
+        arenaModelMeta.set(m, { provider: normalizeProviderFamily('', m), calls: usageCache.modelCalls.get(m) || 0 });
+      }
+
+      // Merge uncovered provider families (such as Antigravity/Gemini) cleanly from SQLite
+      if (
+        tables.has('orchestration_v2_projection_provider_turns') &&
+        tables.has('orchestration_v2_projection_run_attempts')
+      ) {
+        const yearClause = filterYear ? `WHERE substr(COALESCE(pt.started_at, pt.completed_at), 1, 4) = '${filterYear}'` : '';
+        const extraRows = db
+          .prepare(
+            `SELECT
+               ra.provider AS provider,
+               json_extract(r.payload_json, '$.modelSelection.model') AS model,
+               COALESCE(pt.started_at, pt.completed_at) AS ts,
+               COALESCE(json_extract(pt.payload_json, '$.turnTokenUsage.inputTokens'), json_extract(pt.payload_json, '$.tokenUsage.inputTokens'), 0) AS inp,
+               COALESCE(json_extract(pt.payload_json, '$.turnTokenUsage.outputTokens'), json_extract(pt.payload_json, '$.tokenUsage.outputTokens'), 0) AS outp,
+               COALESCE(json_extract(pt.payload_json, '$.turnTokenUsage.cachedInputTokens'), json_extract(pt.payload_json, '$.tokenUsage.cachedInputTokens'), 0) AS cached,
+               COALESCE(json_extract(pt.payload_json, '$.turnTokenUsage.cacheCreationTokens'), 0) AS cache_write,
+               COALESCE(json_extract(pt.payload_json, '$.turnTokenUsage.reasoningTokens'), json_extract(pt.payload_json, '$.tokenUsage.reasoningOutputTokens'), 0) AS reasoning
+             FROM orchestration_v2_projection_provider_turns pt
+             JOIN orchestration_v2_projection_run_attempts ra ON pt.run_attempt_id = ra.attempt_id
+             LEFT JOIN orchestration_v2_projection_runs r ON ra.run_id = r.run_id
+             ${yearClause}`
+          )
+          .all();
+
+        for (const er of extraRows) {
+          providerTurns += 1;
+          const fam = normalizeProviderFamily(er.provider, er.model);
+          if (usageCache.coveredFamilies.has(fam)) continue; // Avoid double-counting!
+
+          const inpTotal = Number(er.inp || 0);
+          const outp = Number(er.outp || 0);
+          const cached = Number(er.cached || 0);
+          const cw = Number(er.cache_write || 0);
+          const reas = Number(er.reasoning || 0);
+          const fresh = Math.max(0, inpTotal - cached - cw);
+          const turnTok = inpTotal + outp;
+          if (turnTok <= 0) continue;
+
+          freshInputTokens += fresh;
+          cachedInputTokens += cached;
+          cacheCreationTokens += cw;
+          outputTokens += outp;
+          reasoningTokens += reas;
+          totalApiCalls += 1;
+
+          arenaProviderWeight.set(fam, (arenaProviderWeight.get(fam) || 0) + turnTok);
+          if (er.model) {
+            arenaModelWeight.set(er.model, (arenaModelWeight.get(er.model) || 0) + turnTok);
+            const prev = arenaModelMeta.get(er.model) || { provider: fam, calls: 0 };
+            prev.calls += 1;
+            arenaModelMeta.set(er.model, prev);
+          }
+
+          const rate = lookupRate(ratesDoc, er.model);
+          if (rate) {
+            const ic = Number(rate.input_cost_per_token || 0);
+            const oc = Number(rate.output_cost_per_token || 0);
+            const crc = Number(rate.cache_read_input_token_cost || 0);
+            const ccc = Number(rate.cache_creation_input_token_cost || ic);
+            estimatedApiUsd += fresh * ic + cached * crc + cw * ccc + outp * oc;
+            if (ic > crc) estimatedCacheSavedUsd += cached * (ic - crc);
+          } else {
+            estimatedApiUsd += (fresh / 1e6) * 2.0 + (cached / 1e6) * 0.2 + (outp / 1e6) * 12.0;
+            estimatedCacheSavedUsd += (cached / 1e6) * 1.8;
+          }
+
+          const lp = toLocalParts(er.ts);
+          if (lp) {
+            hourBuckets[lp.hour] += 1;
+            dowBuckets[lp.dow] += 1;
+            dailyActivity.set(lp.dateKey, (dailyActivity.get(lp.dateKey) || 0) + 1);
+            dailyTokens.set(lp.dateKey, (dailyTokens.get(lp.dateKey) || 0) + turnTok);
+          }
+        }
+      }
+    } else if (tables.has('orchestration_v2_projection_provider_turns')) {
       const yearClause = filterYear ? `WHERE substr(COALESCE(started_at, completed_at), 1, 4) = '${filterYear}'` : '';
       const tokRow = db
         .prepare(
@@ -451,27 +758,29 @@ export async function extractStats(opts) {
         .get();
       if (tokRow) {
         providerTurns = Number(tokRow.turns || 0);
-        inputTokens = Number(tokRow.inp || 0);
+        const inpTotal = Number(tokRow.inp || 0);
         outputTokens = Number(tokRow.outp || 0);
         cachedInputTokens = Number(tokRow.cached || 0);
         cacheCreationTokens = Number(tokRow.cache_write || 0);
         reasoningTokens = Number(tokRow.reasoning || 0);
+        freshInputTokens = Math.max(0, inpTotal - cachedInputTokens - cacheCreationTokens);
+        estimatedApiUsd =
+          (freshInputTokens / 1e6) * 3.0 +
+          (cacheCreationTokens / 1e6) * 3.75 +
+          (cachedInputTokens / 1e6) * 0.3 +
+          (outputTokens / 1e6) * 15.0;
+        estimatedCacheSavedUsd = (cachedInputTokens / 1e6) * 2.7;
+      }
+      for (const [fam, cnt] of runProviderCounts.entries()) arenaProviderWeight.set(fam, cnt);
+      for (const [m, cnt] of runModelCounts.entries()) {
+        arenaModelWeight.set(m, cnt);
+        arenaModelMeta.set(m, { provider: normalizeProviderFamily('', m), calls: cnt });
       }
     }
 
+    const inputTokens = freshInputTokens + cachedInputTokens + cacheCreationTokens;
     const totalTokens = inputTokens + outputTokens;
-    const freshInputTokens = Math.max(0, inputTokens - cachedInputTokens - cacheCreationTokens);
     const cacheHitRatePct = inputTokens > 0 ? Math.min(100, (cachedInputTokens / inputTokens) * 100) : 0;
-
-    // Conservative rough blended API equivalent estimate (clearly labeled in UI)
-    // Fresh input ~$3/M, Cache write ~$3.75/M, Cached read ~$0.30/M, Output ~$15/M
-    const estimatedApiUsd = Math.round(
-      (freshInputTokens / 1e6) * 3.0 +
-        (cacheCreationTokens / 1e6) * 3.75 +
-        (cachedInputTokens / 1e6) * 0.3 +
-        (outputTokens / 1e6) * 15.0
-    );
-    const estimatedCacheSavedUsd = Math.round((cachedInputTokens / 1e6) * (3.0 - 0.3));
 
     // 5. Subagents, Checkpoints, Plans, Context Transfers, Marathon Thread
     let subagentsNative = 0;
@@ -562,7 +871,6 @@ export async function extractStats(opts) {
         }
       }
 
-      // Sample up to 5,000 recent human-authored messages for prompt DNA (no text stored)
       const userSample = db
         .prepare(
           `SELECT
@@ -592,22 +900,29 @@ export async function extractStats(opts) {
     const userMessages = humanMessages || agentPromptMessages;
 
     // 7. Sort providers, models, projects, and compute derived rates
-    const providers = [...providerCounts.entries()]
-      .map(([name, runs]) => ({
+    const totalArenaWeight = [...arenaProviderWeight.values()].reduce((a, b) => a + b, 0) || 1;
+    const providers = [...arenaProviderWeight.entries()]
+      .map(([name, weight]) => ({
         name,
-        runs,
-        sharePct: totalRuns > 0 ? Number(((runs / totalRuns) * 100).toFixed(1)) : 0,
+        runs: runProviderCounts.get(name) || 0,
+        tokens: arenaMetric === 'tokens' ? weight : 0,
+        sharePct: Number(((weight / totalArenaWeight) * 100).toFixed(1)),
       }))
-      .sort((a, b) => b.runs - a.runs);
+      .sort((a, b) => b.sharePct - a.sharePct);
 
-    const topModels = [...modelCounts.entries()]
-      .map(([model, runs]) => ({
-        model,
-        provider: normalizeProviderFamily('', model),
-        runs,
-        sharePct: totalRuns > 0 ? Number(((runs / totalRuns) * 100).toFixed(1)) : 0,
-      }))
-      .sort((a, b) => b.runs - a.runs)
+    const totalModelWeight = [...arenaModelWeight.values()].reduce((a, b) => a + b, 0) || 1;
+    const topModels = [...arenaModelWeight.entries()]
+      .map(([model, weight]) => {
+        const meta = arenaModelMeta.get(model) || { provider: normalizeProviderFamily('', model), calls: 0 };
+        return {
+          model,
+          provider: meta.provider,
+          runs: meta.calls || runModelCounts.get(model) || 0,
+          tokens: arenaMetric === 'tokens' ? weight : 0,
+          sharePct: Number(((weight / totalModelWeight) * 100).toFixed(1)),
+        };
+      })
+      .sort((a, b) => b.sharePct - a.sharePct)
       .slice(0, 8);
 
     const topProjects = [...projectMap.values()]
@@ -629,19 +944,20 @@ export async function extractStats(opts) {
     for (let i = 83; i >= 0; i--) {
       const d = new Date(anchorEnd.getTime() - i * 86400000);
       const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      heatmap.push({ date: key, count: dailyCounts.get(key) || 0 });
+      heatmap.push({ date: key, count: dailyActivity.get(key) || 0, tokens: dailyTokens.get(key) || 0 });
     }
 
-    const streaks = computeStreaks(dailyCounts);
+    const streaks = computeStreaks(dailyActivity);
+    const busiestDayTokens = streaks.busiestDay ? dailyTokens.get(streaks.busiestDay) || 0 : 0;
 
-    // Peak hour & night share
     let peakHour = 0;
     for (let h = 1; h < 24; h++) {
       if (hourBuckets[h] > hourBuckets[peakHour]) peakHour = h;
     }
+    const totalHourEvents = hourBuckets.reduce((a, b) => a + b, 0) || 1;
     const nightHours = [22, 23, 0, 1, 2, 3, 4];
-    const nightRuns = nightHours.reduce((s, h) => s + hourBuckets[h], 0);
-    const nightSharePct = totalRuns > 0 ? Number(((nightRuns / totalRuns) * 100).toFixed(1)) : 0;
+    const nightEvents = nightHours.reduce((s, h) => s + hourBuckets[h], 0);
+    const nightSharePct = Number(((nightEvents / totalHourEvents) * 100).toFixed(1));
 
     const totalRuntimeTagged = fullAccessThreads + approvalThreads;
     const yoloPct =
@@ -675,6 +991,7 @@ export async function extractStats(opts) {
       providerCount: providers.length,
       subagentsTotal,
       cacheHitRatePct: Number(cacheHitRatePct.toFixed(1)),
+      longestStreakDays: streaks.longestStreak,
       dbSizeGb: Number((dbSizeBytes / 1e9).toFixed(2)),
       politePct: Number(((politeHits / sampledUserCount) * 100).toFixed(1)),
       humanMessages,
@@ -682,7 +999,8 @@ export async function extractStats(opts) {
     });
 
     const stats = {
-      schemaVersion: 1,
+      schemaVersion: 2,
+      telemetrySource: usageCache ? `usage-scan-cache-v${usageCache.version}+statev2` : 'statev2',
       generatedAt: new Date().toISOString(),
       period: {
         label: filterYear ? String(filterYear) : String(activeYear),
@@ -703,8 +1021,9 @@ export async function extractStats(opts) {
         outputTokens,
         reasoningTokens,
         cacheHitRatePct: Number(cacheHitRatePct.toFixed(1)),
-        estimatedApiUsd,
-        estimatedCacheSavedUsd,
+        estimatedApiUsd: Math.round(estimatedApiUsd),
+        estimatedCacheSavedUsd: Math.round(estimatedCacheSavedUsd),
+        totalApiCalls: totalApiCalls || providerTurns,
         totalRuns,
         completedRuns,
         completionRatePct,
@@ -732,6 +1051,7 @@ export async function extractStats(opts) {
         tokensPerPrompt: humanMessages > 0 ? Math.round(totalTokens / humanMessages) : 0,
       },
       arena: {
+        metric: arenaMetric,
         providers,
         topModels,
         topModel: topModels[0]?.model || 'unknown',
@@ -746,6 +1066,7 @@ export async function extractStats(opts) {
         longestStreakDays: streaks.longestStreak,
         busiestDay: streaks.busiestDay,
         busiestDayRuns: streaks.busiestDayCount,
+        busiestDayTokens,
         totalAgentHours: Number((totalRunDurationMs / 3600000).toFixed(1)),
         avgRunSeconds: timedRuns > 0 ? Math.round(totalRunDurationMs / timedRuns / 1000) : 0,
         longestRunMinutes: Math.round(longestRunMs / 60000),

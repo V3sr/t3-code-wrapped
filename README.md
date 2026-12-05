@@ -79,7 +79,7 @@ Open `.t3-wrapped/wrapped.html` in any browser to switch themes, shuffle roasts,
 Single-agent wrappers only see one CLI. **T3 Code orchestrates your entire multi-model stack** — unlocking metrics no single-provider wrapped can show:
 
 - **Multi-Model Arena** — Your exact run split across **Claude, Codex/GPT, Gemini, and Grok**, top MVP model, completion rate, and cross-provider context handoffs.
-- **Honest, Cache-Aware Token Math** — Parses T3 V2's `turnTokenUsage` properly without double-counting cached reads on top of `inputTokens`, breaking down **cache hit %, output, reasoning tokens**, and **estimated prompt-cache savings**.
+- **Honest, Cache-Aware Token Math** — Combines T3 Code's full-year `usage-scan-cache-v*.json` (deduped by request key) and exact `usage-model-rates.json` pricing with `statev2.sqlite` for any unscanned providers (like Antigravity/Gemini) — zero double-counting, exact **cache hit %, output, reasoning tokens**, and **estimated prompt-cache savings**.
 - **The Agent Fleet & Leverage Ratio** — Native vs. cross-provider delegated subagents, isolated git worktrees spun up, git checkpoints captured, plans drafted, and **runs + subagents triggered per human prompt**.
 - **Circadian Cadence & Streaks** — 24-hour spectrum, 12-week glowing heatmap, peak flow hour, night-shift %, longest streak, busiest day, and total parallel agent-hours.
 - **Shuffleable Data-Backed Roasts** — Click **Shuffle Roast** to cycle through witty quips generated from your real habits (e.g. *98% YOLO full-access*, *80%+ single-provider loyalty*, *97% KV cache hit rate*, *17 GB local SQLite brain*, or *1% "please" politeness*).

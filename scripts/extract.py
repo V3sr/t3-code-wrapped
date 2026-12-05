@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-T3 Code Wrapped — Local Read-Only SQLite Extractor (Python 3 Zero-Dep Fallback)
+T3 Code Wrapped — Local Read-Only Extractor (Python 3 Zero-Dep Fallback)
 
-Produces the exact same JSON schema as scripts/extract.mjs using Python's built-in
-sqlite3 module. Opens ~/.t3/userdata/statev2.sqlite strictly read-only (?mode=ro).
+Matches scripts/extract.mjs schema v2: combines ~/.t3/userdata/usage-scan-cache-v*.json
++ usage-model-rates.json (full-year deduped token telemetry & exact pricing) with
+~/.t3/userdata/statev2.sqlite (orchestration fleet + uncovered providers such as Gemini).
+Strictly read-only. Zero network calls.
 """
 
 import argparse
@@ -31,6 +33,41 @@ def resolve_db_path(base_dir: str, db_path: str | None) -> str:
         if os.path.exists(c):
             return c
     raise FileNotFoundError(f"Could not locate T3 Code SQLite database under {base_dir}")
+
+
+def find_latest_usage_cache(userdata_dir: str) -> str | None:
+    if not os.path.isdir(userdata_dir):
+        return None
+    best, best_ver = None, -1
+    for name in os.listdir(userdata_dir):
+        m = re.match(r"^usage-scan-cache-v(\d+)\.json$", name, re.I)
+        if m:
+            ver = int(m.group(1))
+            if ver > best_ver:
+                best_ver = ver
+                best = os.path.join(userdata_dir, name)
+    return best
+
+
+def load_model_rates(userdata_dir: str):
+    p = os.path.join(userdata_dir, "usage-model-rates.json")
+    if not os.path.exists(p):
+        return None
+    try:
+        with open(p, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        return raw.get("document", raw) if isinstance(raw, dict) else None
+    except Exception:
+        return None
+
+
+def lookup_rate(rates_doc, model_name: str):
+    if not rates_doc or not model_name:
+        return None
+    for key in (model_name, f"anthropic/{model_name}", f"openai/{model_name}", f"google/{model_name}", f"xai/{model_name}"):
+        if key in rates_doc:
+            return rates_doc[key]
+    return None
 
 
 def normalize_provider(provider_raw: str | None, model_raw: str | None) -> str:
@@ -67,6 +104,15 @@ def parse_local_dt(iso_str: str | None):
         if dt.tzinfo is not None:
             dt = dt.astimezone()
         return dt
+    except Exception:
+        return None
+
+
+def parse_local_ms(ts_ms):
+    if not isinstance(ts_ms, (int, float)) or ts_ms <= 0:
+        return None
+    try:
+        return datetime.fromtimestamp(ts_ms / 1000.0, tz=timezone.utc).astimezone()
     except Exception:
         return None
 
@@ -178,7 +224,7 @@ def compute_archetype(subagents_total, user_messages, provider_count, top_provid
     }
 
 
-def compute_roasts(tagline, yolo_pct, top_provider, top_provider_pct, provider_count, subagents_total, cache_hit_pct, db_gb, polite_pct, human_msgs, night_pct):
+def compute_roasts(tagline, yolo_pct, top_provider, top_provider_pct, provider_count, subagents_total, cache_hit_pct, streak_days, db_gb, polite_pct, human_msgs, night_pct):
     roasts = []
     if tagline:
         roasts.append(tagline)
@@ -196,6 +242,8 @@ def compute_roasts(tagline, yolo_pct, top_provider, top_provider_pct, provider_c
         roasts.append(f"{subagents_total:,} subagents dispatched — delegating like a staff engineer.")
     if cache_hit_pct >= 92:
         roasts.append(f"{cache_hit_pct}% prompt cache hit rate. The KV cache owes you a holiday card.")
+    if streak_days >= 45:
+        roasts.append(f"{streak_days}-day streak. Your agents have better attendance than most offices.")
     if db_gb >= 10:
         roasts.append(f"{db_gb:.1f} GB local SQLite brain. Larger than GTA: San Andreas.")
     elif db_gb >= 2:
@@ -207,12 +255,115 @@ def compute_roasts(tagline, yolo_pct, top_provider, top_provider_pct, provider_c
     if night_pct >= 24:
         roasts.append(f"{night_pct}% of runs fired after 10 PM. Sleep is apparently optional.")
     seen = set()
-    out = []
-    for r in roasts:
-        if r not in seen:
-            seen.add(r)
-            out.append(r)
-    return out
+    return [r for r in roasts if not (r in seen or seen.add(r))]
+
+
+def parse_usage_cache(cache_path: str | None, rates_doc, filter_year: int | None):
+    if not cache_path:
+        return None
+    with open(cache_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    if not isinstance(data, dict) or "files" not in data:
+        return None
+
+    models = data.get("models") or []
+    by_dk = {}
+    no_dk = []
+    for fv in data["files"].values():
+        if not isinstance(fv, dict) or not fv.get("r"):
+            continue
+        prov_raw = fv.get("p") or ""
+        for row in fv["r"]:
+            if not isinstance(row, list) or len(row) < 8:
+                continue
+            dt = parse_local_ms(row[0])
+            if filter_year and dt and dt.year != filter_year:
+                continue
+            dk = row[8] if len(row) > 8 else None
+            tot = (row[3] or 0) + (row[4] or 0) + (row[5] or 0) + (row[6] or 0)
+            if dk:
+                prev = by_dk.get(dk)
+                if prev is None or tot > prev[3]:
+                    by_dk[dk] = (row, prov_raw, dt, tot)
+            else:
+                no_dk.append((row, prov_raw, dt, tot))
+
+    fresh = cr = cc = out = reas = calls = 0
+    usd = saved = 0.0
+    covered = set()
+    prov_toks = Counter()
+    model_toks = Counter()
+    model_calls = Counter()
+    hour_buckets = [0] * 24
+    dow_buckets = [0] * 7
+    daily_calls: dict[str, int] = {}
+    daily_toks: dict[str, int] = {}
+    earliest = latest = None
+
+    for row, prov_raw, dt, _ in list(by_dk.values()) + no_dk:
+        mi = row[1]
+        mname = models[mi] if isinstance(mi, int) and 0 <= mi < len(models) else ""
+        fam = normalize_provider(prov_raw, mname)
+        covered.add(fam)
+
+        i_t, cr_t, cc_t, o_t, r_t = int(row[3] or 0), int(row[4] or 0), int(row[5] or 0), int(row[6] or 0), int(row[7] or 0)
+        rtok = i_t + cr_t + cc_t + o_t
+        fresh += i_t; cr += cr_t; cc += cc_t; out += o_t; reas += r_t; calls += 1
+        prov_toks[fam] += rtok
+        if mname:
+            model_toks[mname] += rtok
+            model_calls[mname] += 1
+
+        direct_cost = row[9] if len(row) > 9 and isinstance(row[9], (int, float)) and row[9] > 0 else 0.0
+        rt = lookup_rate(rates_doc, mname)
+        if direct_cost > 0:
+            usd += direct_cost
+            if rt and (rt.get("input_cost_per_token") or 0) > (rt.get("cache_read_input_token_cost") or 0):
+                saved += cr_t * ((rt.get("input_cost_per_token") or 0) - (rt.get("cache_read_input_token_cost") or 0))
+            else:
+                saved += (cr_t / 1e6) * 2.7
+        elif rt:
+            ic = float(rt.get("input_cost_per_token") or 0)
+            oc = float(rt.get("output_cost_per_token") or 0)
+            crc = float(rt.get("cache_read_input_token_cost") or 0)
+            ccc = float(rt.get("cache_creation_input_token_cost") or ic)
+            usd += i_t * ic + cr_t * crc + cc_t * ccc + o_t * oc
+            if ic > crc:
+                saved += cr_t * (ic - crc)
+        else:
+            usd += (i_t / 1e6) * 3.0 + (cc_t / 1e6) * 3.75 + (cr_t / 1e6) * 0.3 + (o_t / 1e6) * 15.0
+            saved += (cr_t / 1e6) * 2.7
+
+        if dt:
+            hour_buckets[dt.hour] += 1
+            dow_buckets[(dt.weekday() + 1) % 7] += 1
+            dk = dt.strftime("%Y-%m-%d")
+            daily_calls[dk] = daily_calls.get(dk, 0) + 1
+            daily_toks[dk] = daily_toks.get(dk, 0) + rtok
+            earliest = dt if earliest is None or dt < earliest else earliest
+            latest = dt if latest is None or dt > latest else latest
+
+    return {
+        "version": data.get("version") or 0,
+        "calls": calls,
+        "fresh": fresh,
+        "cr": cr,
+        "cc": cc,
+        "out": out,
+        "reas": reas,
+        "usd": usd,
+        "saved": saved,
+        "covered": covered,
+        "prov_toks": prov_toks,
+        "model_toks": model_toks,
+        "model_calls": model_calls,
+        "hour_buckets": hour_buckets,
+        "dow_buckets": dow_buckets,
+        "daily_calls": daily_calls,
+        "daily_toks": daily_toks,
+        "earliest": earliest,
+        "latest": latest,
+    }
 
 
 def main():
@@ -227,10 +378,14 @@ def main():
 
     filter_year = None if (args.all_time or not args.year or args.year == "all") else int(args.year)
     db_path = resolve_db_path(args.base_dir, args.db_path)
+    userdata_dir = os.path.dirname(db_path)
     db_size_bytes = os.path.getsize(db_path)
+
+    rates_doc = load_model_rates(userdata_dir)
+    uc = parse_usage_cache(find_latest_usage_cache(userdata_dir), rates_doc, filter_year)
+
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     cur = con.cursor()
-
     tables = {r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     if "orchestration_v2_projection_threads" not in tables:
         raise RuntimeError("No orchestration_v2_projection_threads table found in database.")
@@ -242,8 +397,8 @@ def main():
 
     thread_project = {}
     total_threads = worktrees = settled = linked_prs = full_access = approval = plan_mode = agent_created = user_created = 0
-    earliest_dt = None
-    latest_dt = None
+    earliest_dt = uc["earliest"] if uc else None
+    latest_dt = uc["latest"] if uc else None
 
     for row in cur.execute(
         """
@@ -283,12 +438,12 @@ def main():
         if row[1] in projects:
             projects[row[1]]["threads"] += 1
 
-    provider_counts = Counter()
-    model_counts = Counter()
+    run_prov_counts = Counter()
+    run_model_counts = Counter()
     status_counts = Counter()
-    hour_buckets = [0] * 24
-    dow_buckets = [0] * 7
-    daily_counts: dict[str, int] = {}
+    run_hours = [0] * 24
+    run_dows = [0] * 7
+    run_daily: dict[str, int] = {}
     total_runs = timed_runs = 0
     total_dur_sec = longest_dur_sec = 0.0
 
@@ -304,23 +459,22 @@ def main():
             continue
         total_runs += 1
         fam = normalize_provider(provider, model)
-        provider_counts[fam] += 1
+        run_prov_counts[fam] += 1
         if model:
-            model_counts[model] += 1
+            run_model_counts[model] += 1
         status_counts[status or "unknown"] += 1
         pid = thread_project.get(tid)
         if pid in projects:
             projects[pid]["runs"] += 1
         if dt:
-            hour_buckets[dt.hour] += 1
-            dow_buckets[(dt.weekday() + 1) % 7] += 1  # Sun=0
+            run_hours[dt.hour] += 1
+            run_dows[(dt.weekday() + 1) % 7] += 1
             dk = dt.strftime("%Y-%m-%d")
-            daily_counts[dk] = daily_counts.get(dk, 0) + 1
+            run_daily[dk] = run_daily.get(dk, 0) + 1
             earliest_dt = dt if earliest_dt is None or dt < earliest_dt else earliest_dt
             latest_dt = dt if latest_dt is None or dt > latest_dt else latest_dt
         if req_at and comp_at:
-            d1 = parse_local_dt(req_at)
-            d2 = parse_local_dt(comp_at)
+            d1, d2 = parse_local_dt(req_at), parse_local_dt(comp_at)
             if d1 and d2:
                 dur = (d2 - d1).total_seconds()
                 if 0 < dur < 12 * 3600:
@@ -328,13 +482,79 @@ def main():
                     timed_runs += 1
                     longest_dur_sec = max(longest_dur_sec, dur)
 
-    provider_turns = input_tokens = output_tokens = cached_tokens = cache_write_tokens = reasoning_tokens = 0
-    if "orchestration_v2_projection_provider_turns" in tables:
+    fresh_input = cached_tokens = cache_write_tokens = output_tokens = reasoning_tokens = provider_turns = total_api_calls = 0
+    est_usd = est_saved_usd = 0.0
+    arena_prov = Counter()
+    arena_model = Counter()
+    arena_model_calls = Counter()
+    hour_buckets = list(uc["hour_buckets"]) if uc else list(run_hours)
+    dow_buckets = list(uc["dow_buckets"]) if uc else list(run_dows)
+    daily_activity = dict(uc["daily_calls"]) if uc else dict(run_daily)
+    daily_toks = dict(uc["daily_toks"]) if uc else {}
+    arena_metric = "tokens" if uc else "runs"
+
+    if uc:
+        fresh_input, cached_tokens, cache_write_tokens, output_tokens, reasoning_tokens = uc["fresh"], uc["cr"], uc["cc"], uc["out"], uc["reas"]
+        est_usd, est_saved_usd, total_api_calls = uc["usd"], uc["saved"], uc["calls"]
+        arena_prov.update(uc["prov_toks"])
+        arena_model.update(uc["model_toks"])
+        arena_model_calls.update(uc["model_calls"])
+        if "orchestration_v2_projection_provider_turns" in tables and "orchestration_v2_projection_run_attempts" in tables:
+            yc = f"WHERE substr(COALESCE(pt.started_at, pt.completed_at), 1, 4) = '{filter_year}'" if filter_year else ""
+            for prov, model, ts, inp, outp, cached, cw, reas in cur.execute(
+                f"""
+                SELECT ra.provider, json_extract(r.payload_json, '$.modelSelection.model'),
+                       COALESCE(pt.started_at, pt.completed_at),
+                       COALESCE(json_extract(pt.payload_json, '$.turnTokenUsage.inputTokens'), json_extract(pt.payload_json, '$.tokenUsage.inputTokens'), 0),
+                       COALESCE(json_extract(pt.payload_json, '$.turnTokenUsage.outputTokens'), json_extract(pt.payload_json, '$.tokenUsage.outputTokens'), 0),
+                       COALESCE(json_extract(pt.payload_json, '$.turnTokenUsage.cachedInputTokens'), json_extract(pt.payload_json, '$.tokenUsage.cachedInputTokens'), 0),
+                       COALESCE(json_extract(pt.payload_json, '$.turnTokenUsage.cacheCreationTokens'), 0),
+                       COALESCE(json_extract(pt.payload_json, '$.turnTokenUsage.reasoningTokens'), json_extract(pt.payload_json, '$.tokenUsage.reasoningOutputTokens'), 0)
+                FROM orchestration_v2_projection_provider_turns pt
+                JOIN orchestration_v2_projection_run_attempts ra ON pt.run_attempt_id = ra.attempt_id
+                LEFT JOIN orchestration_v2_projection_runs r ON ra.run_id = r.run_id
+                {yc}
+                """
+            ):
+                provider_turns += 1
+                fam = normalize_provider(prov, model)
+                if fam in uc["covered"]:
+                    continue
+                inp_t, out_t, c_t, cw_t, r_t = int(inp or 0), int(outp or 0), int(cached or 0), int(cw or 0), int(reas or 0)
+                fr_t = max(0, inp_t - c_t - cw_t)
+                tt = inp_t + out_t
+                if tt <= 0:
+                    continue
+                fresh_input += fr_t; cached_tokens += c_t; cache_write_tokens += cw_t; output_tokens += out_t; reasoning_tokens += r_t
+                total_api_calls += 1
+                arena_prov[fam] += tt
+                if model:
+                    arena_model[model] += tt
+                    arena_model_calls[model] += 1
+                rt = lookup_rate(rates_doc, model)
+                if rt:
+                    ic = float(rt.get("input_cost_per_token") or 0)
+                    oc = float(rt.get("output_cost_per_token") or 0)
+                    crc = float(rt.get("cache_read_input_token_cost") or 0)
+                    ccc = float(rt.get("cache_creation_input_token_cost") or ic)
+                    est_usd += fr_t * ic + c_t * crc + cw_t * ccc + out_t * oc
+                    if ic > crc:
+                        est_saved_usd += c_t * (ic - crc)
+                else:
+                    est_usd += (fr_t / 1e6) * 2.0 + (c_t / 1e6) * 0.2 + (out_t / 1e6) * 12.0
+                    est_saved_usd += (c_t / 1e6) * 1.8
+                dt = parse_local_dt(ts)
+                if dt:
+                    hour_buckets[dt.hour] += 1
+                    dow_buckets[(dt.weekday() + 1) % 7] += 1
+                    dk = dt.strftime("%Y-%m-%d")
+                    daily_activity[dk] = daily_activity.get(dk, 0) + 1
+                    daily_toks[dk] = daily_toks.get(dk, 0) + tt
+    elif "orchestration_v2_projection_provider_turns" in tables:
         yc = f"WHERE substr(COALESCE(started_at, completed_at), 1, 4) = '{filter_year}'" if filter_year else ""
         r = cur.execute(
             f"""
-            SELECT
-              COUNT(*),
+            SELECT COUNT(*),
               SUM(COALESCE(json_extract(payload_json, '$.turnTokenUsage.inputTokens'), json_extract(payload_json, '$.tokenUsage.inputTokens'), 0)),
               SUM(COALESCE(json_extract(payload_json, '$.turnTokenUsage.outputTokens'), json_extract(payload_json, '$.tokenUsage.outputTokens'), 0)),
               SUM(COALESCE(json_extract(payload_json, '$.turnTokenUsage.cachedInputTokens'), json_extract(payload_json, '$.tokenUsage.cachedInputTokens'), 0)),
@@ -344,13 +564,17 @@ def main():
             """
         ).fetchone()
         if r:
-            provider_turns, input_tokens, output_tokens, cached_tokens, cache_write_tokens, reasoning_tokens = [int(x or 0) for x in r]
+            provider_turns, inp_t, output_tokens, cached_tokens, cache_write_tokens, reasoning_tokens = [int(x or 0) for x in r]
+            fresh_input = max(0, inp_t - cached_tokens - cache_write_tokens)
+            est_usd = (fresh_input / 1e6) * 3.0 + (cache_write_tokens / 1e6) * 3.75 + (cached_tokens / 1e6) * 0.3 + (output_tokens / 1e6) * 15.0
+            est_saved_usd = (cached_tokens / 1e6) * 2.7
+        arena_prov.update(run_prov_counts)
+        arena_model.update(run_model_counts)
+        arena_model_calls.update(run_model_counts)
 
+    input_tokens = fresh_input + cached_tokens + cache_write_tokens
     total_tokens = input_tokens + output_tokens
-    fresh_input = max(0, input_tokens - cached_tokens - cache_write_tokens)
     cache_hit_pct = min(100.0, (cached_tokens / input_tokens) * 100.0) if input_tokens else 0.0
-    est_usd = round((fresh_input / 1e6) * 3.0 + (cache_write_tokens / 1e6) * 3.75 + (cached_tokens / 1e6) * 0.30 + (output_tokens / 1e6) * 15.0)
-    est_saved_usd = round((cached_tokens / 1e6) * 2.70)
 
     sub_native = sub_delegated = 0
     if "orchestration_v2_projection_subagents" in tables:
@@ -362,11 +586,7 @@ def main():
                 sub_native += int(cnt or 0)
     sub_total = sub_native + sub_delegated
 
-    checkpoints = 0
-    if "orchestration_v2_projection_checkpoints" in tables:
-        yc = f"WHERE substr(captured_at, 1, 4) = '{filter_year}'" if filter_year else ""
-        checkpoints = int(cur.execute(f"SELECT COUNT(*) FROM orchestration_v2_projection_checkpoints {yc}").fetchone()[0] or 0)
-
+    checkpoints = int(cur.execute(f"SELECT COUNT(*) FROM orchestration_v2_projection_checkpoints {'WHERE substr(captured_at, 1, 4) = ' + repr(str(filter_year)) if filter_year else ''}").fetchone()[0] or 0) if "orchestration_v2_projection_checkpoints" in tables else 0
     plans = int(cur.execute("SELECT COUNT(*) FROM orchestration_v2_projection_plans").fetchone()[0] or 0) if "orchestration_v2_projection_plans" in tables else 0
 
     handoffs = forks = transfers_total = 0
@@ -379,10 +599,7 @@ def main():
             elif ttype == "fork":
                 forks += c
 
-    max_items = 0
-    if "orchestration_v2_projection_thread_item_counts" in tables:
-        max_items = int(cur.execute("SELECT MAX(item_count) FROM orchestration_v2_projection_thread_item_counts").fetchone()[0] or 0)
-
+    max_items = int(cur.execute("SELECT MAX(item_count) FROM orchestration_v2_projection_thread_item_counts").fetchone()[0] or 0) if "orchestration_v2_projection_thread_item_counts" in tables else 0
     sched_active = sched_runs = 0
     if "scheduled_tasks" in tables:
         sr = cur.execute("SELECT SUM(CASE WHEN enabled = 1 THEN 1 ELSE 0 END), SUM(COALESCE(run_count, 0)) FROM scheduled_tasks").fetchone()
@@ -391,9 +608,7 @@ def main():
     human_msgs = agent_prompt_msgs = asst_msgs = polite = urgent = cont = total_chars = 0
     sample_n = 1
     if "orchestration_v2_projection_messages" in tables:
-        for role, cb, cnt in cur.execute(
-            "SELECT role, json_extract(payload_json, '$.createdBy'), COUNT(*) FROM orchestration_v2_projection_messages GROUP BY role, 2"
-        ):
+        for role, cb, cnt in cur.execute("SELECT role, json_extract(payload_json, '$.createdBy'), COUNT(*) FROM orchestration_v2_projection_messages GROUP BY role, 2"):
             c = int(cnt or 0)
             if role == "assistant":
                 asst_msgs += c
@@ -424,16 +639,17 @@ def main():
             if re.match(r"^(continue|go on|keep going|proceed|yes|yep|yeah|ok|okay|lgtm|do it|go ahead)\b", h.strip()):
                 cont += 1
     user_msgs = human_msgs or agent_prompt_msgs
-
     con.close()
 
+    tot_p_w = sum(arena_prov.values()) or 1
     providers = [
-        {"name": name, "runs": cnt, "sharePct": round((cnt / total_runs) * 100, 1) if total_runs else 0}
-        for name, cnt in provider_counts.most_common()
+        {"name": n, "runs": run_prov_counts.get(n, 0), "tokens": w if arena_metric == "tokens" else 0, "sharePct": round((w / tot_p_w) * 100, 1)}
+        for n, w in arena_prov.most_common()
     ]
+    tot_m_w = sum(arena_model.values()) or 1
     top_models = [
-        {"model": m, "provider": normalize_provider("", m), "runs": cnt, "sharePct": round((cnt / total_runs) * 100, 1) if total_runs else 0}
-        for m, cnt in model_counts.most_common(8)
+        {"model": m, "provider": normalize_provider("", m), "runs": arena_model_calls.get(m, run_model_counts.get(m, 0)), "tokens": w if arena_metric == "tokens" else 0, "sharePct": round((w / tot_m_w) * 100, 1)}
+        for m, w in arena_model.most_common(8)
     ]
     top_projects = [
         {
@@ -448,17 +664,18 @@ def main():
         )
     ]
 
-    active_days, longest_streak, busiest_day, busiest_runs = compute_streaks(daily_counts)
+    active_days, longest_streak, busiest_day, busiest_runs = compute_streaks(daily_activity)
+    busiest_toks = daily_toks.get(busiest_day, 0) if busiest_day else 0
     end_date = latest_dt.date() if latest_dt else datetime.now().date()
     heatmap = []
     for i in range(83, -1, -1):
         d = end_date - timedelta(days=i)
         dk = d.strftime("%Y-%m-%d")
-        heatmap.append({"date": dk, "count": daily_counts.get(dk, 0)})
+        heatmap.append({"date": dk, "count": daily_activity.get(dk, 0), "tokens": daily_toks.get(dk, 0)})
 
     peak_hour = max(range(24), key=lambda h: hour_buckets[h])
-    night_runs = sum(hour_buckets[h] for h in (22, 23, 0, 1, 2, 3, 4))
-    night_pct = round((night_runs / total_runs) * 100, 1) if total_runs else 0.0
+    tot_h = sum(hour_buckets) or 1
+    night_pct = round((sum(hour_buckets[h] for h in (22, 23, 0, 1, 2, 3, 4)) / tot_h) * 100, 1)
     rt_total = full_access + approval
     yolo_pct = round((full_access / rt_total) * 100, 1) if rt_total else 0.0
     completed = status_counts.get("completed", 0)
@@ -468,23 +685,15 @@ def main():
     archetype = compute_archetype(
         sub_total, user_msgs, len(providers), providers[0]["sharePct"] if providers else 100, yolo_pct, night_pct, max_items, plans, handoffs
     )
-
     roasts = compute_roasts(
-        archetype["tagline"],
-        yolo_pct,
-        providers[0]["name"] if providers else "Claude",
-        providers[0]["sharePct"] if providers else 100,
-        len(providers),
-        sub_total,
-        round(cache_hit_pct, 1),
-        round(db_size_bytes / 1e9, 2),
-        round((polite / sample_n) * 100, 1),
-        human_msgs,
-        night_pct,
+        archetype["tagline"], yolo_pct, providers[0]["name"] if providers else "Claude",
+        providers[0]["sharePct"] if providers else 100, len(providers), sub_total, round(cache_hit_pct, 1),
+        longest_streak, round(db_size_bytes / 1e9, 2), round((polite / sample_n) * 100, 1), human_msgs, night_pct
     )
 
     stats = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
+        "telemetrySource": f"usage-scan-cache-v{uc['version']}+statev2" if uc else "statev2",
         "generatedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "period": {
             "label": str(active_year),
@@ -492,10 +701,7 @@ def main():
             "earliestDate": earliest_dt.strftime("%Y-%m-%d") if earliest_dt else None,
             "latestDate": latest_dt.strftime("%Y-%m-%d") if latest_dt else None,
         },
-        "profile": {
-            "handle": args.handle,
-            "dbSizeGb": round(db_size_bytes / 1e9, 2),
-        },
+        "profile": {"handle": args.handle, "dbSizeGb": round(db_size_bytes / 1e9, 2)},
         "headline": {
             "totalTokens": total_tokens,
             "inputTokens": input_tokens,
@@ -505,8 +711,9 @@ def main():
             "outputTokens": output_tokens,
             "reasoningTokens": reasoning_tokens,
             "cacheHitRatePct": round(cache_hit_pct, 1),
-            "estimatedApiUsd": est_usd,
-            "estimatedCacheSavedUsd": est_saved_usd,
+            "estimatedApiUsd": round(est_usd),
+            "estimatedCacheSavedUsd": round(est_saved_usd),
+            "totalApiCalls": total_api_calls or provider_turns,
             "totalRuns": total_runs,
             "completedRuns": completed,
             "completionRatePct": completion_pct,
@@ -534,6 +741,7 @@ def main():
             "tokensPerPrompt": round(total_tokens / human_msgs) if human_msgs else 0,
         },
         "arena": {
+            "metric": arena_metric,
             "providers": providers,
             "topModels": top_models,
             "topModel": top_models[0]["model"] if top_models else "unknown",
@@ -548,6 +756,7 @@ def main():
             "longestStreakDays": longest_streak,
             "busiestDay": busiest_day,
             "busiestDayRuns": busiest_runs,
+            "busiestDayTokens": busiest_toks,
             "totalAgentHours": round(total_dur_sec / 3600.0, 1),
             "avgRunSeconds": round(total_dur_sec / timed_runs) if timed_runs else 0,
             "longestRunMinutes": round(longest_dur_sec / 60.0),

@@ -1417,8 +1417,11 @@
     document.getElementById('xcWorktrees').textContent = fmtNum(F.worktreeThreads);
     document.getElementById('xcYolo').textContent = `${D.yoloPct}%`;
     document.getElementById('xcTopModel').textContent = A.topModel || 'n/a';
+    const callsSummary = H.totalApiCalls && H.totalApiCalls > H.totalRuns
+      ? `<strong>${fmtCompact(H.totalApiCalls)}</strong> calls`
+      : `<strong>${H.completionRatePct}%</strong> completed`;
     document.getElementById('xcArenaSub').innerHTML =
-      `<strong>${(A.providers || []).length}</strong> providers &middot; <strong>${fmtNum(F.crossProviderHandoffs)}</strong> handoffs &middot; <strong>${H.completionRatePct}%</strong> completed`;
+      `<strong>${(A.providers || []).length}</strong> providers &middot; ${callsSummary} &middot; <strong>${fmtNum(F.crossProviderHandoffs)}</strong> handoffs`;
     document.getElementById('xcCadenceTitle').textContent = `24H CADENCE · PEAK ${fmtHour(R.peakHour)}`;
     document.getElementById('xcLeverage').textContent = `${Number(F.leverageRatio || 1).toFixed(1)}× LEVERAGE`;
     document.getElementById('xcQuote').textContent = `“${currentRoast()}”`;
@@ -1604,9 +1607,10 @@
     } else if (idx === 2) {
       const providers = (A.providers || []).slice(0, 5);
       const models = (A.topModels || []).slice(0, 5);
-      const maxM = Math.max(1, ...models.map((m) => m.runs));
+      const byTok = A.metric === 'tokens';
+      const maxM = Math.max(1, ...models.map((m) => (byTok ? m.tokens : m.runs) || 0));
       body.innerHTML = `
-        <div class="eyebrow mono">${providers.length} PROVIDERS · ${F.crossProviderHandoffs} CROSS-PROVIDER HANDOFFS</div>
+        <div class="eyebrow mono">${providers.length} PROVIDERS · ${byTok ? 'RANKED BY TOKEN VOLUME' : 'RANKED BY RUNS'} · ${F.crossProviderHandoffs} HANDOFFS</div>
         <h1 class="slide-h1">Your Multi-Model <span class="serif-italic">Arena.</span></h1>
         <div class="arena-bar" style="height:11px;margin:6px 0 14px;">
           ${providers.map((p) => `<div class="arena-seg" style="width:${Math.max(3, p.sharePct)}%;background:${pColor(p.name)}"></div>`).join('')}
@@ -1614,12 +1618,16 @@
         <div class="model-list">
           ${models
             .map(
-              (m) => `
+              (m) => {
+                const val = byTok ? m.tokens : m.runs;
+                const label = byTok ? `${fmtCompact(m.tokens)} (${m.sharePct}%)` : `${fmtNum(m.runs)} (${m.sharePct}%)`;
+                return `
             <div class="model-row">
               <span class="model-name mono">${esc(m.model)}</span>
-              <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, Math.round((m.runs / maxM) * 100))}%;background:${pColor(m.provider)}"></div></div>
-              <span class="model-stat mono tabular">${fmtNum(m.runs)} (${m.sharePct}%)</span>
-            </div>`
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, Math.round((val / maxM) * 100))}%;background:${pColor(m.provider)}"></div></div>
+              <span class="model-stat mono tabular">${label}</span>
+            </div>`;
+              }
             )
             .join('')}
         </div>
@@ -1679,7 +1687,7 @@
           <div class="chart-panel">
             <div class="bento-head" style="margin-bottom:2px;">
               <span class="bento-title mono">LAST 12 WEEKS</span>
-              <span class="bento-tag mono">MAX ${fmtNum(R.busiestDayRuns)} / DAY</span>
+              <span class="bento-tag mono">${R.busiestDayTokens ? `PEAK ${fmtCompact(R.busiestDayTokens)} / DAY` : `MAX ${fmtNum(R.busiestDayRuns)} / DAY`}</span>
             </div>
             <div class="heatmap-grid">${hmCells}</div>
             <div class="axis-row mono"><span>Busiest: ${esc(R.busiestDay || 'n/a')}</span><span>${fmtNum(Math.round(R.totalAgentHours))}h compute</span></div>
@@ -1862,8 +1870,11 @@
     ctx.fillStyle = T.ink3; ctx.font = '700 24px "JetBrains Mono", monospace';
     ctx.fillText('MULTI-MODEL ARENA', rightX + 38, b1Y + 48);
     ctx.fillStyle = T.ink2; ctx.font = '500 24px "Plus Jakarta Sans", -apple-system, sans-serif';
+    const callsLabel = HS.totalApiCalls && HS.totalApiCalls > HS.totalRuns
+      ? `${fmtCompact(HS.totalApiCalls)} calls`
+      : `${HS.completionRatePct}% completed`;
     ctx.fillText(
-      `${(A.providers || []).length} providers  ·  ${fmtNum(F.crossProviderHandoffs)} handoffs  ·  ${HS.completionRatePct}% completed`,
+      `${(A.providers || []).length} providers  ·  ${callsLabel}  ·  ${fmtNum(F.crossProviderHandoffs)} handoffs`,
       rightX + 38, b1Y + 92
     );
 
