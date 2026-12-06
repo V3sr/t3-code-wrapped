@@ -3,6 +3,7 @@ node_modules/
 dist/
 *.png
 !assets/*.png
+!docs/*.png
 *.webm
 *.sqlite
 *.sqlite-wal
