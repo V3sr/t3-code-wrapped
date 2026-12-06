@@ -6,6 +6,9 @@
 
 **Zero dependencies. 100% local. Strictly read-only.**
 
+[![Live Interactive Demo](https://img.shields.io/badge/%E2%96%B6%20Live%20Interactive%20Demo-Play%20with%20Synth%20Audio-f43f8e?style=for-the-badge)](https://v3sr.github.io/t3-code-wrapped/)
+[![Install Skill](https://img.shields.io/badge/Install-npx%20skills%20add%20V3sr%2Ft3--code--wrapped-18181b?style=for-the-badge)](#install-in-5-seconds)
+
 [![CI](https://github.com/V3sr/t3-code-wrapped/actions/workflows/ci.yml/badge.svg)](https://github.com/V3sr/t3-code-wrapped/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f43f8e.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-10b981.svg)](#install-in-5-seconds)
@@ -13,7 +16,11 @@
 
 <br />
 
-<img src="assets/story-opening.png" alt="T3 Code Wrapped — 12-Chapter Spotify-Style Interactive Story" width="100%" />
+<a href="https://v3sr.github.io/t3-code-wrapped/">
+  <img src="assets/demo-preview.gif" alt="T3 Code Wrapped — Animated 12-Chapter Spotify-Style Interactive Story & X Card" width="100%" />
+</a>
+
+<sub>👆 <b><a href="https://v3sr.github.io/t3-code-wrapped/">Tap to play the live interactive 12-chapter demo in your browser</a></b> (anonymized fixture data · Web Audio synth included · zero login)</sub>
 
 </div>
 
